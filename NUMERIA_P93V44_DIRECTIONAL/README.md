@@ -1,0 +1,7 @@
+# NUMERIA P93-V.44 — extensão direcional 600 → 800 → 1000
+
+Base: V.43 audit replay commit c3843b00af0799183f9760691dcd00e3e7afdc8c; certificados V.40 preservados. Corte infinito 3309, T=4500, localização 600, beta=2, theta=0, Arb 512 bits e GL120. Nenhuma mudança no minorante ou na largura racional.
+
+Reproduzir integralmente os objetos JSON históricos de 400/600 e verificar a cadeia de hashes dos blocos corrigidos retidos. A partir de 600, a penalidade localizada é reutilizada integralmente: as novas colunas recebem apenas a penalidade escalar diagonal, além do símbolo baixo, polos e correções direcionais/de borda. O join usa o minorante residual existente da V.40. A montagem é incremental em cada checkpoint, e cada resultado é salvo atomicamente antes de avançar. 1000 só é tentado após ambos os setores de 800 fecharem. Caso contrário, preservar o diagnóstico; uma falha de execução ou certificado inconclusivo não é uma direção negativa. As margens do complemento acrescentado não são margens da cabeça total.
+
+Reprodução: `python -u -O -m NUMERIA_P93V44_DIRECTIONAL.progress --target 1000 --out progression-results`. O código retorna 2 quando o alvo não é certificado. Workflow preserva logs e hashes inclusive em caso de falha. Nenhuma certificação nova é alegada antes da execução. O cruzamento integral de 16 exige todos os 3309 modos e a cauda; RH não é objeto de uma conclusão global aqui.
