@@ -1,0 +1,6 @@
+# P93-V.46 — Bandas e Schur ponderado
+Corte exterior 3309, T=4500, localização 600; base V.45 preservada. Usar os pisos internos 0.111 em N=3137 e 0.1183 em N=3150. Cauchy–Schwarz ponderada: para nove termos e pesos positivos de soma um, ||sum v_j||² <= sum ||v_j||²/lambda_j. As primeiras seis bandas recebem 1/1024, a última 3557/4608 e polo/borda 1/9 cada. O maior coeficiente de Gram dividido pelo piso interno cai para 0.379188658 em 3137 e 0.000316258 em 3150. As cotas de concentração de cada banda usam elipses próprias, exp dirigida por frações e arredondamento para cima. Os parâmetros são propostas, não ótimos certificados. O maior coeficiente não mede o autovalor mínimo da cabeça.
+
+A condição suficiente é A-W_ponderado/mu > 0, com a correção exterior de 3309 preservada. Testar prefixos 200,400,600 de cada candidato com a mesma montagem Arb histórica. Prosseguir somente quando as duas paridades daquele candidato forem positivas. Um resultado negativo da condição suficiente não demonstra negatividade de Weil. Não afirmar positividade da cabeça inteira nem cruzamento integral de 16. Nenhum resultado de montagem Arb novo é alegado antes da execução.
+
+Reprodução: python -m NUMERIA_P93V46_BANDS.bands; python -O -m NUMERIA_P93V46_BANDS.reinforced --target 600 --out reinforced-results.
