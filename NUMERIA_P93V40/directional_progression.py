@@ -16,7 +16,7 @@ from .prefix import _head_digest
 
 
 INFINITE_CUT = 3309
-TARGETS = (400, 600)
+TARGETS = (400, 600, 800, 1000)
 
 
 def from_assembly(base, metadata, split, bits, inherited=()):
@@ -81,12 +81,26 @@ def progression_from_stages(stages, bits, order, target):
 
 def run(target=600, bits=512, order=120):
     if target not in TARGETS:
-        raise ValueError("supported checkpoints are 400 and 600")
+        raise ValueError("supported checkpoints are 400, 600, 800 and 1000")
     base, retained, next_split = (), (), 200
     stages = []
-    for modes in TARGETS:
+    for modes in TARGETS[:2]:
         base, metadata = assemble_directional_base(modes, bits, base, order=order)
         retained, report = from_assembly(base, metadata, next_split, bits, retained)
+        stages.append(report)
+        if not report["certified"] or modes == target:
+            return progression_from_stages(stages, bits, order, target)
+        next_split = modes
+    full, metadata = assemble_directional_base(target, bits, base, order=order)
+    for modes in TARGETS[2:]:
+        block = full if modes == target else tuple(
+            arb_mat([[matrix[i, j] for j in range(modes)] for i in range(modes)])
+            for matrix in full
+        )
+        retained, report = from_assembly(
+            block, {**metadata, "assembled_columns_through": target},
+            next_split, bits, retained,
+        )
         stages.append(report)
         if not report["certified"] or modes == target:
             break

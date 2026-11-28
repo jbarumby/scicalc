@@ -98,6 +98,8 @@ O post indicado reproduz imagens da primeira versão do guia de Rubinstein. A au
 
 ## Reprodução
 
+O estudo da extensão reúne uma cota espacial para a cauda da forma exata, as fórmulas de acoplamento arquimediano e o cancelamento contínuo dos termos primos com os polos. [Extensão do método de Weil](WEIL_EXTENSION.md)
+
 Da raiz do repositório, em Python 3.12
 
 ```sh
@@ -127,6 +129,10 @@ python -O -m NUMERIA_P93V40.edge_schur --verify NUMERIA_P93V40/edge_schur_comple
 python -O -m NUMERIA_P93V40.edge_schur --verify NUMERIA_P93V40/edge_schur_finite_200.json
 python -O -m NUMERIA_P93V40.edge_schur --verify NUMERIA_P93V40/edge_schur_directions.json
 python -O -m NUMERIA_P93V40.directional_progression --verify NUMERIA_P93V40/edge_directional_progression_600.json
+python -O -m NUMERIA_P93V40.actual_tail --verify NUMERIA_P93V40/actual_tail_370.json
+python -O -m NUMERIA_P93V40.actual_tail --verify NUMERIA_P93V40/actual_tail_600.json
+python -O -m NUMERIA_P93V40.archimedean_cross --verify NUMERIA_P93V40/archimedean_witness_cross.json
+python -O -m NUMERIA_P93V40.spectral_gram_audit --verify NUMERIA_P93V40/spectral_gram_audit.json
 ```
 
 A certificação é para a forma finita especificada. Ela deixa em aberto o cruzamento completo e a Hipótese de Riemann global.

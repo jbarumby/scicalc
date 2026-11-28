@@ -58,6 +58,10 @@ jobs:
           python -m NUMERIA_P93V40.origin --verify NUMERIA_P93V40/obstruction_origin.json
           python -O -m NUMERIA_P93V40.edge_schur --verify NUMERIA_P93V40/edge_schur_complement.json
           python -O -m NUMERIA_P93V40.edge_schur --verify NUMERIA_P93V40/edge_schur_directions.json
+          python -O -m NUMERIA_P93V40.actual_tail --verify NUMERIA_P93V40/actual_tail_370.json
+          python -O -m NUMERIA_P93V40.actual_tail --verify NUMERIA_P93V40/actual_tail_600.json
+          python -O -m NUMERIA_P93V40.archimedean_cross --verify NUMERIA_P93V40/archimedean_witness_cross.json
+          python -O -m NUMERIA_P93V40.spectral_gram_audit --verify NUMERIA_P93V40/spectral_gram_audit.json
           python -O -m NUMERIA_P93V40.v38_audit --verify NUMERIA_P93V40/v38_audit.json
           python -O -m NUMERIA_P93V40.rubinstein_replay --verify NUMERIA_P93V40/rubinstein_replay.json
   head:
