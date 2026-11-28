@@ -59,3 +59,28 @@ python -O -m NUMERIA_P93V40.edge_schur --verify NUMERIA_P93V40/edge_schur_direct
 ```
 
 O replay da testemunha usa os recintos diádicos da montagem finita. O SHA-256 do certificado de origem é conferido ao reproduzir o JSON direcional. A reprodução da montagem finita recalcula independentemente esse certificado de origem a partir das tabelas e quadraturas.
+
+## Ampliação dos prefixos
+
+A ampliação continua no mesmo corte infinito de 3.309 modos por paridade. O programa monta as compressões pelos mesmos símbolos, primitivas de Wronskian, cotas por bandas e núcleos sinc. A primeira junção separa os modos 1–200 de 201–400. A junção seguinte, condicionada à primeira, combina 1–400 com 401–600. Nessa ampliação, as somas de quadratura e de Wronskian produzem apenas as colunas novas. Os recintos da parte de 400 modos são reaproveitados e o certificado registra o SHA-256 desse bloco corrigido em cada paridade.
+
+Para eliminar o bloco $A\succ0$ sem ampliar desnecessariamente os intervalos, o programa propõe uma congruência triangular diádica $R$ e verifica em Arb $H=R^\top A R\succeq m I$, com $m>0$. Com $C=R^\top B$, propõe uma solução diádica $X$ e calcula o resíduo $E=C-HX$. A identidade exata
+
+$$
+D-B^\top A^{-1}B
+=D-X^\top C-C^\top X+X^\top H X-E^\top H^{-1}E
+$$
+
+dá um minorante dirigido ao substituir a última subtração por $-E^\top E/m$. O teste de positividade verifica esse minorante por congruência. Os testes auxiliares incluem uma junção com pivô de ordem $2^{-180}$, um caso singular e uma direção negativa confirmada na matriz completa. Se o minorante da junção produzir uma candidata negativa, o programa só a aceita após verificar o quociente na matriz que está sendo certificada.
+
+A montagem usa 512 bits, 345 painéis de Gauss–Legendre de ordem 120 e uma cota analítica de erro por entrada inferior a $7{,}661\cdot10^{-100}$. A soma usa dois processos e reúne os recintos de ambos antes da verificação. O limite de cada junção é uma margem na base ortonormal dos **modos acrescentados após a eliminação**.
+
+| Prefixo por paridade | Modos eliminados | Piso par do complemento de Schur | Piso ímpar do complemento de Schur |
+| ---: | ---: | ---: | ---: |
+| 400 | 200 | $0{,}01970$ | $0{,}01971$ |
+
+O certificado da progressão prova a positividade da compressão no tamanho executado. O corte de 3.309 permanece fixo e a certificação do espaço inteiro exige completar o bloco entre o último prefixo verificado e esse corte. [Certificado da progressão](edge_directional_progression.json)
+
+```sh
+python -O -m NUMERIA_P93V40.directional_progression --verify NUMERIA_P93V40/edge_directional_progression.json
+```

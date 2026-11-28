@@ -88,8 +88,12 @@ def _bessels(x, degree):
     return [value + input_error for value in values]
 
 
-def spectral_panel_sum(modes, *, batch_nodes=256, order=GL_ORDER):
+def spectral_panel_sum(modes, *, batch_nodes=256, order=GL_ORDER,
+                       panel_slice=None, inherited_modes=0):
     """Enclose the signed integral sum and a per-entry analytic GL error."""
+    if not 0 <= inherited_modes < modes:
+        raise ValueError("require at least one new column")
+    new_modes = modes - inherited_modes
     a, pi = _ball(WIDTH), arb.pi()
     if not a < arb(3) / 2:
         raise ArithmeticError("the analytic ellipse bounds require a < 3/2")
@@ -100,7 +104,7 @@ def spectral_panel_sum(modes, *, batch_nodes=256, order=GL_ORDER):
     if not (all(nodes[i][0] > nodes[i + 1][0] for i in range(order - 1))
             and all(weight > 0 for _, weight in nodes)):
         raise ArithmeticError("invalid GL roots or positive weights")
-    totals = [arb_mat(modes, modes), arb_mat(modes, modes)]
+    totals = [arb_mat(modes, new_modes), arb_mat(modes, new_modes)]
     values, weighted = [[], []], [[], []]
     norms = [(-1)**(n // 2) * (2 * a * (2 * n + 1)).sqrt() for n in range(2 * modes)]
 
@@ -109,13 +113,15 @@ def spectral_panel_sum(modes, *, batch_nodes=256, order=GL_ORDER):
         if count:
             for sector in (0, 1):
                 x = arb_mat(count, modes, values[sector])
-                wx = arb_mat(count, modes, weighted[sector])
+                wx = arb_mat(count, new_modes, weighted[sector])
                 totals[sector] += x.transpose() * wx
                 values[sector].clear()
                 weighted[sector].clear()
 
     panels = [(Fraction(i, 4), Fraction(i + 1, 4)) for i in range(64)]
     panels += [(Fraction(i), Fraction(min(i + 16, T))) for i in range(16, T, 16)]
+    if panel_slice is not None:
+        panels = panels[panel_slice]
     log_pi = pi.log()
     quarter = arb(1) / 4
     for left, right in panels:
@@ -129,14 +135,16 @@ def spectral_panel_sum(modes, *, batch_nodes=256, order=GL_ORDER):
             for sector in (0, 1):
                 row = [norms[n] * j[n] for n in range(sector, 2 * modes, 2)]
                 values[sector].extend(row)
-                weighted[sector].extend(scalar * v for v in row)
+                weighted[sector].extend(scalar * v for v in row[inherited_modes:])
             if len(values[0]) >= modes * batch_nodes:
                 flush()
     flush()
 
     # Uniform entry envelopes on E_4 are 10^4 on the near panels and 10^41
     # on the far panels (see the proof). GL is exact through degree 2*order-1.
-    remainder = Fraction(16 * (16 * 10**4 + (T - 16) * 10**41), 3 * 4**(2 * order))
+    envelope_mass = sum((right-left) * (10**4 if right <= 16 else 10**41)
+                        for left, right in panels)
+    remainder = Fraction(16, 3 * 4**(2 * order)) * envelope_mass
     return totals, remainder, len(panels)
 
 
@@ -182,11 +190,14 @@ def deficit_endpoints(archive=ARCHIVE):
     }
 
 
-def band_gram(endpoints, modes, *, batch_nodes=256):
+def band_gram(endpoints, modes, *, batch_nodes=256, inherited_modes=0):
     """Integrate each pair over signed bands via the spherical-Bessel Wronskian."""
+    if not 0 <= inherited_modes < modes:
+        raise ValueError("require at least one new column")
     a = _ball(WIDTH)
     norm = [(-1)**(n // 2) * arb(2 * n + 1).sqrt() for n in range(2 * modes)]
-    cross = [arb_mat(modes, modes), arb_mat(modes, modes)]
+    new_modes = modes - inherited_modes
+    cross = [arb_mat(modes, new_modes), arb_mat(modes, new_modes)]
     diagonal = [arb(0) for _ in norm]
     left, right = [[], []], [[], []]
     pi_scale = 2 / arb.pi()
@@ -197,7 +208,14 @@ def band_gram(endpoints, modes, *, batch_nodes=256):
             for p in (0, 1):
                 x = arb_mat(rows, modes, left[p])
                 y = arb_mat(rows, modes, right[p])
-                cross[p] += x.transpose() * y
+                if inherited_modes:
+                    new_x = arb_mat(rows, new_modes, [left[p][r*modes+j]
+                                    for r in range(rows) for j in range(inherited_modes, modes)])
+                    new_y = arb_mat(rows, new_modes, [right[p][r*modes+j]
+                                    for r in range(rows) for j in range(inherited_modes, modes)])
+                    cross[p] += x.transpose() * new_y - y.transpose() * new_x
+                else:
+                    cross[p] += x.transpose() * y
                 left[p].clear()
                 right[p].clear()
 
@@ -213,15 +231,21 @@ def band_gram(endpoints, modes, *, batch_nodes=256):
             flush()
     flush()
 
-    matrices = [arb_mat(modes, modes), arb_mat(modes, modes)]
+    matrices = [arb_mat(modes, new_modes), arb_mat(modes, new_modes)]
     for p in (0, 1):
-        for i in range(modes):
+        for i in range(inherited_modes, modes):
             n = 2 * i + p
-            matrices[p][i, i] = pi_scale * (2 * n + 1) * diagonal[n]
+            k = i - inherited_modes
+            matrices[p][i, k] = pi_scale * (2 * n + 1) * diagonal[n]
             for j in range(i):
                 m = 2 * j + p
-                value = pi_scale * (cross[p][j, i] - cross[p][i, j]) / (n * (n + 1) - m * (m + 1))
-                matrices[p][i, j] = matrices[p][j, i] = value
+                wronskian = cross[p][j, k]
+                if not inherited_modes:
+                    wronskian -= cross[p][i, j]
+                value = pi_scale * wronskian / (n * (n + 1) - m * (m + 1))
+                matrices[p][j, k] = value
+                if j >= inherited_modes:
+                    matrices[p][i, j-inherited_modes] = value
     return matrices
 
 
