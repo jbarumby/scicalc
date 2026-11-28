@@ -1,0 +1,29 @@
+name: NUMERIA P93-V.45 exact inner tail
+on:
+  push:
+    branches: [numeria-p93v45-inner-tail]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rational:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: |
+          sha256sum -c NUMERIA_P93V40/SHA256SUMS
+          (cd NUMERIA_P93V39 && sha256sum -c SHA256SUMS.txt)
+          mkdir -p tail-results
+          python -m NUMERIA_P93V45_TAIL.tail_floor > tail-results/normal.json
+          python -O -m NUMERIA_P93V45_TAIL.tail_floor > tail-results/optimized.json
+          cmp tail-results/normal.json tail-results/optimized.json
+          cat tail-results/normal.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: inner-tail
+          path: tail-results/
