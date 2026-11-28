@@ -1,0 +1,53 @@
+name: NUMERIA P93-V.43 heavy replay evidence
+on:
+  push:
+    branches: [numeria-p93v43-audit-replay]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay-heavy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - module: prefix
+            certificate: prefix_unshifted_400
+          - module: directional_progression
+            certificate: edge_directional_progression_600
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r NUMERIA_P93V40/requirements.txt
+      - name: Record provenance and replay
+        shell: bash
+        env:
+          MODULE: ${{ matrix.module }}
+          CERTIFICATE: ${{ matrix.certificate }}
+        run: |
+          set -euo pipefail
+          mkdir -p replay-logs
+          {
+            git rev-parse HEAD
+            python -V
+            python -m pip freeze
+            sha256sum -c NUMERIA_P93V40/SHA256SUMS
+            (cd NUMERIA_P93V39 && sha256sum -c SHA256SUMS.txt)
+            sha256sum "NUMERIA_P93V40/$CERTIFICATE.json"
+            python -O -m "NUMERIA_P93V40.$MODULE" --verify "NUMERIA_P93V40/$CERTIFICATE.json"
+          } 2>&1 | tee "replay-logs/$CERTIFICATE.log"
+          grep -Fx "Verified NUMERIA_P93V40/$CERTIFICATE.json" "replay-logs/$CERTIFICATE.log"
+          (cd replay-logs && sha256sum *.log > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: replay-${{ matrix.certificate }}
+          path: replay-logs/

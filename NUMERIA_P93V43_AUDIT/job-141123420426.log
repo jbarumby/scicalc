@@ -1,0 +1,3 @@
+2026-11-28T21:26:52.4519775Z ##[group]Run python -O -m NUMERIA_P93V40.directional_progression --verify NUMERIA_P93V40/edge_directional_progression_600.json
+2026-11-28T21:26:52.4520778Z python -O -m NUMERIA_P93V40.directional_progression --verify NUMERIA_P93V40/edge_directional_progression_600.json
+2026-11-28T21:40:45.6958007Z Verified NUMERIA_P93V40/edge_directional_progression_600.json

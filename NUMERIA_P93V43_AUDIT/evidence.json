@@ -1,0 +1,92 @@
+{
+  "schema": "NUMERIA.P93V43.AUDIT_EVIDENCE.1",
+  "base_commit": "8f236aca48db209badebb60269602994884ad714",
+  "scope": "GitHub CI log verification and archived certificate reconciliation; not a new local Arb replay",
+  "v42_commit": "d4bcca56fb5fcdd8dd91857eb861cd39feadfed3",
+  "v42_artifact": 15246723306,
+  "v40_progression_bits": 512,
+  "v40_progression_order": 120,
+  "infinite_cutoff": 3309,
+  "stages": [
+    {
+      "modes": 400,
+      "split": 200,
+      "certified": true,
+      "sectors": [
+        {
+          "parity": 0,
+          "status": "certified",
+          "corrected_head_sha256": "78a9c58092a57b70e27dbd14a886608c285220ae3e2f9f0807052868f3301285",
+          "schur_floor_lower_dyadic": [
+            "4226715438524488464204312156361722925869573522001408927805914100195593781609916942542740960476568998367724112727117857791686933983609812279919163921096385",
+            -516
+          ]
+        },
+        {
+          "parity": 1,
+          "status": "certified",
+          "corrected_head_sha256": "0f348432c899f405e6bc4cc703813b6ba9e3a112c11e5e0be4fb88b4ffa83f08",
+          "schur_floor_lower_dyadic": [
+            "8459039545873978635165416949771743790223373588280314458196443023138055204001169203683841644882299760085080810465601038116184104992474634486370675646535183",
+            -517
+          ]
+        }
+      ]
+    },
+    {
+      "modes": 600,
+      "split": 400,
+      "certified": true,
+      "sectors": [
+        {
+          "parity": 0,
+          "status": "certified",
+          "corrected_head_sha256": "86cbf5673cbafb5a66eac24a09ed345f9bdc70970a1177ec701b39d00c1d8875",
+          "retained_head_sha256": "78a9c58092a57b70e27dbd14a886608c285220ae3e2f9f0807052868f3301285",
+          "schur_floor_lower_dyadic": [
+            "278490047745323646089656376789990338386258003128855494516775370974746916994626317416984269283942484425319459607588206580608053036461594615642146893318985",
+            -512
+          ]
+        },
+        {
+          "parity": 1,
+          "status": "certified",
+          "corrected_head_sha256": "74387d666e80bd900f48f32cfffe634e10b2d99b12ec1452816f6b43c006cf90",
+          "retained_head_sha256": "0f348432c899f405e6bc4cc703813b6ba9e3a112c11e5e0be4fb88b4ffa83f08",
+          "schur_floor_lower_dyadic": [
+            "8912621223102696302442402468216957201281455457902033570385328391129411828473909248604963082449724223671805198164648097984299036544573600884495931272557043",
+            -517
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "run": 46191608568,
+      "job": 141123420640,
+      "expected": "Verified NUMERIA_P93V40/prefix_unshifted_400.json",
+      "source": "https://github.com/jbarumby/scicalc/actions/runs/46191608568/job/141123420640",
+      "archived_excerpt": "job-141123420640.log",
+      "matched": true
+    },
+    {
+      "run": 46191608568,
+      "job": 141123420426,
+      "expected": "Verified NUMERIA_P93V40/edge_directional_progression_600.json",
+      "source": "https://github.com/jbarumby/scicalc/actions/runs/46191608568/job/141123420426",
+      "archived_excerpt": "job-141123420426.log",
+      "matched": true
+    },
+    {
+      "run": 46100274217,
+      "job": 140840900321,
+      "expected": "\"certified\": true",
+      "source": "https://github.com/jbarumby/scicalc/actions/runs/46100274217/job/140840900321",
+      "archived_excerpt": "job-140840900321.log",
+      "matched": true
+    }
+  ],
+  "remaining_modes_per_parity": 2709,
+  "crossing_certified": false
+}

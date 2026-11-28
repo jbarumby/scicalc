@@ -1,0 +1,8 @@
+2026-11-28T02:54:22.4422623Z Verified NUMERIA_P93V40/edge_schur_complement.json
+2026-11-28T02:54:22.5470755Z Synthetic positive/negative Schur checks passed
+2026-11-28T02:54:22.6313352Z Synthetic positive/negative Schur checks passed
+2026-11-28T02:54:22.6452849Z python -O -m NUMERIA_P93V42_DIRECTIONAL.extend --modes 400 --split 200 --bits 768 --out directional-results/400.json
+2026-11-28T03:09:08.6452082Z {"certified": true, "sectors": [{"parity": 0, "status": "certified"}, {"parity": 1, "status": "certified"}]}
+2026-11-28T03:09:08.6943585Z   python -O -m NUMERIA_P93V42_DIRECTIONAL.extend --modes 600 --split 400 --bits 768 --out directional-results/600.json
+2026-11-28T03:47:15.0053919Z {"certified": true, "sectors": [{"parity": 0, "status": "certified"}, {"parity": 1, "status": "certified"}]}
+2026-11-28T03:47:16.2403438Z Artifact directional-results.zip successfully finalized. Artifact ID 15246723306
