@@ -77,10 +77,11 @@ A montagem usa 512 bits, 345 painéis de Gauss–Legendre de ordem 120 e uma cot
 
 | Prefixo por paridade | Modos eliminados | Piso par do complemento de Schur | Piso ímpar do complemento de Schur |
 | ---: | ---: | ---: | ---: |
-| 400 | 200 | $0{,}01970$ | $0{,}01971$ |
+| 400 | 200 | $0{,}0197026$ | $0{,}0197157$ |
+| 600 | 400 | $0{,}0207707$ | $0{,}0207729$ |
 
-O certificado da progressão prova a positividade da compressão no tamanho executado. O corte de 3.309 permanece fixo e a certificação do espaço inteiro exige completar o bloco entre o último prefixo verificado e esse corte. [Certificado da progressão](edge_directional_progression.json)
+Os hashes SHA-256 dos blocos corrigidos de 400 coincidem com os hashes dos blocos reaproveitados na execução de 600. A progressão prova a positividade das duas compressões de 600 modos da condição direcional, com o termo de 16. O corte de 3.309 permanece fixo. A certificação do espaço inteiro exige verificar os modos 601–3.309 e seu acoplamento aos 600 primeiros. [Certificado de 400 modos](edge_directional_progression.json) · [Certificado até 600 modos](edge_directional_progression_600.json)
 
 ```sh
-python -O -m NUMERIA_P93V40.directional_progression --verify NUMERIA_P93V40/edge_directional_progression.json
+python -O -m NUMERIA_P93V40.directional_progression --verify NUMERIA_P93V40/edge_directional_progression_600.json
 ```

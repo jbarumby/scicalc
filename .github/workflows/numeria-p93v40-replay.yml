@@ -132,4 +132,4 @@ jobs:
       - name: Reassemble the directional Schur progression
         env:
           OPENBLAS_NUM_THREADS: "1"
-        run: python -O -m NUMERIA_P93V40.directional_progression --verify NUMERIA_P93V40/edge_directional_progression.json
+        run: python -O -m NUMERIA_P93V40.directional_progression --verify NUMERIA_P93V40/edge_directional_progression_600.json
