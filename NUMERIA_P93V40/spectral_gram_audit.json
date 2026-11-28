@@ -1,0 +1,42 @@
+{
+  "schema": "NUMERIA.P93V40.SPECTRAL_GRAM_AUDIT.1",
+  "scope": "one quadrature panel; independent of the published Schur certificates",
+  "frequency_panel": [
+    3904,
+    3920
+  ],
+  "quadrature_order": 120,
+  "precision_bits": 384,
+  "first_mode_per_parity": 601,
+  "mode_count_per_parity": 200,
+  "fractional_bits": 48,
+  "quadrature_entry_error_exact": "45474735088646411895751953125/16636018164724889157470485104858502220618622452254899451022877483687727846833753738239846436624837468584347265768421430973844946944",
+  "sectors": [
+    {
+      "parity": 0,
+      "positive_nodes": 113,
+      "negative_nodes": 7,
+      "quantization_operator_error_upper_dyadic": [
+        "21496551264440183682208256831042484726110630552737975964393057746390389940019440483443414828169737085197470068906887",
+        -425
+      ],
+      "direct_difference_row_sum_upper_dyadic": [
+        "18378521667748550736043582864710610360567980881984743411057886153834126043993056352468120393641918175829529",
+        -398
+      ]
+    },
+    {
+      "parity": 1,
+      "positive_nodes": 113,
+      "negative_nodes": 7,
+      "quantization_operator_error_upper_dyadic": [
+        "21503393236343100812380927584159668749820141025813716478634903197410426896639295162336514131827534873002232148398299",
+        -425
+      ],
+      "direct_difference_row_sum_upper_dyadic": [
+        "2093132658238037991280877965968674451582906267292178559956445850184349971913020929317212891927113541581491",
+        -395
+      ]
+    }
+  ]
+}
