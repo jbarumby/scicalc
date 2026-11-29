@@ -1,6 +1,6 @@
 # NUMERIA–RIEMANN P93-V.55
 
-A cabeça direta de posto zero está certificada até **2.000 modos por paridade** por transferência exata da V.49. A V.55 também montou e certificou diretamente as duas paridades em 600 e 800 modos. O próximo ponto de cálculo é 2.250 modos. O cruzamento de \(16=2^4\) na janela racional continua pendente.
+A cabeça direta de posto zero está certificada até **2.000 modos por paridade** por transferência exata da V.49. A V.55 também montou e certificou diretamente as duas paridades em 600 e 800 modos. O cálculo de 2.250 modos fornece o checkpoint para a ampliação a 2.500. O cruzamento de \(16=2^4\) na janela racional continua pendente.
 
 ## Resultados executados
 
@@ -56,6 +56,10 @@ python -u -O -m NUMERIA_P93V55_ADAPTIVE.progress --target 800 --rank 0 --bits 51
 
 Para retomar, use `--resume`, `--resume-modes` e `--resume-sha256` com o arquivo `head-<N>-rank-<r>-p<bits>.gz`, suas dimensões e o digest `data_sha256` obtido de um registro de execução confiável. O digest se refere ao conteúdo descomprimido. O verificador exige os parâmetros e a montagem correspondentes. Os binários originais de 600 e 800 ficaram no armazenamento temporário da execução local. Esta branch preserva seus certificados JSON e o workflow publica o último checkpoint validado como artefato de execução. [Workflow](../.github/workflows/numeria-p93v55-adaptive.yml) · [Execução para 2.250 modos](https://github.com/jbarumby/scicalc/actions/runs/46287516817)
 
+O workflow da extensão a 2.500 aguarda a conclusão bem-sucedida do run de 2.250. Ele valida o SHA-256 dos dois ZIPs e a correspondência entre a progressão, o estágio de 2.250 e o checkpoint. Com `--resume-proof`, a nova etapa usa os pisos autenticados das duas paridades e monta apenas os blocos novos. A verificação dirigida tenta primeiro o complemento de Schur de ordem 250 e guarda o diagnóstico se precisar da congruência completa. [Demonstração da extensão](PROOF.md#ampliação-com-o-piso-do-prefixo-anterior)
+
 ## Escopo matemático
 
 O alvo é a positividade da condição de Schur direta em toda a cabeça de 3.150 modos de cada paridade. A conclusão para a janela exige ainda validar a aplicação conjunta do piso do complemento infinito, dos débitos cruzados e da transferência na borda de 16. O resultado para a janela abrangeria um espaço de funções de dimensão infinita com suporte de largura limitada. Uma prova da Hipótese de Riemann exigiria positividade para a classe completa de funções de teste do critério de Weil. [Demonstração](PROOF.md) · [LaTeX](PROOF.tex) · [Condições e pendências](LEDGER.md)
+
+O módulo `final_crossing` exige a progressão autenticada de 3.150 nas duas paridades e verifica seu vínculo com os parâmetros e as estimativas exteriores. A opção `--replay-spectral` reproduz as cotas de déficit em Arb antes de emitir o relatório da janela. O verificador rejeita o certificado parcial de 800 modos. [Verificador da janela](final_crossing.py)

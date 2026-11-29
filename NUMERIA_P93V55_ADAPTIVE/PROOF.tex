@@ -114,6 +114,14 @@ Todo termo da verificação usa Arb. Os pontos médios fornecem somente as propo
 \(\begin{pmatrix}H&C_r\\C_r^*&I_r/w\end{pmatrix}\)
 dá \(H-wC_rC_r^*\succ0\). No posto 16, o teste adicional tem dimensão 16. Um piso na base original é \(\alpha/\|R\|_F^2\). Se \(I_r-wU\succeq\beta I_r\), \(0<\beta\le1\), então \(H-wC_rC_r^*\succeq\beta H\), pelo limite sobre os valores singulares de \(H^{-1/2}C_r\). Para o posto zero usa-se \(\beta=1\).
 
+\subsection{Ampliação com o piso do prefixo anterior}
+
+Em posto zero, escreva \(H'=\begin{pmatrix}A&B\\B^*&D\end{pmatrix}\) e use o piso certificado \(A\succeq\alpha I\) do bloco anterior. Para \(h=\alpha/2\), defina \(A_h=A-hI\) e \(E=B-A_hX\) com \(X\) diádica. A identidade residual dá
+\[
+ D-hI-B^*A_h^{-1}B\succeq D-hI-X^*B-E^*X-\frac{E^*E}{\alpha-h}.
+\]
+Se o membro direito for positivo por congruência dirigida, o complemento de Schur dá \(H'\succeq hI\). O teste de 2.250 para 2.500 requer uma proposta de solução com \(A_h\) e uma congruência de ordem 250.
+
 \subsection{Transferência da V.49 em posto zero}
 
 Na banda \([4250,4500]\) a V.49 usa coeficiente uniforme \(b_{49}>0\). A verificação racional reproduz o orçamento da V.49, audita a igualdade dos outros débitos e verifica \(0\le b_jq_j(s)\le b_{49}\) nos extremos de cada faixa \(l_j\le s\le u_j\). Como \(q_j\) é afim, a diferença dos débitos tem forma quadrática

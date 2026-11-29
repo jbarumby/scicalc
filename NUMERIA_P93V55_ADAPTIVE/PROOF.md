@@ -125,6 +125,15 @@ mostra que \(I_r-wU\succ0\) certifica \(H-wC_rC_r^*\succ0\). Em posto 16, o test
 
 Um piso comparável em coordenadas originais é \(H\succeq \alpha I/\|R\|_F^2\). Se \(I_r-wU\succeq\beta I_r\) com \(0<\beta\le1\), os valores singulares de \(H^{-1/2}C_r\) dão \(H-wC_rC_r^*\succeq\beta H\). Use \(\beta=1\) para posto zero.
 
+### Ampliação com o piso do prefixo anterior
+
+Em posto zero, escreva a cabeça ampliada como \(H'=\begin{pmatrix}A&B\\B^*&D\end{pmatrix}\). Os blocos antigos são preservados na montagem. Se o certificado autenticado do prefixo dá \(A\succeq\alpha I\), tome \(h=\alpha/2\) e \(A_h=A-hI\succeq(\alpha-h)I\). Para uma proposta diádica \(X\), calcule em Arb o resíduo \(E=B-A_hX\). A mesma identidade residual dá
+\[
+ D-hI-B^*A_h^{-1}B
+ \succeq D-hI-X^*B-E^*X-\frac{E^*E}{\alpha-h}.
+\]
+O membro direito é simétrico porque \(E=B-A_hX\). Quando a congruência intervalar do bloco menor fornece um piso positivo, obtemos \(H'\succeq hI\). De 2.250 para 2.500 a congruência é de ordem 250. A proposta ainda requer uma resolução com a cabeça antiga. Em caso inconclusivo, a execução preserva o diagnóstico e tenta a congruência da cabeça ampliada.
+
 ### Transferência exata da V.49 em posto zero
 
 A V.49 usa um coeficiente uniforme \(b_{49}>0\) no débito de concentração da banda \([4250,4500]\). O programa `transfer_rank0.py` reproduz os parâmetros racionais da V.49, verifica que os demais débitos coincidem e testa, em cada painel \(J_j\), a desigualdade racional \(0\le b_jq_j(s)\le b_{49}\) para \(l_j\le s\le u_j\). Basta testar os dois extremos porque \(q_j\) é afim. Para qualquer vetor finito \(v\), a diferença entre o débito antigo e o novo tem forma quadrática \(\sum_j\int_{J_j}(b_{49}-b_jq_j(s))|F_{P,J_j}v|^2\,dt\ge0\), com o mesmo fator de simetria para as frequências negativas. Portanto \(H_{55,0}\succeq H_{49}\) e todo prefixo da cabeça V.49 certificado no corte exterior 3150 é também positivo na V.55 em posto zero. A implicação usa a banda final em posto zero e os certificados matriciais históricos verificados pelos hashes.
