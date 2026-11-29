@@ -1,0 +1,39 @@
+name: NUMERIA P93-V.51 local spectral chords
+on:
+  push:
+    branches: [numeria-p93v51-local-chords]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  local-chords:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r NUMERIA_P93V40/requirements.txt
+      - name: Verify input and local rational chords
+        run: |
+          sha256sum -c NUMERIA_P93V40/SHA256SUMS
+          (cd NUMERIA_P93V39 && sha256sum -c SHA256SUMS.txt)
+          python -O -m NUMERIA_P93V40.v38_audit --verify NUMERIA_P93V40/v38_audit.json
+          mkdir -p results
+          python -m NUMERIA_P93V51_CHORDS.local_bounds > results/normal.json
+          python -O -m NUMERIA_P93V51_CHORDS.local_bounds > results/optimized.json
+          cmp results/normal.json results/optimized.json
+      - name: Test local-chord heads
+        run: |
+          set -euo pipefail
+          python -u -O -m NUMERIA_P93V51_CHORDS.progress --target 400 --out results 2>&1 | tee results/replay.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v51-local-chords
+          path: results/
