@@ -21,6 +21,8 @@ A transferência usa os mesmos débitos fora da última banda espectral. Nos 17 
 
 Os cinco runs históricos terminaram com sucesso. A auditoria verificou o SHA-256 de sete ZIPs contra os digests do GitHub Actions e conferiu 81 arquivos incorporados. Os dois artefatos da V.53 vieram sem manifesto próprio. O registro local contém os hashes de cada arquivo e a proveniência dos ZIPs. Foram reproduzidos os orçamentos analíticos relevantes sem repetir as montagens pesadas. [Proveniência histórica](evidence/github_actions.json)
 
+Reproduzimos o déficit espectral de 1.600 a 4.500 e de 4.500 a \(10^6\), além do certificado de absorção do termo de borda. Na segunda faixa, a aritmética Arb a 128 bits confirmou as 9.833 folhas tabuladas, as 681.817 folhas nas lacunas e a cota de Binet além de \(10^6\). [Faixa de 1.600 a 4.500](../NUMERIA_P93V40/v38_audit.json) · [Faixa a partir de 4.500](../NUMERIA_P93V40/spectral_replay.json) · [Certificado de borda](../NUMERIA_P93V40/edge_schur_complement.json)
+
 ## Parâmetros e reprodução
 
 Use \(T=4500\), localização de 600 modos, \(c=1387/1000\), a meia-largura racional histórica registrada no certificado, GL120 e Arb a 512 bits. O módulo de progressão também aceita 768 e 1.024 bits para diagnósticos de arredondamento. O corte exterior permanece em 3.150 modos por paridade. [Auditoria analítica](analytic_audit.json)
@@ -38,6 +40,9 @@ python -O -m NUMERIA_P93V55_ADAPTIVE.analytic_audit \
   --verify NUMERIA_P93V55_ADAPTIVE/analytic_audit.json
 python -O -m NUMERIA_P93V55_ADAPTIVE.transfer_rank0 \
   --verify NUMERIA_P93V55_ADAPTIVE/certificates/transfer_rank0.json
+python -O -m NUMERIA_P93V40.v38_audit --verify NUMERIA_P93V40/v38_audit.json
+python -O -m NUMERIA_P93V40.spectral_replay --verify NUMERIA_P93V40/spectral_replay.json
+python -O -m NUMERIA_P93V40.edge_schur --verify NUMERIA_P93V40/edge_schur_complement.json
 ```
 
 A comparação até 400 modos e a progressão direta até 800 são reproduzíveis com os comandos abaixo. A progressão grava os recintos das matrizes em arquivos comprimidos, compara a restauração entrada a entrada e preserva os blocos nas ampliações.
@@ -49,7 +54,7 @@ python -u -O -m NUMERIA_P93V55_ADAPTIVE.progress --target 800 --rank 0 --bits 51
   --out results/direct --checkpoints checkpoints
 ```
 
-Para retomar, use `--resume`, `--resume-modes` e `--resume-sha256` com o arquivo `head-<N>-rank-<r>-p<bits>.gz`, suas dimensões e o digest `data_sha256` obtido de um registro de execução confiável. O digest se refere ao conteúdo descomprimido. O verificador exige os parâmetros e a montagem correspondentes. Os checkpoints grandes são artefatos de execução. [Workflow](../.github/workflows/numeria-p93v55-adaptive.yml)
+Para retomar, use `--resume`, `--resume-modes` e `--resume-sha256` com o arquivo `head-<N>-rank-<r>-p<bits>.gz`, suas dimensões e o digest `data_sha256` obtido de um registro de execução confiável. O digest se refere ao conteúdo descomprimido. O verificador exige os parâmetros e a montagem correspondentes. Os binários originais de 600 e 800 ficaram no armazenamento temporário da execução local. Esta branch preserva seus certificados JSON e o workflow publica o último checkpoint validado como artefato de execução. [Workflow](../.github/workflows/numeria-p93v55-adaptive.yml) · [Execução para 2.250 modos](https://github.com/jbarumby/scicalc/actions/runs/46287516817)
 
 ## Escopo matemático
 

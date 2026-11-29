@@ -9,6 +9,7 @@
 | Identidade residual e Schur reduzido | A expansão da inversa e a congruência dirigida fornecem condições suficientes em cada posto. A comparação executada verifica 200 e 400 modos por paridade nos postos 0, 4, 8, 16 e 32. |
 | Orçamentos exteriores e ordem de Loewner | Cotas racionais das bandas, cordas locais com seus sinais, controle de polo e borda e resto infinito formam a condição de Schur. A dominância da V.55 de posto zero sobre a V.49 foi verificada painel a painel. |
 | Integridade histórica | Cinco runs concluídos, sete arquivos ZIP com digest de transporte verificado e hashes de 81 arquivos conferidos. As duas variantes da V.53 têm hashes inventariados na V.55. |
+| Déficit espectral e absorção na borda | Os recintos de 1.600 a 4.500 e de 4.500 a \(10^6\), a cota de Binet acima de \(10^6\) e o certificado de absorção de borda foram reproduzidos com Arb em Python `-O`. |
 | Retomada intervalar | Gravação atômica dos intervalos diádicos e verificação de contenção em cada entrada restaurada. Os testes cobrem corrupção, metadados incompatíveis, truncamento e recintos simétricos distintos. Os recintos dos estágios 600 e 800 foram restaurados na execução direta. |
 | Cabeça finita de posto zero | Montagem direta em 600 e 800 modos. Transferência exata dos prefixos históricos em 200, 400, 600, 800, 1.000, 1.250, 1.500, 1.750 e 2.000 modos nas duas paridades. |
 | Ampliação da cabeça | Certificações de 2.250, 2.500, 2.750, 3.000 e 3.150 modos pendentes. O primeiro novo alvo é 2.250 em posto zero, com Arb a 512 bits e GL120. |

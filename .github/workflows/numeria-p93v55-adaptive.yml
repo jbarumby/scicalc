@@ -51,6 +51,11 @@ jobs:
           python -O -m unittest discover -s NUMERIA_P93V55_ADAPTIVE -t . -v
           python -O -m NUMERIA_P93V55_ADAPTIVE.analytic_audit --verify NUMERIA_P93V55_ADAPTIVE/analytic_audit.json
           python -O -m NUMERIA_P93V55_ADAPTIVE.transfer_rank0 --verify NUMERIA_P93V55_ADAPTIVE/certificates/transfer_rank0.json
+      - name: Replay the spectral and edge premises for the crossing
+        run: |
+          python -O -m NUMERIA_P93V40.v38_audit --verify NUMERIA_P93V40/v38_audit.json
+          python -O -m NUMERIA_P93V40.spectral_replay --verify NUMERIA_P93V40/spectral_replay.json
+          python -O -m NUMERIA_P93V40.edge_schur --verify NUMERIA_P93V40/edge_schur_complement.json
   direct-head:
     if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[v55-2250]'))
     needs: audit

@@ -8,6 +8,7 @@ from time import perf_counter
 from flint import arb_mat, ctx
 
 from NUMERIA_P93V40.directional_assembly import assemble_directional_base
+from NUMERIA_P93V40.edge_schur import edge_constants
 from NUMERIA_P93V40.transfer import ball
 
 from .budget import ORDER, ROOT, RANKS, digest, plan
@@ -84,6 +85,12 @@ def progress(target, rank, bits, out, checkpoints, *, initial=(), resume=(), inh
             inherited = transfer()
             if inherited["plan_sha256"] != digest(data):
                 raise ArithmeticError("the inherited proof belongs to a different model")
+            if bits != 512:
+                new_edge_remainder = edge_constants()[1]
+                with ctx.workprec(512):
+                    historical_edge_remainder = edge_constants()[1]
+                if not new_edge_remainder <= historical_edge_remainder:
+                    raise ArithmeticError("the new scalar edge debit exceeds the inherited debit")
             inherited_limit = inherited["largest_certified_prefix_per_parity"]
             write(out/"transfer_rank0.json", inherited)
         weight = ball(data["explicit_gram_weight_exact"])
