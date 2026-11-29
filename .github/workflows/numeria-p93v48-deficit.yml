@@ -1,0 +1,62 @@
+name: NUMERIA P93-V.48 rational deficit floor
+on:
+  push:
+    branches: [numeria-p93v48-deficit-floor]
+  workflow_dispatch:
+    inputs:
+      assemble:
+        description: Also execute reinforced head through 1500
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  rational:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r NUMERIA_P93V40/requirements.txt
+      - run: |
+          sha256sum -c NUMERIA_P93V40/SHA256SUMS
+          (cd NUMERIA_P93V39 && sha256sum -c SHA256SUMS.txt)
+          python -O -m NUMERIA_P93V40.v38_audit --verify NUMERIA_P93V40/v38_audit.json
+          mkdir -p results
+          python -m NUMERIA_P93V48_DEFICIT.upgrade > results/normal.json
+          python -O -m NUMERIA_P93V48_DEFICIT.upgrade > results/optimized.json
+          cmp results/normal.json results/optimized.json
+          python -m NUMERIA_P93V47_CAPS.capped_bands > results/v47.json
+          python -c 'import json; from NUMERIA_P93V48_DEFICIT.adjusted import adjusted_bands; print(json.dumps(adjusted_bands(),indent=2))' > results/adjusted.json
+          (cd results && sha256sum *.json > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v48-rational
+          path: results/
+  reinforced:
+    if: github.event_name == 'workflow_dispatch' && inputs.assemble
+    needs: rational
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r NUMERIA_P93V40/requirements.txt
+      - run: |
+          set -euo pipefail
+          mkdir -p results
+          python -u -O -m NUMERIA_P93V48_DEFICIT.reinforced --target 1500 --out results 2>&1 | tee results/replay.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v48-reinforced
+          path: results/
