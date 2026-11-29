@@ -1,6 +1,6 @@
 # NUMERIA–RIEMANN P93-V.55
 
-A cabeça direta de posto zero está certificada até **2.000 modos por paridade** por transferência exata da V.49. A V.55 também montou e certificou diretamente as duas paridades em 600 e 800 modos. O cálculo de 2.250 modos fornece o checkpoint para a ampliação a 2.500. O cruzamento de \(16=2^4\) na janela racional continua pendente.
+A cabeça direta de posto zero está certificada até **2.500 modos por paridade**. A certificação de 2.250 por congruência dirigida forneceu o checkpoint para a extensão por complemento de Schur. O cruzamento de \(16=2^4\) na janela racional exige completar a cabeça de 3.150 modos e verificar a combinação com a cauda infinita.
 
 ## Resultados executados
 
@@ -14,6 +14,8 @@ A cabeça direta de posto zero está certificada até **2.000 modos por paridade
 | V.55, postos 0, 4, 8, 16 e 32 | 400 | Comparação Arb dos cinco postos, também executada em 200 modos |
 | V.55, posto 0, montagem própria | 800 | Congruência dirigida e restauração dos recintos, também executada em 600 modos |
 | V.55, posto 0, transferência | 2.000 | Comparação exata na ordem de Loewner com a V.49 |
+| V.55, posto 0, cabeça de 2.250 | 2.250 | Congruência dirigida nas duas paridades |
+| V.55, posto 0, cabeça de 2.500 | 2.500 | Complementos de Schur de ordem 250 reaproveitando os pisos de 2.250 |
 
 Os cinco postos passaram em 200 e 400 modos, nas duas paridades. Em 400 modos, o posto zero obteve o melhor piso absoluto certificado na pior paridade. Os pisos par e ímpar são aproximadamente \(2,267\cdot 10^{-75}\) e \(3,308\cdot 10^{-71}\). Os valores diádicos, os pisos das cabeças residuais e dos complementos reduzidos e as cotas da norma de Frobenius do resíduo constam no certificado. O par de verificações levou 18,15 s em posto zero e entre 29,25 e 38,81 s em postos positivos. O pico acumulado do processo na comparação foi 643.292 KiB, incluindo a montagem comum. [Comparação de postos](certificates/rank_comparison.json) · [Medições](certificates/rank_comparison_timing.json)
 
@@ -56,10 +58,10 @@ python -u -O -m NUMERIA_P93V55_ADAPTIVE.progress --target 800 --rank 0 --bits 51
 
 Para retomar, use `--resume`, `--resume-modes` e `--resume-sha256` com o arquivo `head-<N>-rank-<r>-p<bits>.gz`, suas dimensões e o digest `data_sha256` obtido de um registro de execução confiável. O digest se refere ao conteúdo descomprimido. O verificador exige os parâmetros e a montagem correspondentes. Os binários originais de 600 e 800 ficaram no armazenamento temporário da execução local. Esta branch preserva seus certificados JSON e o workflow publica o último checkpoint validado como artefato de execução. [Workflow](../.github/workflows/numeria-p93v55-adaptive.yml) · [Execução para 2.250 modos](https://github.com/jbarumby/scicalc/actions/runs/46287516817)
 
-O workflow da extensão a 2.500 aguarda a conclusão bem-sucedida do run de 2.250. Ele valida o SHA-256 dos dois ZIPs e a correspondência entre a progressão, o estágio de 2.250 e o checkpoint. Com `--resume-proof`, a nova etapa usa os pisos autenticados das duas paridades e monta apenas os blocos novos. A verificação dirigida tenta primeiro o complemento de Schur de ordem 250 e guarda o diagnóstico se precisar da congruência completa. [Demonstração da extensão](PROOF.md#ampliação-com-o-piso-do-prefixo-anterior)
+A extensão de 2.250 a 2.500 terminou com sucesso em posto zero e certificou pisos absolutos de cerca de \(1,100\cdot10^{-75}\) e \(1,610\cdot10^{-71}\) nos setores par e ímpar. O workflow validou os dois ZIPs da etapa de 2.250 e o SHA-256 do conteúdo descomprimido antes da retomada. A próxima execução retoma o checkpoint de 2.500 com `--resume-proof` e verifica 2.750, 3.000 e 3.150. Se uma etapa ficar inconclusiva, o workflow registra o diagnóstico e disponibiliza o último checkpoint certificado produzido na execução. [Execução de 2.500](https://github.com/jbarumby/scicalc/actions/runs/46292170202) · [Proveniência](evidence/v55_recent_runs.json) · [Demonstração da extensão](PROOF.md#ampliação-com-o-piso-do-prefixo-anterior)
 
 ## Escopo matemático
 
 O alvo é a positividade da condição de Schur direta em toda a cabeça de 3.150 modos de cada paridade. A conclusão para a janela exige ainda validar a aplicação conjunta do piso do complemento infinito, dos débitos cruzados e da transferência na borda de 16. O resultado para a janela abrangeria um espaço de funções de dimensão infinita com suporte de largura limitada. Uma prova da Hipótese de Riemann exigiria positividade para a classe completa de funções de teste do critério de Weil. [Demonstração](PROOF.md) · [LaTeX](PROOF.tex) · [Condições e pendências](LEDGER.md)
 
-O módulo `final_crossing` exige a progressão autenticada de 3.150 nas duas paridades e verifica seu vínculo com os parâmetros e as estimativas exteriores. A opção `--replay-spectral` reproduz as cotas de déficit em Arb antes de emitir o relatório da janela. O verificador rejeita o certificado parcial de 800 modos. [Verificador da janela](final_crossing.py)
+O módulo `final_crossing` exige a progressão autenticada de 3.150 nas duas paridades e verifica seu vínculo com os parâmetros e as estimativas exteriores. Uma execução retomada conserva o certificado de origem em `resumed_from.json`. A opção `--replay-spectral` reproduz as cotas de déficit em Arb antes de emitir o relatório da janela. O verificador rejeitou a progressão parcial de 2.500 modos. [Verificador da janela](final_crossing.py)

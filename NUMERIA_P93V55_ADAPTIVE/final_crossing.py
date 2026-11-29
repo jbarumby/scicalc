@@ -22,6 +22,7 @@ from NUMERIA_P93V49_DIRECT.direct_budget import GAMMA, verified_floors
 
 from .analytic_audit import gl120_bounds
 from .budget import CAP, CUT, ORDER, ROOT, digest, plan
+from .handoff import HandoffError, verify_stage
 from .progress import CHECKPOINTS, checkpoint_context
 from .scan import write
 from .transfer_rank0 import transfer
@@ -75,14 +76,18 @@ def _invalid_number(value):
     raise CrossingRefused(f"nonfinite JSON value {value}")
 
 
+def _json_object(raw, path):
+    result = json.loads(raw, object_pairs_hook=_ordered_object, parse_constant=_invalid_number)
+    require(isinstance(result, dict), f"{path.name} must contain a JSON object")
+    return result
+
+
 def authenticated_json(path, expected_sha256):
     path = Path(path)
     require(_is_hash(expected_sha256), "a trusted raw SHA-256 is required")
     raw = path.read_bytes()
     require(sha256(raw).hexdigest() == expected_sha256, f"SHA-256 mismatch for {path.name}")
-    result = json.loads(raw, object_pairs_hook=_ordered_object, parse_constant=_invalid_number)
-    require(isinstance(result, dict), f"{path.name} must contain a JSON object")
-    return result
+    return _json_object(raw, path)
 
 
 def _dyadic(value, label):
@@ -161,17 +166,49 @@ def _validate_leading(stage, previous, parity, sector):
     proof_sha = stage.get("leading_stage_sha256")
     require(_is_hash(checkpoint_sha) and _is_hash(proof_sha),
             "a shifted Schur extension needs its leading proof and checkpoint digests")
-    if previous is None:
-        require(checkpoint_sha == stage.get("resumed_data_sha256"),
-                "leading block does not match the authenticated resumed checkpoint")
-        return
+    require(previous is not None, "a shifted Schur extension lacks its preceding parity proof")
     proof_bytes = (json.dumps(previous, indent=2) + "\n").encode()
+    previous_sectors = {row["parity"]: row for row in previous["sectors"]}
     require(checkpoint_sha == previous["checkpoint"]["data_sha256"]
             and sha256(proof_bytes).hexdigest() == proof_sha
             and sector["leading_modes"] == previous["modes"]
-            and sector["leading_floor_lower_dyadic"] == previous["sectors"][parity].get(
+            and sector["leading_floor_lower_dyadic"] == previous_sectors[parity].get(
                 "whole_head_floor_lower_dyadic"),
             f"leading proof does not match the previous stage for parity {parity}")
+
+
+def _validate_checkpoint(stage, data, modes, bits):
+    context = checkpoint_context(data, modes, 0, bits)
+    checkpoint = stage.get("checkpoint")
+    require(isinstance(checkpoint, dict) and digest(checkpoint.get("context")) == digest(context)
+            and checkpoint.get("file") == f"head-{modes}-rank-0-p{bits}.gz"
+            and _is_hash(checkpoint.get("data_sha256"))
+            and type(checkpoint.get("gzip_bytes")) is int and checkpoint["gzip_bytes"] > 0
+            and checkpoint.get("restoration") == "checked containment of every live triangular entry",
+            f"invalid plan binding or checkpoint for {modes} modes")
+    return checkpoint
+
+
+def _validate_origin(origin, first, data, bits):
+    require(isinstance(origin, dict), "the authenticated resumed checkpoint needs resumed_from.json")
+    prior = origin.get("stage")
+    modes = first.get("modes")
+    require(isinstance(prior, dict) and type(modes) is int and modes in CHECKPOINTS[1:],
+            "invalid stage for the resumed predecessor")
+    leading = CHECKPOINTS[CHECKPOINTS.index(modes) - 1]
+    expected_sha = first.get("leading_stage_sha256")
+    proof_sha = sha256((json.dumps(prior, indent=2) + "\n").encode()).hexdigest()
+    require(proof_sha == origin.get("stage_sha256") == expected_sha,
+            "resumed predecessor stage SHA-256 differs from the progression")
+    try:
+        verify_stage(prior, leading)
+    except HandoffError as error:
+        raise CrossingRefused(f"resumed predecessor parity proof failed: {error}") from error
+    checkpoint = _validate_checkpoint(prior, data, leading, bits)
+    require(checkpoint["data_sha256"] == first.get("leading_checkpoint_data_sha256")
+            == first.get("resumed_data_sha256"),
+            "leading block does not match the authenticated resumed checkpoint")
+    return prior
 
 
 def _rank_zero_chord_error(data, quadrature):
@@ -182,13 +219,16 @@ def _rank_zero_chord_error(data, quadrature):
                 for row, weight in common + merged), Fraction(0))
 
 
-def validate_progression(record, data, quadrature):
+def validate_progression(record, data, quadrature, *, origin=None):
     """Check the structure and plan binding of the authenticated progression."""
     bits, stages = _header(record)
     require(record.get("analytic_budget_sha256") == digest(data),
             "progression belongs to a different analytic budget")
     chord_error = str(_rank_zero_chord_error(data, quadrature))
-    previous = None
+    first = stages[0]
+    require(isinstance(first, dict), "invalid first stage")
+    linked = "leading_stage_sha256" in first or "leading_checkpoint_data_sha256" in first
+    previous = _validate_origin(origin, first, data, bits) if linked else None
     inherited = None
     for stage in stages:
         require(isinstance(stage, dict), "invalid stage")
@@ -196,14 +236,7 @@ def validate_progression(record, data, quadrature):
         require(type(modes) is int and modes in CHECKPOINTS
                 and (previous is None or previous["modes"] < modes)
                 and stage.get("certified") is True, "stage order or status is invalid")
-        expected_context = checkpoint_context(data, modes, 0, bits)
-        checkpoint = stage.get("checkpoint")
-        require(isinstance(checkpoint, dict) and digest(checkpoint.get("context")) == digest(expected_context)
-                and checkpoint.get("file") == f"head-{modes}-rank-0-p{bits}.gz"
-                and _is_hash(checkpoint.get("data_sha256"))
-                and type(checkpoint.get("gzip_bytes")) is int and checkpoint["gzip_bytes"] > 0
-                and checkpoint.get("restoration") == "checked containment of every live triangular entry",
-                f"invalid plan binding or checkpoint for {modes} modes")
+        checkpoint = _validate_checkpoint(stage, data, modes, bits)
         resumed = stage.get("resumed_data_sha256")
         require(resumed is None or _is_hash(resumed), "malformed resume digest")
         metadata = stage.get("metadata")
@@ -302,12 +335,19 @@ def analytic_hypotheses(data, refs, bits, *, replay_spectral=False):
     }
 
 
-def verify(progression, trusted_sha256, *, replay_spectral=False):
+def verify(progression, trusted_sha256, *, replay_spectral=False, resumed_from=None):
     """Close the stated finite window for a complete, trusted matrix run."""
+    progression = Path(progression)
     record = authenticated_json(progression, trusted_sha256)
-    _header(record)  # Refuse a partial run before replaying expensive estimates.
+    _, stages = _header(record)  # Refuse a partial run before replaying expensive estimates.
+    first = stages[0]
+    origin = None
+    if isinstance(first, dict) and ("leading_stage_sha256" in first or "leading_checkpoint_data_sha256" in first):
+        path = Path(resumed_from) if resumed_from else progression.with_name("resumed_from.json")
+        require(path.is_file(), "the authenticated resumed checkpoint needs resumed_from.json")
+        origin = _json_object(path.read_bytes(), path)
     data, refs = plan(), _references()
-    bits, checkpoint, heads = validate_progression(record, data, refs["quadrature"]["quadrature"])
+    bits, checkpoint, heads = validate_progression(record, data, refs["quadrature"]["quadrature"], origin=origin)
     estimates = analytic_hypotheses(data, refs, bits, replay_spectral=replay_spectral)
     return {
         "schema": SCHEMA,
@@ -320,6 +360,12 @@ def verify(progression, trusted_sha256, *, replay_spectral=False):
         "trusted_progression_sha256": trusted_sha256,
         "plan_sha256": checkpoint["context"]["plan_sha256"],
         "checkpoint_data_sha256": checkpoint["data_sha256"],
+        "resumed_from": None if origin is None else {
+            "modes": origin["stage"]["modes"], "stage_sha256": origin["stage_sha256"],
+            "checkpoint_data_sha256": origin["stage"]["checkpoint"]["data_sha256"],
+            "head_floors_lower_dyadic": {str(row["parity"]): row["whole_head_floor_lower_dyadic"]
+                                         for row in origin["stage"]["sectors"]},
+        },
         "matrix_scope": "authenticated progression; interval matrices were not rebuilt by this verifier",
         "finite_heads": heads,
         "analytic_hypotheses": estimates,
@@ -335,10 +381,13 @@ def main():
                         help="external trusted SHA-256 of the raw authenticated progression")
     parser.add_argument("--replay-spectral", action="store_true",
                         help="regenerate both V38 and V40 spectral tables")
+    parser.add_argument("--resumed-from", type=Path,
+                        help="predecessor proof sidecar (defaults to resumed_from.json beside the progression)")
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
     try:
-        result = verify(args.progression, args.progression_sha256, replay_spectral=args.replay_spectral)
+        result = verify(args.progression, args.progression_sha256, replay_spectral=args.replay_spectral,
+                        resumed_from=args.resumed_from)
     except (ValueError, ArithmeticError, OSError) as error:
         parser.exit(2, f"Crossing refused: {error}\n")
     if args.out:

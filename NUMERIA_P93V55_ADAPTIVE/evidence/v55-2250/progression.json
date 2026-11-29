@@ -1,0 +1,401 @@
+{
+  "schema": "NUMERIA.P93V55.DIRECT_HEAD.1",
+  "cut": 3150,
+  "precision_bits": 512,
+  "selected_rank": 0,
+  "quadrature_order": 120,
+  "analytic_budget_sha256": "3a030dcff1af596d477523ef656056026ebc9722513c47eb5cc7e6ef105b05da",
+  "stages": [
+    {
+      "modes": 600,
+      "metadata": {
+        "quadrature_order": 120,
+        "quadrature_panels": 345,
+        "quadrature_entry_error_exact": "583854166666666666666666666666666666666875/762145642166990290864647761179972242614403843424065222377723867096038022172794340849684107193235344521442121855812163792833978437326241529856",
+        "inherited_modes": 0,
+        "component_count": 1230,
+        "bands": 9833
+      },
+      "signed_new_columns_remainder": "167544198499035417088489479294203863009879178710051629601120561557046569638956548700668776737765898445248405764168540905123412507662000958674752837396226823329925537109375/75525436480027949323902794728603471867656089985919987755263967942572363566104758409479060521887392705807718214517050895224858737031812969334140487301145770478531723605652312244064769692362873674606167984616310827710762315145370896418303007687533819947159335371420564452286660608",
+      "checkpoint": {
+        "file": "head-600-rank-0-p512.gz",
+        "data_sha256": "b9a11ded32b25db4e12279579e644bd8f71eba6a3bc55d5a84a2f5544ae0d312",
+        "gzip_bytes": 56429730,
+        "context": {
+          "plan_sha256": "86e1e33aa3ff453ba2ec196a9ab30d19a29f3bc31b653938df0afb00f6f2b9ba",
+          "analytic_budget_sha256": "3a030dcff1af596d477523ef656056026ebc9722513c47eb5cc7e6ef105b05da",
+          "modes": 600,
+          "rank": 0,
+          "precision_bits": 512,
+          "cut": 3150,
+          "low_frequency_cutoff": 4500,
+          "width_exact": "69314718055994530941723212145817656807550013436025525412068000949339362197/50000000000000000000000000000000000000000000000000000000000000000000000000",
+          "quadrature_order": 120
+        },
+        "restoration": "checked containment of every live triangular entry"
+      },
+      "resumed_data_sha256": null,
+      "certified": true,
+      "sectors": [
+        {
+          "parity": 0,
+          "status": "certified",
+          "method": "v49_loewner",
+          "supporting_prefix": 2000
+        },
+        {
+          "parity": 1,
+          "status": "certified",
+          "method": "v49_loewner",
+          "supporting_prefix": 2000
+        }
+      ]
+    },
+    {
+      "modes": 800,
+      "metadata": {
+        "quadrature_order": 120,
+        "quadrature_panels": 345,
+        "quadrature_entry_error_exact": "583854166666666666666666666666666666666875/762145642166990290864647761179972242614403843424065222377723867096038022172794340849684107193235344521442121855812163792833978437326241529856",
+        "inherited_modes": 600,
+        "deficit_block_reused": true
+      },
+      "signed_new_columns_remainder": "167544198499035417088489479294203863009879178710051629601120561557046569638956548700668776737765898445248405764168540905123412507662000958674752837396226823329925537109375/75525436480027949323902794728603471867656089985919987755263967942572363566104758409479060521887392705807718214517050895224858737031812969334140487301145770478531723605652312244064769692362873674606167984616310827710762315145370896418303007687533819947159335371420564452286660608",
+      "checkpoint": {
+        "file": "head-800-rank-0-p512.gz",
+        "data_sha256": "10832713a732aee98739db0fbff21e1bc39eaba3dc9f1452a963f65c3dac7726",
+        "gzip_bytes": 100212941,
+        "context": {
+          "plan_sha256": "86e1e33aa3ff453ba2ec196a9ab30d19a29f3bc31b653938df0afb00f6f2b9ba",
+          "analytic_budget_sha256": "3a030dcff1af596d477523ef656056026ebc9722513c47eb5cc7e6ef105b05da",
+          "modes": 800,
+          "rank": 0,
+          "precision_bits": 512,
+          "cut": 3150,
+          "low_frequency_cutoff": 4500,
+          "width_exact": "69314718055994530941723212145817656807550013436025525412068000949339362197/50000000000000000000000000000000000000000000000000000000000000000000000000",
+          "quadrature_order": 120
+        },
+        "restoration": "checked containment of every live triangular entry"
+      },
+      "resumed_data_sha256": null,
+      "certified": true,
+      "sectors": [
+        {
+          "parity": 0,
+          "status": "certified",
+          "method": "v49_loewner",
+          "supporting_prefix": 2000
+        },
+        {
+          "parity": 1,
+          "status": "certified",
+          "method": "v49_loewner",
+          "supporting_prefix": 2000
+        }
+      ]
+    },
+    {
+      "modes": 1000,
+      "metadata": {
+        "quadrature_order": 120,
+        "quadrature_panels": 345,
+        "quadrature_entry_error_exact": "583854166666666666666666666666666666666875/762145642166990290864647761179972242614403843424065222377723867096038022172794340849684107193235344521442121855812163792833978437326241529856",
+        "inherited_modes": 800,
+        "deficit_block_reused": true
+      },
+      "signed_new_columns_remainder": "167544198499035417088489479294203863009879178710051629601120561557046569638956548700668776737765898445248405764168540905123412507662000958674752837396226823329925537109375/75525436480027949323902794728603471867656089985919987755263967942572363566104758409479060521887392705807718214517050895224858737031812969334140487301145770478531723605652312244064769692362873674606167984616310827710762315145370896418303007687533819947159335371420564452286660608",
+      "checkpoint": {
+        "file": "head-1000-rank-0-p512.gz",
+        "data_sha256": "b38f9cae915cc07ca0879cf9ef0cef5fe038cad35f0f39c11caa5d90874b9748",
+        "gzip_bytes": 156509602,
+        "context": {
+          "plan_sha256": "86e1e33aa3ff453ba2ec196a9ab30d19a29f3bc31b653938df0afb00f6f2b9ba",
+          "analytic_budget_sha256": "3a030dcff1af596d477523ef656056026ebc9722513c47eb5cc7e6ef105b05da",
+          "modes": 1000,
+          "rank": 0,
+          "precision_bits": 512,
+          "cut": 3150,
+          "low_frequency_cutoff": 4500,
+          "width_exact": "69314718055994530941723212145817656807550013436025525412068000949339362197/50000000000000000000000000000000000000000000000000000000000000000000000000",
+          "quadrature_order": 120
+        },
+        "restoration": "checked containment of every live triangular entry"
+      },
+      "resumed_data_sha256": null,
+      "certified": true,
+      "sectors": [
+        {
+          "parity": 0,
+          "status": "certified",
+          "method": "v49_loewner",
+          "supporting_prefix": 2000
+        },
+        {
+          "parity": 1,
+          "status": "certified",
+          "method": "v49_loewner",
+          "supporting_prefix": 2000
+        }
+      ]
+    },
+    {
+      "modes": 1250,
+      "metadata": {
+        "quadrature_order": 120,
+        "quadrature_panels": 345,
+        "quadrature_entry_error_exact": "583854166666666666666666666666666666666875/762145642166990290864647761179972242614403843424065222377723867096038022172794340849684107193235344521442121855812163792833978437326241529856",
+        "inherited_modes": 1000,
+        "deficit_block_reused": true
+      },
+      "signed_new_columns_remainder": "167544198499035417088489479294203863009879178710051629601120561557046569638956548700668776737765898445248405764168540905123412507662000958674752837396226823329925537109375/75525436480027949323902794728603471867656089985919987755263967942572363566104758409479060521887392705807718214517050895224858737031812969334140487301145770478531723605652312244064769692362873674606167984616310827710762315145370896418303007687533819947159335371420564452286660608",
+      "checkpoint": {
+        "file": "head-1250-rank-0-p512.gz",
+        "data_sha256": "972a0626fc53442f8dcf848a2dd39dc950e749a49d640d2ac9429677ac9a46f5",
+        "gzip_bytes": 244444961,
+        "context": {
+          "plan_sha256": "86e1e33aa3ff453ba2ec196a9ab30d19a29f3bc31b653938df0afb00f6f2b9ba",
+          "analytic_budget_sha256": "3a030dcff1af596d477523ef656056026ebc9722513c47eb5cc7e6ef105b05da",
+          "modes": 1250,
+          "rank": 0,
+          "precision_bits": 512,
+          "cut": 3150,
+          "low_frequency_cutoff": 4500,
+          "width_exact": "69314718055994530941723212145817656807550013436025525412068000949339362197/50000000000000000000000000000000000000000000000000000000000000000000000000",
+          "quadrature_order": 120
+        },
+        "restoration": "checked containment of every live triangular entry"
+      },
+      "resumed_data_sha256": null,
+      "certified": true,
+      "sectors": [
+        {
+          "parity": 0,
+          "status": "certified",
+          "method": "v49_loewner",
+          "supporting_prefix": 2000
+        },
+        {
+          "parity": 1,
+          "status": "certified",
+          "method": "v49_loewner",
+          "supporting_prefix": 2000
+        }
+      ]
+    },
+    {
+      "modes": 1500,
+      "metadata": {
+        "quadrature_order": 120,
+        "quadrature_panels": 345,
+        "quadrature_entry_error_exact": "583854166666666666666666666666666666666875/762145642166990290864647761179972242614403843424065222377723867096038022172794340849684107193235344521442121855812163792833978437326241529856",
+        "inherited_modes": 1250,
+        "deficit_block_reused": true
+      },
+      "signed_new_columns_remainder": "167544198499035417088489479294203863009879178710051629601120561557046569638956548700668776737765898445248405764168540905123412507662000958674752837396226823329925537109375/75525436480027949323902794728603471867656089985919987755263967942572363566104758409479060521887392705807718214517050895224858737031812969334140487301145770478531723605652312244064769692362873674606167984616310827710762315145370896418303007687533819947159335371420564452286660608",
+      "checkpoint": {
+        "file": "head-1500-rank-0-p512.gz",
+        "data_sha256": "c3885c85a3f32449a3a84bd6733528a2f0139fa03c75df57df7c0c6470d408f5",
+        "gzip_bytes": 351913737,
+        "context": {
+          "plan_sha256": "86e1e33aa3ff453ba2ec196a9ab30d19a29f3bc31b653938df0afb00f6f2b9ba",
+          "analytic_budget_sha256": "3a030dcff1af596d477523ef656056026ebc9722513c47eb5cc7e6ef105b05da",
+          "modes": 1500,
+          "rank": 0,
+          "precision_bits": 512,
+          "cut": 3150,
+          "low_frequency_cutoff": 4500,
+          "width_exact": "69314718055994530941723212145817656807550013436025525412068000949339362197/50000000000000000000000000000000000000000000000000000000000000000000000000",
+          "quadrature_order": 120
+        },
+        "restoration": "checked containment of every live triangular entry"
+      },
+      "resumed_data_sha256": null,
+      "certified": true,
+      "sectors": [
+        {
+          "parity": 0,
+          "status": "certified",
+          "method": "v49_loewner",
+          "supporting_prefix": 2000
+        },
+        {
+          "parity": 1,
+          "status": "certified",
+          "method": "v49_loewner",
+          "supporting_prefix": 2000
+        }
+      ]
+    },
+    {
+      "modes": 1750,
+      "metadata": {
+        "quadrature_order": 120,
+        "quadrature_panels": 345,
+        "quadrature_entry_error_exact": "583854166666666666666666666666666666666875/762145642166990290864647761179972242614403843424065222377723867096038022172794340849684107193235344521442121855812163792833978437326241529856",
+        "inherited_modes": 1500,
+        "deficit_block_reused": true
+      },
+      "signed_new_columns_remainder": "167544198499035417088489479294203863009879178710051629601120561557046569638956548700668776737765898445248405764168540905123412507662000958674752837396226823329925537109375/75525436480027949323902794728603471867656089985919987755263967942572363566104758409479060521887392705807718214517050895224858737031812969334140487301145770478531723605652312244064769692362873674606167984616310827710762315145370896418303007687533819947159335371420564452286660608",
+      "checkpoint": {
+        "file": "head-1750-rank-0-p512.gz",
+        "data_sha256": "57c71d5182724c62b9d4bdc32656967e795ec11a5106350662abfeebe4dca125",
+        "gzip_bytes": 478906112,
+        "context": {
+          "plan_sha256": "86e1e33aa3ff453ba2ec196a9ab30d19a29f3bc31b653938df0afb00f6f2b9ba",
+          "analytic_budget_sha256": "3a030dcff1af596d477523ef656056026ebc9722513c47eb5cc7e6ef105b05da",
+          "modes": 1750,
+          "rank": 0,
+          "precision_bits": 512,
+          "cut": 3150,
+          "low_frequency_cutoff": 4500,
+          "width_exact": "69314718055994530941723212145817656807550013436025525412068000949339362197/50000000000000000000000000000000000000000000000000000000000000000000000000",
+          "quadrature_order": 120
+        },
+        "restoration": "checked containment of every live triangular entry"
+      },
+      "resumed_data_sha256": null,
+      "certified": true,
+      "sectors": [
+        {
+          "parity": 0,
+          "status": "certified",
+          "method": "v49_loewner",
+          "supporting_prefix": 2000
+        },
+        {
+          "parity": 1,
+          "status": "certified",
+          "method": "v49_loewner",
+          "supporting_prefix": 2000
+        }
+      ]
+    },
+    {
+      "modes": 2000,
+      "metadata": {
+        "quadrature_order": 120,
+        "quadrature_panels": 345,
+        "quadrature_entry_error_exact": "583854166666666666666666666666666666666875/762145642166990290864647761179972242614403843424065222377723867096038022172794340849684107193235344521442121855812163792833978437326241529856",
+        "inherited_modes": 1750,
+        "deficit_block_reused": true
+      },
+      "signed_new_columns_remainder": "167544198499035417088489479294203863009879178710051629601120561557046569638956548700668776737765898445248405764168540905123412507662000958674752837396226823329925537109375/75525436480027949323902794728603471867656089985919987755263967942572363566104758409479060521887392705807718214517050895224858737031812969334140487301145770478531723605652312244064769692362873674606167984616310827710762315145370896418303007687533819947159335371420564452286660608",
+      "checkpoint": {
+        "file": "head-2000-rank-0-p512.gz",
+        "data_sha256": "8bc36765b2b7f7f5effdc1ced0ffc66e5562d55f3cfced81199bd118b2be3225",
+        "gzip_bytes": 625423639,
+        "context": {
+          "plan_sha256": "86e1e33aa3ff453ba2ec196a9ab30d19a29f3bc31b653938df0afb00f6f2b9ba",
+          "analytic_budget_sha256": "3a030dcff1af596d477523ef656056026ebc9722513c47eb5cc7e6ef105b05da",
+          "modes": 2000,
+          "rank": 0,
+          "precision_bits": 512,
+          "cut": 3150,
+          "low_frequency_cutoff": 4500,
+          "width_exact": "69314718055994530941723212145817656807550013436025525412068000949339362197/50000000000000000000000000000000000000000000000000000000000000000000000000",
+          "quadrature_order": 120
+        },
+        "restoration": "checked containment of every live triangular entry"
+      },
+      "resumed_data_sha256": null,
+      "certified": true,
+      "sectors": [
+        {
+          "parity": 0,
+          "status": "certified",
+          "method": "v49_loewner",
+          "supporting_prefix": 2000
+        },
+        {
+          "parity": 1,
+          "status": "certified",
+          "method": "v49_loewner",
+          "supporting_prefix": 2000
+        }
+      ]
+    },
+    {
+      "modes": 2250,
+      "metadata": {
+        "quadrature_order": 120,
+        "quadrature_panels": 345,
+        "quadrature_entry_error_exact": "583854166666666666666666666666666666666875/762145642166990290864647761179972242614403843424065222377723867096038022172794340849684107193235344521442121855812163792833978437326241529856",
+        "inherited_modes": 2000,
+        "deficit_block_reused": true
+      },
+      "signed_new_columns_remainder": "167544198499035417088489479294203863009879178710051629601120561557046569638956548700668776737765898445248405764168540905123412507662000958674752837396226823329925537109375/75525436480027949323902794728603471867656089985919987755263967942572363566104758409479060521887392705807718214517050895224858737031812969334140487301145770478531723605652312244064769692362873674606167984616310827710762315145370896418303007687533819947159335371420564452286660608",
+      "checkpoint": {
+        "file": "head-2250-rank-0-p512.gz",
+        "data_sha256": "558c6de6ea87577097d748eff25d801dc7f9f39999edaa17cab9cde20dae7452",
+        "gzip_bytes": 791449116,
+        "context": {
+          "plan_sha256": "86e1e33aa3ff453ba2ec196a9ab30d19a29f3bc31b653938df0afb00f6f2b9ba",
+          "analytic_budget_sha256": "3a030dcff1af596d477523ef656056026ebc9722513c47eb5cc7e6ef105b05da",
+          "modes": 2250,
+          "rank": 0,
+          "precision_bits": 512,
+          "cut": 3150,
+          "low_frequency_cutoff": 4500,
+          "width_exact": "69314718055994530941723212145817656807550013436025525412068000949339362197/50000000000000000000000000000000000000000000000000000000000000000000000000",
+          "quadrature_order": 120
+        },
+        "restoration": "checked containment of every live triangular entry"
+      },
+      "resumed_data_sha256": null,
+      "certified": true,
+      "sectors": [
+        {
+          "parity": 0,
+          "rank": 0,
+          "dimension": 2250,
+          "residual_head_sha256": "4554c35ceb822afc46164968ea328d255d09050d2866df88368070a2e6c86504",
+          "scaled_head_floor_lower_dyadic": [
+            "6703903964971298549786933501214384734225567091206025074485187200545638336182000637968957853453126203434125558479076496400703432198255136975374222567992583",
+            -511
+          ],
+          "residual_head_floor_lower_dyadic": [
+            "6669112830597324944672426373922547037171891699894244433899680376291155846156565373297492882660540878984684639943140859211238986079329689884410644093075063",
+            -759
+          ],
+          "status": "certified",
+          "reduced_gate_floor_lower_dyadic": null,
+          "residual_frobenius_squared_upper_dyadic": [
+            "0",
+            0
+          ],
+          "whole_head_floor_lower_dyadic": [
+            "6669112830597324944672426373922547037171891699894244433899680376291155846156565373297492882660540878984684639943140859211238986079329689884410644093075063",
+            -759
+          ]
+        },
+        {
+          "parity": 1,
+          "rank": 0,
+          "dimension": 2250,
+          "residual_head_sha256": "58836f0fcb091631debd4b52787e4b30eee34114875b93bf42df086c7d3a5bd9",
+          "scaled_head_floor_lower_dyadic": [
+            "13407807929942597099574024985849672686793084363767666298979118162419509949102841939338732982309823681462314006777152597663477433308559574262273931642895913",
+            -512
+          ],
+          "residual_head_floor_lower_dyadic": [
+            "11920866824585520432367611253991480060198960942099305776164359289166246084831184287621936107706288713897279401909723402889957659095565033401038650462813101",
+            -746
+          ],
+          "status": "certified",
+          "reduced_gate_floor_lower_dyadic": null,
+          "residual_frobenius_squared_upper_dyadic": [
+            "0",
+            0
+          ],
+          "whole_head_floor_lower_dyadic": [
+            "11920866824585520432367611253991480060198960942099305776164359289166246084831184287621936107706288713897279401909723402889957659095565033401038650462813101",
+            -746
+          ]
+        }
+      ]
+    }
+  ],
+  "head_at_cut_certified": false,
+  "crossing_certified": false
+}
