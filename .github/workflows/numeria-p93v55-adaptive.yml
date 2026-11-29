@@ -1,0 +1,127 @@
+name: NUMERIA P93-V.55 adaptive rank
+on:
+  push:
+    branches: [numeria-p93v55-adaptive-rank]
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Highest head checkpoint per parity"
+        type: string
+        default: "2250"
+      rank:
+        description: "Explicit rank (0, 4, 8, 16 or 32)"
+        type: string
+        default: "0"
+      precision:
+        description: "Arb precision in bits"
+        type: string
+        default: "512"
+      resume_run:
+        description: "Run ID of a previous V55 checkpoint (optional)"
+        type: string
+      resume_modes:
+        description: "Dimensions of that checkpoint"
+        type: string
+      resume_sha256:
+        description: "Trusted uncompressed checkpoint digest"
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r NUMERIA_P93V40/requirements.txt
+      - name: Verify manifests and both Python modes
+        run: |
+          (cd NUMERIA_P93V39 && sha256sum -c SHA256SUMS.txt)
+          sha256sum -c NUMERIA_P93V40/SHA256SUMS
+          sha256sum -c NUMERIA_P93V55_ADAPTIVE/SHA256SUMS
+          python -m unittest discover -s NUMERIA_P93V55_ADAPTIVE -t . -v
+          python -O -m unittest discover -s NUMERIA_P93V55_ADAPTIVE -t . -v
+          python -O -m NUMERIA_P93V55_ADAPTIVE.analytic_audit --verify NUMERIA_P93V55_ADAPTIVE/analytic_audit.json
+          python -O -m NUMERIA_P93V55_ADAPTIVE.transfer_rank0 --verify NUMERIA_P93V55_ADAPTIVE/certificates/transfer_rank0.json
+  direct-head:
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[v55-2250]'))
+    needs: audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      TARGET: ${{ inputs.target || '2250' }}
+      RANK: ${{ inputs.rank || '0' }}
+      PRECISION: ${{ inputs.precision || '512' }}
+      RESUME_RUN: ${{ inputs.resume_run }}
+      RESUME_MODES: ${{ inputs.resume_modes }}
+      RESUME_SHA256: ${{ inputs.resume_sha256 }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r NUMERIA_P93V40/requirements.txt
+      - uses: actions/download-artifact@v4
+        if: github.event_name == 'workflow_dispatch' && inputs.resume_run != ''
+        with:
+          name: v55-checkpoint
+          path: inherited
+          run-id: ${{ inputs.resume_run }}
+          github-token: ${{ github.token }}
+      - name: Assemble and certify consecutive checkpoints
+        timeout-minutes: 330
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          resume=()
+          inherited=()
+          if [[ -n "$RESUME_RUN" ]]; then
+            [[ "$RESUME_MODES" =~ ^[0-9]+$ && "$RESUME_SHA256" =~ ^[0-9a-f]{64}$ ]]
+            resume=(--resume "inherited/head-${RESUME_MODES}-rank-${RANK}-p${PRECISION}.gz"
+                    --resume-modes "$RESUME_MODES" --resume-sha256 "$RESUME_SHA256")
+          fi
+          if [[ "$RANK" == '0' ]]; then
+            inherited=(--inherit-v49)
+          fi
+          python -u -O -m NUMERIA_P93V55_ADAPTIVE.progress --target "$TARGET" --bits "$PRECISION" \
+            --rank "$RANK" --out results --checkpoints checkpoints "${resume[@]}" "${inherited[@]}" 2>&1 | tee results/replay.log
+      - name: Select the last certified checkpoint
+        if: always()
+        id: retained
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          proof = Path("results/progression.json")
+          if proof.exists():
+              rows = [r for r in json.loads(proof.read_text())["stages"] if r["certified"]]
+              if rows:
+                  checkpoint = Path("checkpoints") / rows[-1]["checkpoint"]["file"]
+                  with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+                      print(f"path={checkpoint}", file=output)
+                      print(f"description={checkpoint.with_suffix('.json')}", file=output)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v55-direct-evidence
+          path: results/
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.retained.outputs.path != ''
+        with:
+          name: v55-checkpoint
+          compression-level: 0
+          path: |
+            ${{ steps.retained.outputs.path }}
+            ${{ steps.retained.outputs.description }}

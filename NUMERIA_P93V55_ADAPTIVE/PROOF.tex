@@ -1,0 +1,129 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=27mm]{geometry}
+
+\title{NUMERIA--RIEMANN P93-V.55\\Condição direta para a janela de \(16\)}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+O corte exterior é \(N=3150\) por paridade, com a meia-largura racional histórica \(a\), \(T=4500\), localização \(600\), \(c=1387/1000\) e quadratura Gauss--Legendre de ordem \(120\). As relações entre operadores são na ordem de Loewner. A positividade de um prefixo certifica a compressão da condição suficiente. A conclusão na janela precisa dos dois blocos de ordem \(3150\) e dos elos espectrais abaixo.
+
+\section{Normalização e minorante de partida}
+
+Para \(\widehat f(t)=\int f(x)e^{itx}\,dx\), a medida de frequência é \(dt/(2\pi)\). Para \(n=2j+p\) na paridade \(p\in\{0,1\}\), a representação integral de \(j_n\) obtida por Rodrigues dá
+\[
+\phi_n(x)=\sqrt{\frac{2n+1}{2a}}P_n(x/a),
+\qquad
+\widehat\phi_n(t)=i^n\sqrt{2a(2n+1)}j_n(at).
+\]
+O produto de duas transformadas na mesma paridade tem fase real \((-1)^{(n-m)/2}\). A contribuição de duas bandas simétricas tem densidade \(2a(2n+1)j_n(at)^2/\pi\) na frequência positiva.
+
+Escreva \(P=P_N\), \(Q=I-P\), \(s(t)=\Psi_9(t)-2\), \(K_T=\mathcal F_a^*m_{s\mathbf 1_{[-T,T]}}\mathcal F_a\) e \(\Pi=2(-1)^pvv^*\), com \(v_j=\langle\phi_{2j+p},e^{x/2}\rangle\). A V.40 verifica o déficit acima de \(T\) nas células e nas lacunas. Binet controla as frequências além da tabela. Young em cada Gram positiva, com \(k_i\) na localização e \(k_i/(k_i-1)\) na cauda, dá a penalidade \(B\) nos primeiros \(600\) modos. Os produtos inteiros de Schur da V.48 limitam a outra parcela por \(cI\).
+
+Temos \(\log16<2a<\log17\). O deslocamento novo tem peso \(\kappa=\log2/4\) e sua interação ocupa as duas faixas de borda de comprimento \(\delta=2a-\log16\). Cauchy--Schwarz dá uma perda no máximo \(\kappa\) vezes a massa nas duas faixas. Young com \(\eta=8/15\) separa a parte de baixa frequência \(g\), até \(\Omega=1600000\), e a parte alta. A perda alta é absorvida pela folga de Binet. Parseval dá \(\|g'\|_\infty^2\le\Omega^3\|f\|^2/(3\pi)\). Na faixa direita, integrar \(2|g(a)|^2+2(a-x)^2\|g'\|_\infty^2\) e usar a simetria na esquerda dá a dedução
+\[
+4\kappa(1+\eta)\delta\,ee^*+
+\frac{4\kappa(1+\eta)\delta^3\Omega^3}{9\pi}I,
+\qquad e(x)=\frac{\sin(\Omega(a-x))}{\pi(a-x)}.
+\]
+O replay dirigido majora esses coeficientes por \(\gamma_*=13/10^{76}\) e \(\varepsilon\), respectivamente. Sob essas premissas, a forma de Weil da janela tem minorante
+\[
+M=2I+K_T+\Pi-B-c(I-P_{600})-\varepsilon I-\gamma_*ee^* .
+\]
+
+\section{Piso da cauda e termos cruzados}
+
+Em \(D=QMQ\), a penalidade \(B\) tem compressão nula. Em \([0,1600]\) usa-se \(s\ge-18\), e abaixo de \(T\) na faixa restante usa-se o déficit da auditoria V.38. O replay V.48 integra essa perda contra a cota de densidade de todo o complemento, dando \(\ell<7\cdot10^{-12}\) em \(N=3150\). As perdas de polo, borda e resto escalar estão no orçamento \(10^{-64}\), pois \(\|e\|^2\le\Omega/\pi<600000\) e os polos têm cota fatorial. Assim,
+\[
+ D\succeq\mu I,\qquad
+ \mu=\frac{61299999999}{10^{11}},\qquad
+ 2-c-\ell-10^{-64}>\mu .
+\]
+A prova de concentração soma todos os graus excluídos. A dedução adicional para o corte intermediário 3309 é omitida na condição direta.
+
+Escreva \(C=PMQ\) como soma de nove parcelas \(C_\nu\), dadas por sete bandas espectrais, polo e borda. Para pesos \(w_\nu>0\) de soma \(1\),
+\[
+ CC^*\preceq\sum_\nu C_\nu C_\nu^*/w_\nu .
+\]
+Isso é Cauchy--Schwarz em \(\|\sum_\nu C_\nu^*u\|^2\). Para uma banda \(J\), se \(F_{Q,J}F_{Q,J}^*\preceq g_JI\), a concentração dá
+\[
+ C_J C_J^*\preceq g_JF_{P,J}^*m_{s^2}F_{P,J}.
+\]
+As seis primeiras bandas usam as cotas V.47/V.49. O resto de Taylor de \(e^{x/2}\) após grau \(2N-1\) dá \(\|Qv\|^2<15/((2N)!)^2\), e \(\|v\|^2<9\). Logo \(\|P\Pi Q\|\le48/(2N)!\). A parcela de borda usa a cota \(\gamma_*^2\cdot600000\,uu^*\) para seu produto com o adjunto, onde \(u=Pe\).
+
+Particione a última banda exterior \([4250,4500]\) pelos pesos internos da V.52. Os painéis finais são agrupados em \(J_*=[4480,4500]\) antes de aplicar Cauchy--Schwarz com o peso \(p_*=0{,}18+0{,}81=0{,}99\). Isso conserva os acoplamentos entre os dois painéis. Para \(r=0,4,8,16,32\), decomponha \(Q=E_r+Q_{N+r}\) em projeções ortogonais. Com \(C_r=C_{J_*}E_r\) representado pelas suas \(r\) colunas,
+\[
+ C_{J_*}C_{J_*}^*
+ =C_rC_r^*+(C_{J_*}Q_{N+r})(C_{J_*}Q_{N+r})^* .
+\]
+A contribuição explícita é integral e o resto usa a concentração em \(N+r\). Para \(s\in[l_j,u_j]\), a corda \(q_j(s)=(l_j+u_j)s-l_ju_j\) satisfaz \(q_j(s)-s^2=(u_j-s)(s-l_j)\ge0\). Na primeira faixa curta vale a cota uniforme V.51. A integral das cordas preserva os sinais dos coeficientes e a ordem de Loewner. Os débitos dão uma cabeça suficiente \(H_r-wC_rC_r^*\), onde
+\[
+ w=\frac1{\mu w_{\mathrm{\acute ultima}}p_*}.
+\]
+Em posto zero, usa-se \(H_0\). A comparação de postos depende dos dois débitos, explícito e residual.
+
+\section{Resto esférico dirigido}
+
+Para \(n=2(N+r)\), \(0<x\le X=A_+R<n\) e \(A_-<a<A_+\), tome \(0<q<1\) satisfazendo \((2n+3)/X-q\ge1/q\). A série de \(j_m(x)/(x^m/(2m+1)!!)\) difere de \(1\) por no máximo \(\exp(x^2/[2(2m+3)])-1\). Assim \(j_m(x)>0\) eventualmente e \(j_{m+1}/j_m\to0\). A recorrência
+\[
+ \frac{j_{m+1}(x)}{j_m(x)}
+ =\frac1{(2m+3)/x-j_{m+2}(x)/j_{m+1}(x)}
+\]
+dá por indução regressiva \(0<j_{m+1}/j_m\le q\) até \(m=n\). O teste \((2n+3)q^2/(2n+1)<1\) majora a densidade ímpar pela par. Na paridade par, o fator de soma geométrica é
+\[
+ \sum_{k\ge0}(2n+1+4k)q^{4k}
+ =\frac{2n+1}{1-q^4}+\frac{4q^4}{(1-q^4)^2}.
+\]
+Como \(j'_n/j_n=n/x-j_{n+1}/j_n\ge n/X-q\), o quadrado em \(at\) é limitado pelo quadrado em \(X\) vezes \(\exp[-2A_-(n/X-q)(R-t)]\). A integral desse fator em \(J_*=[L_*,R]\) é limitada por \(\min(R-L_*,[2A_-(n/X-q)]^{-1})\). O traço inclui ainda o fator \(2A_+/\pi_-\).
+
+O valor no extremo usa
+\[
+ j_n(X)=\frac{X^n}{(2n+1)!!}
+ \sum_{k\ge0}\frac{(-1)^kX^{2k}}{2^k k!\prod_{h=1}^k(2n+2h+1)} .
+\]
+Recintos inteiros a 16384 bits fracionários propagam os limites por multiplicação dirigida. Após a razão se tornar inferior a \(1/2\), as razões continuam decrescendo e o resto alternado cabe no módulo do primeiro termo omitido. A saída arredonda para cima a 128 bits fracionários. No intervalo \(J_*\), para os postos \(0,4,8,16,32\), respectivamente, as cotas superiores são \(2{,}478140\cdot10^{-8}\), \(2{,}263124\cdot10^{-9}\), \(1{,}597659\cdot10^{-10}\), \(5{,}679375\cdot10^{-13}\) e \(2{,}673093\cdot10^{-18}\).
+
+Nos nós de quadratura, a recorrência em ponto exato usa \((u,v)\mapsto(bu-v,u)\) com \(b=(2n+1)/x\). Essa transformação preserva \((u^2+v^2-buv)/(1+b/2)\), que decresce à medida que \(b\) cresce pela decomposição nas direções \(u+v\) e \(u-v\). Em \(n<\lfloor x\rfloor\), ela domina \((1-b/2)u^2\), com \(1-b/2\ge1/(2x)\). A soma dos raios locais dá o erro nessa norma. Acima da transição, a fração regressiva parte de \([0,1]\) e tem derivada de módulo no máximo \(1/9\) em \(k\ge\lceil2x\rceil\). A avaliação independente a 8192 bits por \(J_{n+1/2}\) confirmou seis interseções na faixa de transição e o sentido da cota do extremo para os cinco postos.
+
+\section{Erro analítico de GL120}
+
+O prolongamento holomorfo do produto é \(\widehat\phi_n(z)\widehat\phi_m(-z)\), com cada fator limitado por \(\sqrt{2a}e^{a|\Im z|}\). Nas elipses de Bernstein de parâmetro 4 dos painéis de comprimento \(1/4\), temos \(|\Im z|\le15/64\), e os argumentos da digama têm parte real pelo menos \(17/128\). Binet dá
+\[
+ |\psi(w)|\le|\log w|+\frac1{2\Re w}+\frac1{12(\Re w)^2}
+\]
+pois \(|w^2+u^2|\ge(\Re w)^2\) e \(\int_0^\infty u/(e^{2\pi u}-1)\,du=1/24\). Nas elipses com comprimento até 16, \(|\Im z|\le15\) e \(\Re z\ge7\). Após um deslocamento de 8, as partes reais são ao menos \(3/4\), com custo de recorrência até \(16/7\). As cotas resultantes 13 e 14 para a digama, a massa prima menor que 10 e o deslocamento máximo \(\log13\) dão envoltórias \(10^4\) e \(10^{41}\) para o integrando.
+
+Em um painel \(J\) com envoltória \(M_J\), os coeficientes de Chebyshev têm módulo até \(2M_J4^{-k}\), com resto após grau 239 de no máximo \((8/3)M_J4^{-240}\). Os pesos positivos e a integral exata têm massa \(|J|\). A exatidão de GL120 até grau 239 dá, por entrada, \((16/3)|J|M_J4^{-240}\). Os pesos das cordas assinadas multiplicam esses erros por seus módulos. As colunas explícitas acumulam o erro dos dois painéis inteiros. Os recintos Arb contêm os nós, pesos e operações. A representação integral de \(j_n\) ainda dá \(|j'_n(x)|\le1/2\) para o raio do argumento real.
+
+\section{Prova residual de dimensão \(r\) e conclusão}
+
+Para \(H=H_r\), certifique \(G=R^*HR\succeq\alpha I\) com \(R\) triangular diádica invertível e \(\alpha>0\). Tome \(F=R^*C_r\), uma proposta diádica \(X\) e resíduo \(E=F-GX\). A identidade exata e a desigualdade dirigida são
+\[
+\begin{split}
+ F^*G^{-1}F
+ &=X^*F+F^*X-X^*GX+E^*G^{-1}E\\
+ &\preceq X^*F+F^*X-X^*GX+\alpha^{-1}E^*E=:U .
+\end{split}
+\]
+Todo termo da verificação usa Arb. Os pontos médios fornecem somente as propostas. Se \(I_r-wU\succ0\), o complemento de Schur de
+\(\begin{pmatrix}H&C_r\\C_r^*&I_r/w\end{pmatrix}\)
+dá \(H-wC_rC_r^*\succ0\). No posto 16, o teste adicional tem dimensão 16. Um piso na base original é \(\alpha/\|R\|_F^2\). Se \(I_r-wU\succeq\beta I_r\), \(0<\beta\le1\), então \(H-wC_rC_r^*\succeq\beta H\), pelo limite sobre os valores singulares de \(H^{-1/2}C_r\). Para o posto zero usa-se \(\beta=1\).
+
+\subsection{Transferência da V.49 em posto zero}
+
+Na banda \([4250,4500]\) a V.49 usa coeficiente uniforme \(b_{49}>0\). A verificação racional reproduz o orçamento da V.49, audita a igualdade dos outros débitos e verifica \(0\le b_jq_j(s)\le b_{49}\) nos extremos de cada faixa \(l_j\le s\le u_j\). Como \(q_j\) é afim, a diferença dos débitos tem forma quadrática
+\[
+ \sum_j\int_{J_j}(b_{49}-b_jq_j(s))|F_{P,J_j}v|^2\,dt\ge0,
+\]
+com o mesmo fator de simetria. Portanto \(H_{55,0}\succeq H_{49}\). Para o corte exterior 3150 são transferidas as certificações finitas da V.49 nas duas paridades, inclusive de ordem 2000.
+
+Para o corte infinito, \(CC^*/\mu\) majora \(CD^{-1}C^*\). Com as duas matrizes suficientes completas positivas e os elos espectrais verificados, completar o quadrado com \(D\succ0\) dá \(M\succ0\) nas duas paridades. A forma de Weil é positiva na janela racional, que inclui \(16=2^4\). O critério global de Weil exige um argumento para a classe completa das funções de teste.
+
+Na retomada numérica, o recinto restaurado deve conter o gravado, com a simetria e a ordem dos modos preservadas. O SHA-256 identifica os bytes associados aos parâmetros. A inclusão dos recintos e a verificação dirigida das desigualdades dão a garantia matemática.
+
+\end{document}

@@ -1,0 +1,837 @@
+{
+  "schema": "NUMERIA.P93V55.ACTIONS_PROVENANCE.1",
+  "repository": "jbarumby/scicalc",
+  "observed_at_utc": "2026-11-29T16:58:31Z",
+  "scope": "transport integrity, historical replays and reported finite stages; no inference of window crossing",
+  "runs": [
+    {
+      "version": 47,
+      "run_id": 46207887432,
+      "url": "https://github.com/jbarumby/scicalc/actions/runs/46207887432",
+      "head_branch": "numeria-p93v47-symbol-caps",
+      "head_sha": "c50e1827ac17b76a0a8efd3bc79e539694a1f610",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "databaseId": 141174676503,
+          "name": "progress (reinforced)",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-29T00:45:08Z",
+          "completedAt": "2026-11-29T02:08:47Z"
+        },
+        {
+          "databaseId": 141174676647,
+          "name": "progress (baseline)",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-29T00:45:08Z",
+          "completedAt": "2026-11-29T02:07:28Z"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": 15291018098,
+          "artifact_name": "v47-baseline",
+          "archive_bytes": 18016,
+          "archive_sha256": "069a69706b7423b2af28a17e763d4ba77e5057626aba8cd6ba32158c2ef0456e",
+          "archive_sha256_compared_with": "GitHub Actions artifact API digest",
+          "original_manifest": "verified",
+          "head_stages": [
+            {
+              "modes": 400,
+              "certified": true,
+              "sectors": [
+                {
+                  "parity": 0,
+                  "status": "certified"
+                },
+                {
+                  "parity": 1,
+                  "status": "certified"
+                }
+              ]
+            },
+            {
+              "modes": 600,
+              "certified": true,
+              "sectors": [
+                {
+                  "parity": 0,
+                  "status": "certified"
+                },
+                {
+                  "parity": 1,
+                  "status": "certified"
+                }
+              ]
+            },
+            {
+              "modes": 800,
+              "certified": true,
+              "sectors": [
+                {
+                  "parity": 0,
+                  "status": "certified"
+                },
+                {
+                  "parity": 1,
+                  "status": "certified"
+                }
+              ]
+            },
+            {
+              "modes": 1000,
+              "certified": true,
+              "sectors": [
+                {
+                  "parity": 0,
+                  "status": "certified"
+                },
+                {
+                  "parity": 1,
+                  "status": "certified"
+                }
+              ]
+            },
+            {
+              "modes": 1250,
+              "certified": true,
+              "sectors": [
+                {
+                  "parity": 0,
+                  "status": "certified"
+                },
+                {
+                  "parity": 1,
+                  "status": "certified"
+                }
+              ]
+            },
+            {
+              "modes": 1500,
+              "certified": true,
+              "sectors": [
+                {
+                  "parity": 0,
+                  "status": "certified"
+                },
+                {
+                  "parity": 1,
+                  "status": "certified"
+                }
+              ]
+            }
+          ],
+          "matching_retained_head_sha256s": 10,
+          "payload_sha256": {
+            "v47-baseline/SHA256SUMS": "82b4235c6d42afc7a8be00cedf330245f3347ce0f0e15364cf0b0a0a534c95db",
+            "v47-baseline/caps-O.json": "b603c68200dd34b5bc3762893968a74e0063eb4c471a06a9971078e0b3487b1b",
+            "v47-baseline/caps.json": "b603c68200dd34b5bc3762893968a74e0063eb4c471a06a9971078e0b3487b1b",
+            "v47-baseline/environment.txt": "5d208950b187bb88a46a675ce66e9726f5db6f2a4c282c6541d399a6132a615c",
+            "v47-baseline/floors.json": "65e45ca69c12ac62258ab864298217d90ccc1e8dfaba3f7bf7e739a0783b4a07",
+            "v47-baseline/progression.json": "37f4ab95bc7f835d42d76022b9d294b2e88801b3e3403933b5f3dcdf2fdc64ba",
+            "v47-baseline/replay.log": "187db4790836b9d121a248a151d20b920b29823483cd9f03add466fa722cf5d2",
+            "v47-baseline/stage_1000.json": "98df567f5f4d0cc9c8332fbcebe252414ae9dce212ab20fe7a190ab92c1451bf",
+            "v47-baseline/stage_1250.json": "19fc274b36516bdeeea295e5f0193e5800986517486b36b941b9047d7fff90f0",
+            "v47-baseline/stage_1500.json": "09de5132a69ba184c843a5413e990ecc2c623ec3682ef155e5fa291dce5f1e4f",
+            "v47-baseline/stage_400.json": "40b2c1d5d7b28698fab9faa107979d87236ea2dccf54a3afc6d8668b2c41c537",
+            "v47-baseline/stage_600.json": "ec0985d7c7af460d4675a31b92e7546f08f5da5fdc052848ab5ef0988d5f5b51",
+            "v47-baseline/stage_800.json": "2b9a32ff1abb947a588d5239f67166b047f95b547d54df134991edec278a15fe"
+          },
+          "scope": "leading compressions of the directional condition, with infinite cutoff fixed",
+          "max_certified_modes_per_parity": 1500,
+          "crossing_certified": false,
+          "matching_replay_log_stage_rows": 6,
+          "matching_environment_head_sha": true,
+          "additional_replay": "V.55 reproduced both capped band outputs and the tail-floor JSON byte-for-byte with the historical routines in normal and/or optimized Python. Historical heavy head assembly was preserved."
+        },
+        {
+          "artifact_id": 15290813860,
+          "artifact_name": "v47-reinforced",
+          "archive_bytes": 21987,
+          "archive_sha256": "473909818ea098913580a891ea2d52914d1c17a7326b59b85e91d04106ebb340",
+          "archive_sha256_compared_with": "GitHub Actions artifact API digest",
+          "original_manifest": "verified",
+          "head_stages": [
+            {
+              "modes": 200,
+              "candidates": [
+                {
+                  "inner_split": 3150,
+                  "certified": true,
+                  "sectors": [
+                    {
+                      "parity": 0,
+                      "status": "certified"
+                    },
+                    {
+                      "parity": 1,
+                      "status": "certified"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "modes": 400,
+              "candidates": [
+                {
+                  "inner_split": 3150,
+                  "certified": true,
+                  "sectors": [
+                    {
+                      "parity": 0,
+                      "status": "certified"
+                    },
+                    {
+                      "parity": 1,
+                      "status": "certified"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "modes": 600,
+              "candidates": [
+                {
+                  "inner_split": 3150,
+                  "certified": true,
+                  "sectors": [
+                    {
+                      "parity": 0,
+                      "status": "certified"
+                    },
+                    {
+                      "parity": 1,
+                      "status": "certified"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "modes": 800,
+              "candidates": [
+                {
+                  "inner_split": 3150,
+                  "certified": true,
+                  "sectors": [
+                    {
+                      "parity": 0,
+                      "status": "certified"
+                    },
+                    {
+                      "parity": 1,
+                      "status": "certified"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "modes": 1000,
+              "candidates": [
+                {
+                  "inner_split": 3150,
+                  "certified": true,
+                  "sectors": [
+                    {
+                      "parity": 0,
+                      "status": "certified"
+                    },
+                    {
+                      "parity": 1,
+                      "status": "certified"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "modes": 1250,
+              "candidates": [
+                {
+                  "inner_split": 3150,
+                  "certified": true,
+                  "sectors": [
+                    {
+                      "parity": 0,
+                      "status": "certified"
+                    },
+                    {
+                      "parity": 1,
+                      "status": "certified"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "modes": 1500,
+              "candidates": [
+                {
+                  "inner_split": 3150,
+                  "certified": true,
+                  "sectors": [
+                    {
+                      "parity": 0,
+                      "status": "certified"
+                    },
+                    {
+                      "parity": 1,
+                      "status": "certified"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "matching_retained_head_sha256s": 12,
+          "payload_sha256": {
+            "v47-reinforced/SHA256SUMS": "70d895fbf375525d2b29ff8f222b8ac58fc80986815e6ff10499923b8e73cd9d",
+            "v47-reinforced/band_bounds.json": "b603c68200dd34b5bc3762893968a74e0063eb4c471a06a9971078e0b3487b1b",
+            "v47-reinforced/caps-O.json": "b603c68200dd34b5bc3762893968a74e0063eb4c471a06a9971078e0b3487b1b",
+            "v47-reinforced/caps.json": "b603c68200dd34b5bc3762893968a74e0063eb4c471a06a9971078e0b3487b1b",
+            "v47-reinforced/environment.txt": "5d208950b187bb88a46a675ce66e9726f5db6f2a4c282c6541d399a6132a615c",
+            "v47-reinforced/floors.json": "65e45ca69c12ac62258ab864298217d90ccc1e8dfaba3f7bf7e739a0783b4a07",
+            "v47-reinforced/progression.json": "ac76fa7223d5f38e7d7874b7933796b384e6e3ef7f2179f4b5fd02000becf39d",
+            "v47-reinforced/replay.log": "b43f606a3d46be482d14b495123df7339a27839ed51e4ef7b665e7d8ee4350db",
+            "v47-reinforced/stage_1000.json": "de7cd0a358efdc9d3b46c92417e2ebaf5bd03fa616651123628c62546f96f73c",
+            "v47-reinforced/stage_1250.json": "4a1790d113f7fd42c98a0009df7a2622f9189ce48db30f28ba4d000000c44652",
+            "v47-reinforced/stage_1500.json": "3f5778ab100da3d88ee5465086adcde6a23e181973288052a483269eea8d48f0",
+            "v47-reinforced/stage_200.json": "f36ca9117ce5bc312da98adf415b15970b41547c545fed40cbe792dabfbafa3c",
+            "v47-reinforced/stage_400.json": "da6f03d2ffb19439153a0c0d9c46af0c55a44e78b6df92ee42217e6cc7d26df8",
+            "v47-reinforced/stage_600.json": "88253a95562ca4c76eaef27cfc5bab9585925567c73512a8d171e7e0c2e33df5",
+            "v47-reinforced/stage_800.json": "4b5f633274512c2fa6eda27492b8b219dbbb71899f7a85ec836af0c6d49b2762"
+          },
+          "scope": "reinforced principal compressions only",
+          "max_certified_modes_per_parity": 1500,
+          "crossing_certified": false,
+          "matching_replay_log_stage_rows": 7,
+          "matching_environment_head_sha": true,
+          "additional_replay": "V.55 reproduced both capped band outputs and the tail-floor JSON byte-for-byte with the historical routines in normal and/or optimized Python. Historical heavy head assembly was preserved."
+        }
+      ]
+    },
+    {
+      "version": 49,
+      "run_id": 46210074493,
+      "url": "https://github.com/jbarumby/scicalc/actions/runs/46210074493",
+      "head_branch": "numeria-p93v49-direct-outer",
+      "head_sha": "ed48ce2301eb8531796af653c77d08d8dc6a55d9",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "databaseId": 141181584130,
+          "name": "direct",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-29T01:12:29Z",
+          "completedAt": "2026-11-29T03:17:42Z"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": 15293044615,
+          "artifact_name": "v49-direct-head",
+          "archive_bytes": 25202,
+          "archive_sha256": "9d1d931f64e63944c6c9db900819f3927d73829b5af984d033196c7f5c93c579",
+          "archive_sha256_compared_with": "GitHub Actions artifact API digest",
+          "original_manifest": "verified",
+          "head_stages": [
+            {
+              "modes": 200,
+              "candidates": [
+                {
+                  "inner_split": 3150,
+                  "certified": true,
+                  "sectors": [
+                    {
+                      "parity": 0,
+                      "status": "certified"
+                    },
+                    {
+                      "parity": 1,
+                      "status": "certified"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "modes": 400,
+              "candidates": [
+                {
+                  "inner_split": 3150,
+                  "certified": true,
+                  "sectors": [
+                    {
+                      "parity": 0,
+                      "status": "certified"
+                    },
+                    {
+                      "parity": 1,
+                      "status": "certified"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "modes": 600,
+              "candidates": [
+                {
+                  "inner_split": 3150,
+                  "certified": true,
+                  "sectors": [
+                    {
+                      "parity": 0,
+                      "status": "certified"
+                    },
+                    {
+                      "parity": 1,
+                      "status": "certified"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "modes": 800,
+              "candidates": [
+                {
+                  "inner_split": 3150,
+                  "certified": true,
+                  "sectors": [
+                    {
+                      "parity": 0,
+                      "status": "certified"
+                    },
+                    {
+                      "parity": 1,
+                      "status": "certified"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "modes": 1000,
+              "candidates": [
+                {
+                  "inner_split": 3150,
+                  "certified": true,
+                  "sectors": [
+                    {
+                      "parity": 0,
+                      "status": "certified"
+                    },
+                    {
+                      "parity": 1,
+                      "status": "certified"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "modes": 1250,
+              "candidates": [
+                {
+                  "inner_split": 3150,
+                  "certified": true,
+                  "sectors": [
+                    {
+                      "parity": 0,
+                      "status": "certified"
+                    },
+                    {
+                      "parity": 1,
+                      "status": "certified"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "modes": 1500,
+              "candidates": [
+                {
+                  "inner_split": 3150,
+                  "certified": true,
+                  "sectors": [
+                    {
+                      "parity": 0,
+                      "status": "certified"
+                    },
+                    {
+                      "parity": 1,
+                      "status": "certified"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "modes": 1750,
+              "candidates": [
+                {
+                  "inner_split": 3150,
+                  "certified": true,
+                  "sectors": [
+                    {
+                      "parity": 0,
+                      "status": "certified"
+                    },
+                    {
+                      "parity": 1,
+                      "status": "certified"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "modes": 2000,
+              "candidates": [
+                {
+                  "inner_split": 3150,
+                  "certified": true,
+                  "sectors": [
+                    {
+                      "parity": 0,
+                      "status": "certified"
+                    },
+                    {
+                      "parity": 1,
+                      "status": "certified"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "matching_retained_head_sha256s": 16,
+          "payload_sha256": {
+            "v49-direct-head/SHA256SUMS": "db8948457ea284adbacf7ce84f9e95a0a54a519d74af3ae1456160a68d62336b",
+            "v49-direct-head/band_bounds.json": "78ebce836f80950923761f544008bfbcaac8653177375720b5551ad6339360da",
+            "v49-direct-head/budget-O.json": "78ebce836f80950923761f544008bfbcaac8653177375720b5551ad6339360da",
+            "v49-direct-head/budget.json": "78ebce836f80950923761f544008bfbcaac8653177375720b5551ad6339360da",
+            "v49-direct-head/environment.txt": "384a1cc9ce577f45a689f9f1490c935ce051f31ba983bc78fff10b66f0aee244",
+            "v49-direct-head/progression.json": "1fa67c0c4ae2e5e805f30fc614dcc4d335eeb3e4ee4825a1b7d2c8211369dffc",
+            "v49-direct-head/replay.log": "042becfe0c012399a0fc779f43a03889dae9531a7442cde0526f1db9b0a83541",
+            "v49-direct-head/stage_1000.json": "433d16b26c3b903abada48ec889790e5c15e3ae310626202e0ec29f46d80f46a",
+            "v49-direct-head/stage_1250.json": "f35d27d7e321587c920124ed3401305297966e3618dc4299c257df8eef0e907b",
+            "v49-direct-head/stage_1500.json": "1339e2c1881a7d077dfa60e6c2304809d0742d8b77339cc7327a6f397134e003",
+            "v49-direct-head/stage_1750.json": "1f42b15024074b864a57e289386133fa9012998280f0d3786539008627f01ab5",
+            "v49-direct-head/stage_200.json": "1ddc483eeadde48298b7b0323d89d2c21f811520e5c716db42b9d65cbdd488ff",
+            "v49-direct-head/stage_2000.json": "1467f7748998632b563d397c0204dbf6821ed99aea455d114eb2d8024664e928",
+            "v49-direct-head/stage_400.json": "e57a15e94f145d72c2c5a44532542b2856bdf18f8e0ba21fbf583b3696fdeda0",
+            "v49-direct-head/stage_600.json": "fba5741c4b5178247ad10565d333a66ae22dddd6573f2f16eabb13552fe23e0d",
+            "v49-direct-head/stage_800.json": "774fe30eed1592919e6ee73ffd7861b246f0ed475a70f8390b463447edd1115b"
+          },
+          "scope": "direct exterior Schur principal compressions only",
+          "max_certified_modes_per_parity": 2000,
+          "crossing_certified": false,
+          "matching_replay_log_stage_rows": 9,
+          "matching_environment_head_sha": true,
+          "additional_replay": "V.55 reproduced the direct budget and band bounds byte-for-byte with the historical routine in normal and optimized Python. Historical heavy head assembly was preserved."
+        }
+      ]
+    },
+    {
+      "version": 52,
+      "run_id": 46211831225,
+      "url": "https://github.com/jbarumby/scicalc/actions/runs/46211831225",
+      "head_branch": "numeria-p93v52-panel-concentration",
+      "head_sha": "a5d6757f3219c1bb6036229159fe22cb3bdd99db",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "databaseId": 141187051075,
+          "name": "panels",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-29T01:34:53Z",
+          "completedAt": "2026-11-29T01:49:22Z"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": 15290243105,
+          "artifact_name": "v52-panel-concentration",
+          "archive_bytes": 24582,
+          "archive_sha256": "c5e5db8b048ad1146ab7898f09f8d61a35207313d212bfab7675692728a8e28a",
+          "archive_sha256_compared_with": "GitHub Actions artifact API digest",
+          "original_manifest": "verified",
+          "head_stages": [
+            {
+              "modes": 200,
+              "certified": true,
+              "sectors": [
+                {
+                  "parity": 0,
+                  "status": "certified"
+                },
+                {
+                  "parity": 1,
+                  "status": "certified"
+                }
+              ]
+            },
+            {
+              "modes": 400,
+              "certified": true,
+              "sectors": [
+                {
+                  "parity": 0,
+                  "status": "certified"
+                },
+                {
+                  "parity": 1,
+                  "status": "certified"
+                }
+              ]
+            },
+            {
+              "modes": 600,
+              "certified": true,
+              "sectors": [
+                {
+                  "parity": 0,
+                  "status": "certified"
+                },
+                {
+                  "parity": 1,
+                  "status": "certified"
+                }
+              ]
+            }
+          ],
+          "matching_retained_head_sha256s": 4,
+          "payload_sha256": {
+            "v52-panel-concentration/SHA256SUMS": "fa3429cb3b6e548f2df500316b537342978f088c98c42a78cca511b1c6cc1666",
+            "v52-panel-concentration/bounds.json": "6dde4488e33a822bc3dc1330b5bc190d8d6fc48364a1def093c63baefffa1a83",
+            "v52-panel-concentration/normal.json": "931e125017db543835043739d3c70d6940cc68489c6aaf3e71b732b39f687ae2",
+            "v52-panel-concentration/optimized.json": "931e125017db543835043739d3c70d6940cc68489c6aaf3e71b732b39f687ae2",
+            "v52-panel-concentration/panel_budget.json": "931e125017db543835043739d3c70d6940cc68489c6aaf3e71b732b39f687ae2",
+            "v52-panel-concentration/progression.json": "9ea1c973283bfb9bb8515745c5eaf2623a5e8b10ee6469630825d8762dd87b7c",
+            "v52-panel-concentration/replay.log": "6f8f822abba8702ebab527d0085ae07f45412ea9c6b12c5a9dd9fbca18a2c2f1",
+            "v52-panel-concentration/stage_200.json": "4b4353277ce50c47ed9108ecda22e606cea18d6a0d57f456a9c7d8e9825f1c34",
+            "v52-panel-concentration/stage_400.json": "5cddb127e3e77bbfaf77d191bb0432bac5334e04cf3726222716e680ffc463fe",
+            "v52-panel-concentration/stage_600.json": "6cb56e673d7973d4da15a7a012a86665082130a2af1e59872c22dc16d3acabbe"
+          },
+          "additional_replay": "V.55 independently reproduced the panel budget and local chord bounds using the source routines, without rerunning the heavy historical head assembly."
+        }
+      ]
+    },
+    {
+      "version": 53,
+      "run_id": 46212184618,
+      "url": "https://github.com/jbarumby/scicalc/actions/runs/46212184618",
+      "head_branch": "numeria-p93v53-tail-kernel",
+      "head_sha": "bbd3294944cb31542c289bcf1fa9dc45b0229c94",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "databaseId": 141188143729,
+          "name": "kernel (16, 200)",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-29T01:39:35Z",
+          "completedAt": "2026-11-29T01:41:45Z"
+        },
+        {
+          "databaseId": 141188144064,
+          "name": "kernel (0, 400)",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-29T01:39:35Z",
+          "completedAt": "2026-11-29T01:47:25Z"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": 15290024413,
+          "artifact_name": "v53-kernel-rank-16",
+          "archive_bytes": 16555,
+          "archive_sha256": "d1ac86d7d79e8c775e858772cc55f910dff60c26917f6cbe133451e03e8ff889",
+          "archive_sha256_compared_with": "GitHub Actions artifact API digest",
+          "original_manifest": "not_provided_by_workflow",
+          "head_stages": [
+            {
+              "modes": 200,
+              "certified": true,
+              "sectors": [
+                {
+                  "parity": 0,
+                  "status": "certified"
+                },
+                {
+                  "parity": 1,
+                  "status": "certified"
+                }
+              ]
+            }
+          ],
+          "matching_retained_head_sha256s": 0,
+          "payload_sha256": {
+            "v53-rank-16/bounds.json": "6dde4488e33a822bc3dc1330b5bc190d8d6fc48364a1def093c63baefffa1a83",
+            "v53-rank-16/merged.json": "6a6ede01c0dec6ca7d7c5a1a4cb38e866edcdaf98920c94a5f4a181da3eaf00f",
+            "v53-rank-16/panel_budget.json": "67c9be9f8f223f76215c60ee69d41c0cee733242093005e3266cb25153d439e7",
+            "v53-rank-16/progression.json": "49245f546c2e861efb41b544faed341c0a3a2a8585a4d0984c52b4d1984f5afe",
+            "v53-rank-16/replay.log": "08a4f06f5b8c6e5eeeb91897baf33495585867ef800afe0cc90e45e136a04779",
+            "v53-rank-16/stage_200.json": "2b32ed87414906ac583524953ff9d1acda3a3998a47427e95af744616622aa7e",
+            "v53-rank-16/trace-O.json": "168a72c3af219cbc847ce9a91a36e6cd8fd61a6dac6744846fb5cc58bc408571",
+            "v53-rank-16/trace.json": "168a72c3af219cbc847ce9a91a36e6cd8fd61a6dac6744846fb5cc58bc408571"
+          },
+          "additional_replay": "V.55 independently reproduced trace.json, trace-O.json, merged.json, panel_budget.json, bounds.json using the source routines. Historical heavy head assembly was not rerun."
+        },
+        {
+          "artifact_id": 15289874140,
+          "artifact_name": "v53-kernel-rank-0",
+          "archive_bytes": 18987,
+          "archive_sha256": "30ba5f258030e3fe3eddb2c40cf825a9ffb1897c80cb9bc3729a571ca9a78a2f",
+          "archive_sha256_compared_with": "GitHub Actions artifact API digest",
+          "original_manifest": "not_provided_by_workflow",
+          "head_stages": [
+            {
+              "modes": 200,
+              "certified": true,
+              "sectors": [
+                {
+                  "parity": 0,
+                  "status": "certified"
+                },
+                {
+                  "parity": 1,
+                  "status": "certified"
+                }
+              ]
+            },
+            {
+              "modes": 400,
+              "certified": true,
+              "sectors": [
+                {
+                  "parity": 0,
+                  "status": "certified"
+                },
+                {
+                  "parity": 1,
+                  "status": "certified"
+                }
+              ]
+            }
+          ],
+          "matching_retained_head_sha256s": 2,
+          "payload_sha256": {
+            "v53-rank-0/bounds.json": "6dde4488e33a822bc3dc1330b5bc190d8d6fc48364a1def093c63baefffa1a83",
+            "v53-rank-0/merged.json": "6a6ede01c0dec6ca7d7c5a1a4cb38e866edcdaf98920c94a5f4a181da3eaf00f",
+            "v53-rank-0/panel_budget.json": "6a6ede01c0dec6ca7d7c5a1a4cb38e866edcdaf98920c94a5f4a181da3eaf00f",
+            "v53-rank-0/progression.json": "57d055a3ddb16dc25768afc628d4b4e06b26b79783fbf54086fe32e3120b8b55",
+            "v53-rank-0/replay.log": "cc03a505a8aad5be9f40e928d435a76c4b91fc9b4ad4da060412ce43e3e3bfaf",
+            "v53-rank-0/stage_200.json": "f7abb944b60f502f4fd373eb01eb676601c345e1a44d0401e3f50bfc34b107f6",
+            "v53-rank-0/stage_400.json": "ed22ab435ac64e228fcf9c2322140ea1d2703e1692f0eceb3b8f1b33c6587b91",
+            "v53-rank-0/trace-O.json": "168a72c3af219cbc847ce9a91a36e6cd8fd61a6dac6744846fb5cc58bc408571",
+            "v53-rank-0/trace.json": "168a72c3af219cbc847ce9a91a36e6cd8fd61a6dac6744846fb5cc58bc408571"
+          },
+          "additional_replay": "V.55 independently reproduced trace.json, trace-O.json, merged.json, panel_budget.json, bounds.json using the source routines. Historical heavy head assembly was not rerun."
+        }
+      ]
+    },
+    {
+      "version": 54,
+      "run_id": 46212436122,
+      "url": "https://github.com/jbarumby/scicalc/actions/runs/46212436122",
+      "head_branch": "numeria-p93v54-rank-gate",
+      "head_sha": "707dbcd78a2fa13a0087cace9ce37a73dd27e9ab",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "databaseId": 141188907783,
+          "name": "rank-gate",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-29T01:42:47Z",
+          "completedAt": "2026-11-29T01:55:49Z"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": 15290682451,
+          "artifact_name": "v54-rank-gate",
+          "archive_bytes": 17858,
+          "archive_sha256": "3641c4a2c869a07ec89b0b6312373d97269fd32d74339e3b6e59e6d7f169208e",
+          "archive_sha256_compared_with": "GitHub Actions artifact API digest",
+          "original_manifest": "verified",
+          "head_stages": [
+            {
+              "modes": 200,
+              "certified": true,
+              "sectors": [
+                {
+                  "parity": 0,
+                  "status": "certified"
+                },
+                {
+                  "parity": 1,
+                  "status": "certified"
+                }
+              ]
+            },
+            {
+              "modes": 400,
+              "certified": true,
+              "sectors": [
+                {
+                  "parity": 0,
+                  "status": "certified"
+                },
+                {
+                  "parity": 1,
+                  "status": "certified"
+                }
+              ]
+            },
+            {
+              "modes": 600,
+              "certified": true,
+              "sectors": [
+                {
+                  "parity": 0,
+                  "status": "certified"
+                },
+                {
+                  "parity": 1,
+                  "status": "certified"
+                }
+              ]
+            }
+          ],
+          "matching_retained_head_sha256s": 4,
+          "payload_sha256": {
+            "v54-rank-gate/SHA256SUMS": "aa29a928173451e463f01f5f11659766e9f7f8aaae0b6eed46480041541a7a8f",
+            "v54-rank-gate/bounds.json": "6dde4488e33a822bc3dc1330b5bc190d8d6fc48364a1def093c63baefffa1a83",
+            "v54-rank-gate/panel_budget.json": "67c9be9f8f223f76215c60ee69d41c0cee733242093005e3266cb25153d439e7",
+            "v54-rank-gate/progression.json": "6c8353af321f30f119ffc17066014d6f74e5b77ac5fc441b1d902cdbbcf074f6",
+            "v54-rank-gate/replay.log": "6f8f822abba8702ebab527d0085ae07f45412ea9c6b12c5a9dd9fbca18a2c2f1",
+            "v54-rank-gate/stage_200.json": "394d8f0d9a1084ae9043f1d253d713bf93df67ced393adcb60233565d0610797",
+            "v54-rank-gate/stage_400.json": "688ebcabecee7572b565f480dda541843bdb2011c0169625ea75416b065b7bd5",
+            "v54-rank-gate/stage_600.json": "4f6a1776354d29d0378d212a3ef1d5583905f11b5152269621bf6265263f382a",
+            "v54-rank-gate/trace-O.json": "168a72c3af219cbc847ce9a91a36e6cd8fd61a6dac6744846fb5cc58bc408571",
+            "v54-rank-gate/trace.json": "168a72c3af219cbc847ce9a91a36e6cd8fd61a6dac6744846fb5cc58bc408571"
+          },
+          "additional_replay": "The V.54 trace, normal-versus-optimized trace, local chord bounds and rank-16 merged panel budget are byte-identical to the independently replayed V.53 rank-16 inputs."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "scope": "elapsed time per pair of directed gates; Linux peak RSS is cumulative",
+  "shared_assembly_seconds_excluding_base": 37.865089,
+  "rows": [
+    {
+      "modes": 200,
+      "rank": 0,
+      "gate_seconds": 2.552167,
+      "process_peak_rss_kib_cumulative": 643292
+    },
+    {
+      "modes": 200,
+      "rank": 4,
+      "gate_seconds": 4.593679,
+      "process_peak_rss_kib_cumulative": 643292
+    },
+    {
+      "modes": 200,
+      "rank": 8,
+      "gate_seconds": 4.581625,
+      "process_peak_rss_kib_cumulative": 643292
+    },
+    {
+      "modes": 200,
+      "rank": 16,
+      "gate_seconds": 4.602821,
+      "process_peak_rss_kib_cumulative": 643292
+    },
+    {
+      "modes": 200,
+      "rank": 32,
+      "gate_seconds": 4.658099,
+      "process_peak_rss_kib_cumulative": 643292
+    },
+    {
+      "modes": 400,
+      "rank": 0,
+      "gate_seconds": 18.147215,
+      "process_peak_rss_kib_cumulative": 643292
+    },
+    {
+      "modes": 400,
+      "rank": 4,
+      "gate_seconds": 30.262518,
+      "process_peak_rss_kib_cumulative": 643292
+    },
+    {
+      "modes": 400,
+      "rank": 8,
+      "gate_seconds": 29.247503,
+      "process_peak_rss_kib_cumulative": 643292
+    },
+    {
+      "modes": 400,
+      "rank": 16,
+      "gate_seconds": 38.812494,
+      "process_peak_rss_kib_cumulative": 643292
+    },
+    {
+      "modes": 400,
+      "rank": 32,
+      "gate_seconds": 31.597827,
+      "process_peak_rss_kib_cumulative": 643292
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+ASSEMBLY 400, inherited 0, cut 3309
+{"modes": 400, "certified": true, "sectors": [{"parity": 0, "status": "certified"}, {"parity": 1, "status": "certified"}]}
+ASSEMBLY 600, inherited 400, cut 3309
+{"modes": 600, "certified": true, "sectors": [{"parity": 0, "status": "certified"}, {"parity": 1, "status": "certified"}]}
+ASSEMBLY 800, inherited 600, cut 3309
+{"modes": 800, "certified": true, "sectors": [{"parity": 0, "status": "certified"}, {"parity": 1, "status": "certified"}]}
+ASSEMBLY 1000, inherited 800, cut 3309
+{"modes": 1000, "certified": true, "sectors": [{"parity": 0, "status": "certified"}, {"parity": 1, "status": "certified"}]}
+ASSEMBLY 1250, inherited 1000, cut 3309
+{"modes": 1250, "certified": true, "sectors": [{"parity": 0, "status": "certified"}, {"parity": 1, "status": "certified"}]}
+ASSEMBLY 1500, inherited 1250, cut 3309
+{"modes": 1500, "certified": true, "sectors": [{"parity": 0, "status": "certified"}, {"parity": 1, "status": "certified"}]}
+TARGET_CERTIFIED

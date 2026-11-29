@@ -1,0 +1,167 @@
+"""Extend the direct head while preserving verified interval checkpoints."""
+
+import argparse
+from hashlib import sha256
+from pathlib import Path
+from time import perf_counter
+
+from flint import arb_mat, ctx
+
+from NUMERIA_P93V40.directional_assembly import assemble_directional_base
+from NUMERIA_P93V40.transfer import ball
+
+from .budget import ORDER, ROOT, RANKS, digest, plan
+from .checkpoint import load_checkpoint, save_checkpoint
+from .gate import gate
+from .model import assemble_head, explicit_columns, select_columns
+from .scan import write
+from .transfer_rank0 import transfer
+
+
+CHECKPOINTS = (200, 400, 600, 800, 1000, 1250, 1500, 1750, 2000, 2250, 2500, 2750, 3000, 3150)
+LABELS = ("base_even", "base_odd", "head_even", "head_odd")
+ASSEMBLY_INPUTS = (
+    "NUMERIA_P93V39/SHA256SUMS.txt", "NUMERIA_P93V40/assembly.py",
+    "NUMERIA_P93V40/bessel_energy.py", "NUMERIA_P93V40/directional_assembly.py",
+    "NUMERIA_P93V40/edge_schur.py", "NUMERIA_P93V40/edge_sinc.py",
+    "NUMERIA_P93V48_DEFICIT/upgrade.py", "NUMERIA_P93V55_ADAPTIVE/model.py",
+)
+
+
+def checkpoint_context(data, modes, rank, bits):
+    source = {name: sha256((ROOT/name).read_bytes()).hexdigest() for name in ASSEMBLY_INPUTS}
+    return {
+        "plan_sha256": digest({"analytic_budget": data, "assembly_inputs": source}),
+        "analytic_budget_sha256": digest(data), "modes": modes, "rank": rank, "precision_bits": bits,
+        "cut": data["cut"], "low_frequency_cutoff": data["low_frequency_cutoff"],
+        "width_exact": data["width_exact"], "quadrature_order": ORDER,
+    }
+
+
+def save_stage(directory, data, rank, bits, base, heads):
+    n = base[0].nrows()
+    path = directory/f"head-{n}-rank-{rank}-p{bits}.gz"
+    context = checkpoint_context(data, n, rank, bits)
+    matrices = dict(zip(LABELS, base+heads, strict=True))
+    sha = save_checkpoint(path, matrices, context=context, symmetric=LABELS)
+    restored, checked_digest = load_checkpoint(
+        path, context=context, shapes={key:(n, n) for key in LABELS},
+        symmetric=LABELS, expected_sha256=sha, live=matrices if n >= 1000 else None,
+    )
+    if n < 1000:
+        for name, original in matrices.items():
+            for i in range(n):
+                for j in range(i+1):
+                    if not restored[name][i, j].contains(original[i, j]):
+                        raise ArithmeticError("checkpoint narrowed a live ball")
+    sidecar = {"file": path.name, "data_sha256": checked_digest,
+               "gzip_bytes": path.stat().st_size, "context": context,
+               "restoration": "checked containment of every live triangular entry"}
+    write(path.with_suffix(".json"), sidecar)
+    return tuple(restored[key] for key in LABELS), sidecar
+
+
+def resume_stage(path, sha, modes, rank, bits, data):
+    mats, returned = load_checkpoint(
+        path, context=checkpoint_context(data, modes, rank, bits),
+        shapes={key:(modes, modes) for key in LABELS}, symmetric=LABELS, expected_sha256=sha,
+    )
+    return tuple(mats[key] for key in LABELS), returned
+
+
+def progress(target, rank, bits, out, checkpoints, *, initial=(), resume=(), inherit_v49=False):
+    if target not in CHECKPOINTS or rank not in RANKS or bits not in (512, 768, 1024):
+        raise ValueError("unsupported head target, rank, or precision")
+    if initial and resume:
+        raise ValueError("choose one source for the initial intervals")
+    if inherit_v49 and rank != 0:
+        raise ValueError("the V49 Loewner transfer applies to rank zero")
+    out.mkdir(parents=True, exist_ok=True)
+    with ctx.workprec(bits):
+        data = plan()
+        inherited_limit = 0
+        if inherit_v49:
+            inherited = transfer()
+            if inherited["plan_sha256"] != digest(data):
+                raise ArithmeticError("the inherited proof belongs to a different model")
+            inherited_limit = inherited["largest_certified_prefix_per_parity"]
+            write(out/"transfer_rank0.json", inherited)
+        weight = ball(data["explicit_gram_weight_exact"])
+        cross = explicit_columns(target, rank) if rank else ()
+        base, heads, stages = (), (), []
+        metadata, remainder, resumed_sha = {}, None, None
+        if resume:
+            path, sha, n = resume
+            if n not in CHECKPOINTS or n > target:
+                raise ValueError("the resumed head is not a valid starting checkpoint")
+            matrices, resumed_sha = resume_stage(path, sha, n, rank, bits, data)
+            base, heads = matrices[:2], matrices[2:]
+        elif initial:
+            base, metadata = initial
+            n = base[0].nrows()
+            if n not in CHECKPOINTS or n > target:
+                raise ValueError("invalid initial assembly dimensions")
+        else:
+            n = min(target, 600)
+        for modes in (m for m in CHECKPOINTS if n <= m <= target):
+            started = perf_counter()
+            if not base or base[0].nrows() < modes:
+                base, metadata = assemble_directional_base(modes, bits, base, order=ORDER)
+            if not heads or heads[0].nrows() < modes:
+                heads, remainder = assemble_head(base, data, rank=rank, previous=heads)
+            restored, checkpoint = save_stage(checkpoints, data, rank, bits, base, heads)
+            base, heads = restored[:2], restored[2:]
+            if modes <= inherited_limit:
+                rows = [{"parity": p, "status": "certified", "method": "v49_loewner",
+                         "supporting_prefix": inherited_limit} for p in (0, 1)]
+            else:
+                rows = []
+                for p in (0, 1):
+                    columns = select_columns(cross, p, modes, rank) if rank else arb_mat(modes, 0)
+                    rows.append({"parity": p, **gate(heads[p], columns, weight)})
+            passed = all(row["status"] == "certified" for row in rows)
+            stage = {
+                "modes": modes, "metadata": metadata, "signed_new_columns_remainder": str(remainder),
+                "checkpoint": checkpoint, "resumed_data_sha256": resumed_sha,
+                "certified": passed, "sectors": rows,
+            }
+            stages.append(stage)
+            write(out/f"stage_{modes}.json", stage)
+            write(out/"progression.json", {
+                "schema": "NUMERIA.P93V55.DIRECT_HEAD.1", "cut": data["cut"],
+                "precision_bits": bits, "selected_rank": rank, "quadrature_order": ORDER,
+                "analytic_budget_sha256": digest(data), "stages": stages,
+                "head_at_cut_certified": modes == data["cut"] and passed,
+                "crossing_certified": False,
+            })
+            print({"mode":modes,"status":[row["status"] for row in rows],
+                   "seconds":round(perf_counter()-started,3)}, flush=True)
+            if not passed:
+                return False
+        return True
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--target", type=int, choices=CHECKPOINTS, default=600)
+    parser.add_argument("--bits", type=int, choices=(512, 768, 1024), default=512)
+    parser.add_argument("--rank", type=int, choices=RANKS, default=0)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--checkpoints", type=Path, required=True)
+    parser.add_argument("--resume", type=Path)
+    parser.add_argument("--resume-sha256")
+    parser.add_argument("--resume-modes", type=int, choices=CHECKPOINTS)
+    parser.add_argument("--inherit-v49", action="store_true", help="reuse audited rank-zero proofs through 2000")
+    args = parser.parse_args()
+    resume = args.resume, args.resume_sha256, args.resume_modes
+    if any(resume) and not all(resume):
+        parser.error("resumption requires the file, independently known digest, and dimensions")
+    if args.inherit_v49 and args.rank:
+        parser.error("the V49 Loewner transfer is available only for rank zero")
+    success = progress(args.target, args.rank, args.bits, args.out, args.checkpoints,
+                       resume=resume if args.resume else (), inherit_v49=args.inherit_v49)
+    raise SystemExit(0 if success else 2)
+
+
+if __name__ == "__main__":
+    main()
