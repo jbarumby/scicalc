@@ -1,0 +1,37 @@
+{
+  "schema": "NUMERIA.P93V45.INNER_TAIL.1",
+  "scope": "tail compression of fixed corrected directional head; inner cross and head positivity still required",
+  "conditional_on_historical_analytic_bounds": true,
+  "outer_band_concentration_upper": "3/100000000000000000000000000000000000000000000000000000000000000000000000",
+  "c": "34164906632832863/18157142016000000",
+  "rows": [
+    {
+      "inner_split": 3135,
+      "outer_split": 3309,
+      "rho": "1121/1000",
+      "concentration_upper": "9/10000",
+      "tail_floor_lower": "51/500",
+      "remaining_modes_per_parity": 174,
+      "certified": true
+    },
+    {
+      "inner_split": 3137,
+      "outer_split": 3309,
+      "rho": "563/500",
+      "concentration_upper": "9/25000",
+      "tail_floor_lower": "111/1000",
+      "remaining_modes_per_parity": 172,
+      "certified": true
+    },
+    {
+      "inner_split": 3150,
+      "outer_split": 3309,
+      "rho": "1159/1000",
+      "concentration_upper": "1/2500000",
+      "tail_floor_lower": "1183/10000",
+      "remaining_modes_per_parity": 159,
+      "certified": true
+    }
+  ],
+  "full_crossing_certified": false
+}

@@ -1,0 +1,322 @@
+{
+  "schema": "NUMERIA.P93V55.ACTIONS_CONTINUATION_PROVENANCE.1",
+  "repository": "jbarumby/scicalc",
+  "observed_at_utc": "2026-11-29T22:09:35Z",
+  "scope": "verified small evidence archives, checkpoint metadata and 2250-to-2500 stage join for finite heads",
+  "runs": [
+    {
+      "run_id": 46287516817,
+      "head_branch": "numeria-p93v55-adaptive-rank",
+      "head_sha": "192197237d59bb7289c4666ed47d53f705d48afe",
+      "url": "https://github.com/jbarumby/scicalc/actions/runs/46287516817",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "push",
+      "created_at_utc": "2026-11-29T17:04:20Z",
+      "updated_at_utc": "2026-11-29T19:36:19Z",
+      "jobs": [
+        {
+          "databaseId": 141423421914,
+          "name": "audit",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-29T17:04:22Z",
+          "completedAt": "2026-11-29T17:04:52Z"
+        },
+        {
+          "databaseId": 141423580603,
+          "name": "direct-head",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-29T17:04:53Z",
+          "completedAt": "2026-11-29T19:36:19Z"
+        }
+      ],
+      "evidence_dir": "v55-2250",
+      "evidence_archive": {
+        "artifact_id": 15326287244,
+        "artifact_name": "v55-direct-evidence",
+        "archive_bytes": 16212,
+        "archive_sha256": "79875ad3979be44e0a3ae1595e69a3e96683fca113a536fc6c550f55947e342f",
+        "expired_at_observation": false,
+        "archive_verified_against": "GitHub Actions API digest and size_in_bytes",
+        "original_manifest": "not_provided_by_workflow",
+        "payload_sha256": {
+          "progression.json": "b83079c235933d56ba8b46ffd6ea7966dd18a98052c2bcd1817c461f7150da07",
+          "replay.log": "1f692acb1b7cd631b72d0c5dfc3cb9ae64a987d76e7a5a3a3554ee12e14504b4",
+          "stage_1000.json": "e74de49fe8fd8ed54454ee16ad759476407e5ec2a3b94e3df4b078d2c005d4d4",
+          "stage_1250.json": "b00441888f5a552d8cac1581c6caca3640011a11491483a9b93f64d81adec9b0",
+          "stage_1500.json": "409a4c360633dd3c1d9bb7604f09b5388770f9b4f512cdbd37284ebd98b6158f",
+          "stage_1750.json": "6fa0a8d894f80839abe471353438e2d998ba09910c3ded2f76fd21ef01a4a840",
+          "stage_2000.json": "bf1621cf70f1a2e58ae3aafc5fd202731b555cf36c53edf374bd78b28aa10cc1",
+          "stage_2250.json": "2bb45959ccb4f80741c2dec3dd45851f17a7db190b51282b1265243f4cdfcbdf",
+          "stage_600.json": "add73005592aeeba774b77468cd2b437b41fefbcbe6e4afc76889fd981d4e300",
+          "stage_800.json": "355b463b54076d9324e7fc051bd215d28a9253eb9c99b0efeab94de11b30a9e8",
+          "transfer_rank0.json": "1835ca6d1944b9ac65fa7ffdf9e17fab029253e14821364047e272f41cd64b9f"
+        }
+      },
+      "checkpoint_archive": {
+        "artifact_id": 15326307119,
+        "artifact_name": "v55-checkpoint",
+        "archive_bytes": 791450163,
+        "archive_sha256": "8d1e8cb09e80cbca5e3f19f984288e32e5022ab95b65aefccd5811d33c41e724",
+        "expired_at_observation": false,
+        "checkpoint_sidecar_from_stage": {
+          "file": "head-2250-rank-0-p512.gz",
+          "data_sha256": "558c6de6ea87577097d748eff25d801dc7f9f39999edaa17cab9cde20dae7452",
+          "gzip_bytes": 791449116,
+          "context": {
+            "plan_sha256": "86e1e33aa3ff453ba2ec196a9ab30d19a29f3bc31b653938df0afb00f6f2b9ba",
+            "analytic_budget_sha256": "3a030dcff1af596d477523ef656056026ebc9722513c47eb5cc7e6ef105b05da",
+            "modes": 2250,
+            "rank": 0,
+            "precision_bits": 512,
+            "cut": 3150,
+            "low_frequency_cutoff": 4500,
+            "width_exact": "69314718055994530941723212145817656807550013436025525412068000949339362197/50000000000000000000000000000000000000000000000000000000000000000000000000",
+            "quadrature_order": 120
+          },
+          "restoration": "checked containment of every live triangular entry"
+        },
+        "archive_in_local_evidence": false,
+        "archive_sha256_source": "GitHub Actions API metadata",
+        "archive_verified_in_runner": {
+          "run_id": 46292170202,
+          "job_id": 141468363768,
+          "step": "Validate and restore the certified predecessor artifacts",
+          "basis": "workflow verified the source archive bytes against the GitHub API SHA-256 before restoration"
+        }
+      },
+      "largest_certified_modes_per_parity": 2250,
+      "stage_sectors": [
+        {
+          "parity": 0,
+          "rank": 0,
+          "dimension": 2250,
+          "residual_head_sha256": "4554c35ceb822afc46164968ea328d255d09050d2866df88368070a2e6c86504",
+          "scaled_head_floor_lower_dyadic": [
+            "6703903964971298549786933501214384734225567091206025074485187200545638336182000637968957853453126203434125558479076496400703432198255136975374222567992583",
+            -511
+          ],
+          "residual_head_floor_lower_dyadic": [
+            "6669112830597324944672426373922547037171891699894244433899680376291155846156565373297492882660540878984684639943140859211238986079329689884410644093075063",
+            -759
+          ],
+          "status": "certified",
+          "reduced_gate_floor_lower_dyadic": null,
+          "residual_frobenius_squared_upper_dyadic": [
+            "0",
+            0
+          ],
+          "whole_head_floor_lower_dyadic": [
+            "6669112830597324944672426373922547037171891699894244433899680376291155846156565373297492882660540878984684639943140859211238986079329689884410644093075063",
+            -759
+          ]
+        },
+        {
+          "parity": 1,
+          "rank": 0,
+          "dimension": 2250,
+          "residual_head_sha256": "58836f0fcb091631debd4b52787e4b30eee34114875b93bf42df086c7d3a5bd9",
+          "scaled_head_floor_lower_dyadic": [
+            "13407807929942597099574024985849672686793084363767666298979118162419509949102841939338732982309823681462314006777152597663477433308559574262273931642895913",
+            -512
+          ],
+          "residual_head_floor_lower_dyadic": [
+            "11920866824585520432367611253991480060198960942099305776164359289166246084831184287621936107706288713897279401909723402889957659095565033401038650462813101",
+            -746
+          ],
+          "status": "certified",
+          "reduced_gate_floor_lower_dyadic": null,
+          "residual_frobenius_squared_upper_dyadic": [
+            "0",
+            0
+          ],
+          "whole_head_floor_lower_dyadic": [
+            "11920866824585520432367611253991480060198960942099305776164359289166246084831184287621936107706288713897279401909723402889957659095565033401038650462813101",
+            -746
+          ]
+        }
+      ],
+      "stage_elapsed_seconds": 3617.469,
+      "crossing_certified": false
+    },
+    {
+      "run_id": 46292170202,
+      "head_branch": "numeria-p93v55-adaptive-rank",
+      "head_sha": "cec723a3e98beccf8a8052e35cc28088b3702d70",
+      "url": "https://github.com/jbarumby/scicalc/actions/runs/46292170202",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "push",
+      "created_at_utc": "2026-11-29T17:54:07Z",
+      "updated_at_utc": "2026-11-29T20:09:15Z",
+      "jobs": [
+        {
+          "databaseId": 141437989964,
+          "name": "audit",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-29T17:54:09Z",
+          "completedAt": "2026-11-29T17:54:59Z"
+        },
+        {
+          "databaseId": 141438233380,
+          "name": "source",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-29T17:55:01Z",
+          "completedAt": "2026-11-29T19:36:44Z"
+        },
+        {
+          "databaseId": 141468363768,
+          "name": "direct-head",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-29T19:36:46Z",
+          "completedAt": "2026-11-29T20:09:15Z"
+        }
+      ],
+      "evidence_dir": "v55-2500",
+      "evidence_archive": {
+        "artifact_id": 15327795637,
+        "artifact_name": "v55-direct-evidence",
+        "archive_bytes": 11259,
+        "archive_sha256": "2330fed742c426f0af77cab7a8937c7d12f2022f8107e17f4498206038deb1a6",
+        "expired_at_observation": false,
+        "archive_verified_against": "GitHub Actions API digest and size_in_bytes",
+        "original_manifest": "verified",
+        "payload_sha256": {
+          "SHA256SUMS": "673def8d2b93398aac5033f47e8d4a3b32660028bbd00a4db988085e28b5ec85",
+          "handoff.json": "b24db2794ce17883e60992c955c18a1938cb68936aa4277aa43cdfc9a20af805",
+          "progression.json": "224fcfa6808cebbe386485c0c35cd707a0e3dd1bc3ad110f7d260ac32ffffb9a",
+          "replay.log": "a57dc44e8c395fcbcf1fb650b0c73a96578f3e6ea4c968aa645b65b475731240",
+          "resumed_from.json": "d9b2eb19d9be1579d1c579f95e3e427ea4f5b5f029f7494e4a4a3c8c5d6e05aa",
+          "source_artifacts.json": "086e64e0d56244e30f82c4e4852fa4de8d5867626af7752ba1474b0d342803a8",
+          "stage_2500.json": "bd4bf2bfd4cc8cff72e7495a48d37378be2663829f7835a14d38264ff75c3602",
+          "transfer_rank0.json": "1835ca6d1944b9ac65fa7ffdf9e17fab029253e14821364047e272f41cd64b9f"
+        }
+      },
+      "checkpoint_archive": {
+        "artifact_id": 15327487667,
+        "artifact_name": "v55-checkpoint",
+        "archive_bytes": 976999348,
+        "archive_sha256": "5b417705d1d4a69fd76195f9b6c0658b3ae86091733bf51478ac4bbe10e111f4",
+        "expired_at_observation": false,
+        "checkpoint_sidecar_from_stage": {
+          "file": "head-2500-rank-0-p512.gz",
+          "data_sha256": "0c945617cdfd2a9f96b2e7a1f87a0216c7989ba948ce3954b2377c54bbf29c8b",
+          "gzip_bytes": 976998301,
+          "context": {
+            "plan_sha256": "86e1e33aa3ff453ba2ec196a9ab30d19a29f3bc31b653938df0afb00f6f2b9ba",
+            "analytic_budget_sha256": "3a030dcff1af596d477523ef656056026ebc9722513c47eb5cc7e6ef105b05da",
+            "modes": 2500,
+            "rank": 0,
+            "precision_bits": 512,
+            "cut": 3150,
+            "low_frequency_cutoff": 4500,
+            "width_exact": "69314718055994530941723212145817656807550013436025525412068000949339362197/50000000000000000000000000000000000000000000000000000000000000000000000000",
+            "quadrature_order": 120
+          },
+          "restoration": "checked containment of every live triangular entry"
+        },
+        "archive_in_local_evidence": false,
+        "archive_sha256_source": "GitHub Actions API metadata"
+      },
+      "largest_certified_modes_per_parity": 2500,
+      "stage_sectors": [
+        {
+          "parity": 0,
+          "rank": 0,
+          "dimension": 2500,
+          "method": "shifted_schur_extension",
+          "leading_modes": 2250,
+          "leading_floor_lower_dyadic": [
+            "6669112830597324944672426373922547037171891699894244433899680376291155846156565373297492882660540878984684639943140859211238986079329689884410644093075063",
+            -759
+          ],
+          "shift_dyadic": [
+            "6669112830597324944672426373922547037171891699894244433899680376291155846156565373297492882660540878984684639943140859211238986079329689884410644093075063",
+            -760
+          ],
+          "small_gate": {
+            "status": "certified",
+            "prefixes": [
+              {
+                "size": 250,
+                "certified": true,
+                "row_margin_lower_dyadic": [
+                  "6703903964971298549787011681284083849712368452487405176693866255003077473549841181688970183901635000857232740650588831352174898807656085204322980678598647",
+                  -511
+                ]
+              }
+            ]
+          },
+          "approximation_residual_frobenius_squared_upper_dyadic": [
+            "6529670874750760663992201354624539749996197579783753647510824719685364430959980441729710612915360966868343329862295084952270547896169680829064528837338461",
+            -915
+          ],
+          "status": "certified",
+          "residual_head_sha256": "6e1da56853d0b2a8cf277b2e777c03456d1737ac0a6a0b1a8e59731ddc359b4a",
+          "whole_head_floor_lower_dyadic": [
+            "6669112830597324944672426373922547037171891699894244433899680376291155846156565373297492882660540878984684639943140859211238986079329689884410644093075063",
+            -760
+          ]
+        },
+        {
+          "parity": 1,
+          "rank": 0,
+          "dimension": 2500,
+          "method": "shifted_schur_extension",
+          "leading_modes": 2250,
+          "leading_floor_lower_dyadic": [
+            "11920866824585520432367611253991480060198960942099305776164359289166246084831184287621936107706288713897279401909723402889957659095565033401038650462813101",
+            -746
+          ],
+          "shift_dyadic": [
+            "11920866824585520432367611253991480060198960942099305776164359289166246084831184287621936107706288713897279401909723402889957659095565033401038650462813101",
+            -747
+          ],
+          "small_gate": {
+            "status": "certified",
+            "prefixes": [
+              {
+                "size": 250,
+                "certified": true,
+                "row_margin_lower_dyadic": [
+                  "13407807929942597099574024998097976851865944612808626536003932935487254521612340107724157141860882801079714245001076410858959219784827755408614194296127459",
+                  -512
+                ]
+              }
+            ]
+          },
+          "approximation_residual_frobenius_squared_upper_dyadic": [
+            "13088401912301963762899459071340998451084658941011109735614109769925945463466074275515956076170298161697872149920373233727907465800618032613552862266248317",
+            -930
+          ],
+          "status": "certified",
+          "residual_head_sha256": "74bd58f60106df38df20f49bf83847ecde33c6d591e0d712bc52b77a38c1cb72",
+          "whole_head_floor_lower_dyadic": [
+            "11920866824585520432367611253991480060198960942099305776164359289166246084831184287621936107706288713897279401909723402889957659095565033401038650462813101",
+            -747
+          ]
+        }
+      ],
+      "stage_elapsed_seconds": 1760.365,
+      "crossing_certified": false
+    }
+  ],
+  "verified_join": {
+    "source_run_id": 46287516817,
+    "target_run_id": 46292170202,
+    "leading_stage_sha256": "2bb45959ccb4f80741c2dec3dd45851f17a7db190b51282b1265243f4cdfcbdf",
+    "restored_checkpoint_data_sha256": "558c6de6ea87577097d748eff25d801dc7f9f39999edaa17cab9cde20dae7452",
+    "leading_stage_copy_matches_original": true,
+    "checkpoint_context_interpreted_identically": true,
+    "leading_floors_match_original_in_both_parities": true,
+    "shift_equals_half_of_leading_floor_in_both_parities": true,
+    "source_artifact_ids_and_digests_match_api": true
+  },
+  "largest_certified_modes_per_parity": 2500,
+  "crossing_certified": false
+}

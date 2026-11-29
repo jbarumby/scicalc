@@ -1,0 +1,195 @@
+{
+  "schema": "NUMERIA.P93V51.LOCAL_CHORDS.1",
+  "scope": "conditional directed pointwise symbol enclosures; no new matrix certificate",
+  "grid_cells": 16000,
+  "panels": [
+    {
+      "left": 4250,
+      "right": 4256,
+      "lower": "-1793/1000",
+      "upper": "5367/500",
+      "linear": "8941/1000",
+      "constant": "9623031/500000",
+      "min_gain": "1445311/250000",
+      "uniform_max": "28804689/250000",
+      "csv_deficit": "1792159/1000000"
+    },
+    {
+      "left": 4256,
+      "right": 4272,
+      "lower": "177/500",
+      "upper": "9443/1000",
+      "linear": "9797/1000",
+      "constant": "-1671411/500000",
+      "min_gain": "22001967/1000000",
+      "uniform_max": "89170249/1000000",
+      "csv_deficit": "0"
+    },
+    {
+      "left": 4272,
+      "right": 4288,
+      "lower": "-377/250",
+      "upper": "10501/1000",
+      "linear": "8993/1000",
+      "constant": "3958877/250000",
+      "min_gain": "7579311/1000000",
+      "uniform_max": "110271001/1000000",
+      "csv_deficit": "1507493/1000000"
+    },
+    {
+      "left": 4288,
+      "right": 4304,
+      "lower": "-147/125",
+      "upper": "2133/200",
+      "linear": "9489/1000",
+      "constant": "313551/25000",
+      "min_gain": "1028651/200000",
+      "uniform_max": "4549689/40000",
+      "csv_deficit": "587503/500000"
+    },
+    {
+      "left": 4304,
+      "right": 4320,
+      "lower": "303/1000",
+      "upper": "49/5",
+      "linear": "10103/1000",
+      "constant": "-14847/5000",
+      "min_gain": "10866/625",
+      "uniform_max": "2401/25",
+      "csv_deficit": "0"
+    },
+    {
+      "left": 4320,
+      "right": 4336,
+      "lower": "-231/100",
+      "upper": "5003/500",
+      "linear": "962/125",
+      "constant": "1155693/50000",
+      "min_gain": "3651459/250000",
+      "uniform_max": "25030009/250000",
+      "csv_deficit": "2309101/1000000"
+    },
+    {
+      "left": 4336,
+      "right": 4352,
+      "lower": "439/500",
+      "upper": "3647/500",
+      "linear": "2043/250",
+      "constant": "-1601033/250000",
+      "min_gain": "11101323/250000",
+      "uniform_max": "13300609/250000",
+      "csv_deficit": "0"
+    },
+    {
+      "left": 4352,
+      "right": 4368,
+      "lower": "-149/100",
+      "upper": "1361/125",
+      "linear": "4699/500",
+      "constant": "202789/12500",
+      "min_gain": "27258/15625",
+      "uniform_max": "1852321/15625",
+      "csv_deficit": "744883/500000"
+    },
+    {
+      "left": 4368,
+      "right": 4384,
+      "lower": "13/250",
+      "upper": "2367/250",
+      "linear": "238/25",
+      "constant": "-30771/62500",
+      "min_gain": "1355437/62500",
+      "uniform_max": "5602689/62500",
+      "csv_deficit": "0"
+    },
+    {
+      "left": 4384,
+      "right": 4400,
+      "lower": "-23/50",
+      "upper": "4573/500",
+      "linear": "4343/500",
+      "constant": "105179/25000",
+      "min_gain": "6412059/250000",
+      "uniform_max": "20912329/250000",
+      "csv_deficit": "114899/250000"
+    },
+    {
+      "left": 4400,
+      "right": 4416,
+      "lower": "-199/125",
+      "upper": "4589/500",
+      "linear": "3793/500",
+      "constant": "913211/62500",
+      "min_gain": "6315963/250000",
+      "uniform_max": "21058921/250000",
+      "csv_deficit": "318249/200000"
+    },
+    {
+      "left": 4416,
+      "right": 4432,
+      "lower": "-339/500",
+      "upper": "9823/1000",
+      "linear": "1829/200",
+      "constant": "3329997/500000",
+      "min_gain": "17079447/1000000",
+      "uniform_max": "96491329/1000000",
+      "csv_deficit": "169343/250000"
+    },
+    {
+      "left": 4432,
+      "right": 4448,
+      "lower": "0",
+      "upper": "1993/200",
+      "linear": "1993/200",
+      "constant": "0",
+      "min_gain": "3033171/200000",
+      "uniform_max": "3972049/40000",
+      "csv_deficit": "0"
+    },
+    {
+      "left": 4448,
+      "right": 4464,
+      "lower": "923/1000",
+      "upper": "5179/500",
+      "linear": "11281/1000",
+      "constant": "-4780217/500000",
+      "min_gain": "2414883/250000",
+      "uniform_max": "26822041/250000",
+      "csv_deficit": "0"
+    },
+    {
+      "left": 4464,
+      "right": 4480,
+      "lower": "-586/125",
+      "upper": "2627/250",
+      "linear": "291/50",
+      "constant": "769711/15625",
+      "min_gain": "0",
+      "uniform_max": "6901129/62500",
+      "csv_deficit": "1171941/250000"
+    },
+    {
+      "left": 4480,
+      "right": 4496,
+      "lower": "17/10",
+      "upper": "8539/1000",
+      "linear": "10239/1000",
+      "constant": "-145163/10000",
+      "min_gain": "32551647/1000000",
+      "uniform_max": "72914521/1000000",
+      "csv_deficit": "0"
+    },
+    {
+      "left": 4496,
+      "right": 4500,
+      "lower": "269/100",
+      "upper": "7941/1000",
+      "linear": "10631/1000",
+      "constant": "-2136129/100000",
+      "min_gain": "38632111/1000000",
+      "uniform_max": "63059481/1000000",
+      "csv_deficit": "0"
+    }
+  ],
+  "crossing_certified": false
+}

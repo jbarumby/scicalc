@@ -1,0 +1,242 @@
+name: NUMERIA P93-V.55 adaptive rank
+on:
+  push:
+    branches: [numeria-p93v55-adaptive-rank]
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Highest head checkpoint per parity"
+        type: string
+        default: "2250"
+      rank:
+        description: "Explicit rank (0, 4, 8, 16 or 32)"
+        type: string
+        default: "0"
+      precision:
+        description: "Arb precision in bits"
+        type: string
+        default: "512"
+      resume_run:
+        description: "Run ID of a previous V55 checkpoint (optional)"
+        type: string
+      resume_modes:
+        description: "Dimensions of that checkpoint"
+        type: string
+      resume_sha256:
+        description: "Trusted uncompressed checkpoint digest"
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r NUMERIA_P93V40/requirements.txt
+      - name: Verify manifests and both Python modes
+        run: |
+          (cd NUMERIA_P93V39 && sha256sum -c SHA256SUMS.txt)
+          sha256sum -c NUMERIA_P93V40/SHA256SUMS
+          sha256sum -c NUMERIA_P93V55_ADAPTIVE/SHA256SUMS
+          python -m unittest discover -s NUMERIA_P93V55_ADAPTIVE -t . -v
+          python -O -m unittest discover -s NUMERIA_P93V55_ADAPTIVE -t . -v
+          python -O -m NUMERIA_P93V55_ADAPTIVE.analytic_audit --verify NUMERIA_P93V55_ADAPTIVE/analytic_audit.json
+          python -O -m NUMERIA_P93V55_ADAPTIVE.transfer_rank0 --verify NUMERIA_P93V55_ADAPTIVE/certificates/transfer_rank0.json
+      - name: Replay the spectral and edge premises for the crossing
+        run: |
+          python -O -m NUMERIA_P93V40.v38_audit --verify NUMERIA_P93V40/v38_audit.json
+          python -O -m NUMERIA_P93V40.spectral_replay --verify NUMERIA_P93V40/spectral_replay.json
+          python -O -m NUMERIA_P93V40.edge_schur --verify NUMERIA_P93V40/edge_schur_complement.json
+  source:
+    if: >-
+      github.event_name == 'push' && (contains(github.event.head_commit.message, '[v55-2500]') ||
+      contains(github.event.head_commit.message, '[v55-3150]'))
+    needs: audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 325
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE_RUN: ${{ contains(github.event.head_commit.message, '[v55-3150]') && '46292170202' || '46287516817' }}
+      SOURCE_COMMIT: ${{ contains(github.event.head_commit.message, '[v55-3150]') && 'cec723a3e98beccf8a8052e35cc28088b3702d70' || '192197237d59bb7289c4666ed47d53f705d48afe' }}
+      SOURCE_MODES: ${{ contains(github.event.head_commit.message, '[v55-3150]') && '2500' || '2250' }}
+      TARGET_MODES: ${{ contains(github.event.head_commit.message, '[v55-3150]') && '3150' || '2500' }}
+    outputs:
+      run: ${{ steps.await.outputs.run }}
+      modes: ${{ steps.await.outputs.modes }}
+      target: ${{ steps.await.outputs.target }}
+      evidence: ${{ steps.await.outputs.evidence }}
+      evidence_sha: ${{ steps.await.outputs.evidence_sha }}
+      checkpoint: ${{ steps.await.outputs.checkpoint }}
+      checkpoint_sha: ${{ steps.await.outputs.checkpoint_sha }}
+    steps:
+      - name: Wait for the original run and pin its artifact digests
+        id: await
+        run: |
+          set -euo pipefail
+          run_api="repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN"
+          for attempt in $(seq 1 320); do
+            if row=$(gh api "$run_api"); then
+              jq -e --arg sha "$SOURCE_COMMIT" --arg branch "$GITHUB_REF_NAME" \
+                '.head_sha == $sha and .head_branch == $branch and .run_attempt == 1' <<< "$row" >/dev/null
+              if [[ $(jq -r .status <<< "$row") == completed ]]; then
+                jq -e '.conclusion == "success"' <<< "$row" >/dev/null
+                artifacts=$(gh api "$run_api/artifacts")
+                for spec in evidence:v55-direct-evidence checkpoint:v55-checkpoint; do
+                  key=${spec%%:*}
+                  name=${spec#*:}
+                  artifact=$(jq -ce --arg name "$name" --arg sha "$SOURCE_COMMIT" --argjson run "$SOURCE_RUN" \
+                    '[.artifacts[] | select(.name == $name and .expired == false and
+                    .workflow_run.id == $run and .workflow_run.head_sha == $sha and .size_in_bytes > 0 and
+                    (.digest | test("^sha256:[a-f0-9]{64}$")))] |
+                    if length == 1 then .[0] else error("expected one source artifact") end' <<< "$artifacts")
+                  printf '%s=%s\n%s_sha=%s\n' "$key" "$(jq -r .id <<< "$artifact")" \
+                    "$key" "$(jq -r '.digest | ltrimstr("sha256:")' <<< "$artifact")" >> "$GITHUB_OUTPUT"
+                done
+                printf 'run=%s\nmodes=%s\ntarget=%s\n' "$SOURCE_RUN" "$SOURCE_MODES" "$TARGET_MODES" >> "$GITHUB_OUTPUT"
+                exit 0
+              fi
+            fi
+            printf 'Awaiting source run %s, poll %s\n' "$SOURCE_RUN" "$attempt"
+            sleep 60
+          done
+          exit 1
+  direct-head:
+    if: >-
+      ${{ !cancelled() && needs.audit.result == 'success' &&
+      (needs.source.result == 'success' ||
+      (needs.source.result == 'skipped' && (github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'push' && contains(github.event.head_commit.message, '[v55-2250]'))))) }}
+    needs: [audit, source]
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      TARGET: ${{ inputs.target || needs.source.outputs.target || '2250' }}
+      RANK: ${{ inputs.rank || '0' }}
+      PRECISION: ${{ inputs.precision || '512' }}
+      RESUME_RUN: ${{ inputs.resume_run }}
+      RESUME_MODES: ${{ inputs.resume_modes }}
+      RESUME_SHA256: ${{ inputs.resume_sha256 }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r NUMERIA_P93V40/requirements.txt
+      - uses: actions/download-artifact@v4
+        if: github.event_name == 'workflow_dispatch' && inputs.resume_run != ''
+        with:
+          name: v55-checkpoint
+          path: inherited
+          run-id: ${{ inputs.resume_run }}
+          github-token: ${{ github.token }}
+      - name: Validate and restore the certified predecessor artifacts
+        if: needs.source.result == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN: ${{ needs.source.outputs.run }}
+          SOURCE_MODES: ${{ needs.source.outputs.modes }}
+          EVIDENCE: ${{ needs.source.outputs.evidence }}
+          EVIDENCE_SHA: ${{ needs.source.outputs.evidence_sha }}
+          CHECKPOINT: ${{ needs.source.outputs.checkpoint }}
+          CHECKPOINT_SHA: ${{ needs.source.outputs.checkpoint_sha }}
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_RUN" =~ ^[0-9]+$ && "$SOURCE_MODES" =~ ^(2250|2500)$ ]]
+          mkdir -p inherited results
+          for name in evidence checkpoint; do
+            id_var=${name^^}
+            sha_var=${id_var}_SHA
+            [[ "${!id_var}" =~ ^[0-9]+$ && "${!sha_var}" =~ ^[a-f0-9]{64}$ ]]
+            curl --fail --silent --show-error --location --retry 3 \
+              --header "Authorization: Bearer $GH_TOKEN" \
+              --output "inherited/$name.zip" \
+              "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/${!id_var}/zip"
+            printf '%s  %s\n' "${!sha_var}" "inherited/$name.zip" | sha256sum -c -
+            python -m zipfile -e "inherited/$name.zip" "inherited/$name"
+            rm "inherited/$name.zip"
+          done
+          python -O -m NUMERIA_P93V55_ADAPTIVE.handoff --evidence inherited/evidence \
+            --checkpoints inherited/checkpoint --source-modes "$SOURCE_MODES" --target "$TARGET" > results/handoff.json
+          jq -n --argjson source_run "$SOURCE_RUN" --arg evidence_id "$EVIDENCE" --arg evidence_sha "$EVIDENCE_SHA" \
+            --arg checkpoint_id "$CHECKPOINT" --arg checkpoint_sha "$CHECKPOINT_SHA" \
+            '{run_id:$source_run,evidence:{id:$evidence_id,zip_sha256:$evidence_sha},
+              checkpoint:{id:$checkpoint_id,zip_sha256:$checkpoint_sha}}' > results/source_artifacts.json
+          printf '%s\n' "RESUME_MODES=$SOURCE_MODES" "RESUME_DIR=inherited/checkpoint" \
+            "RESUME_PROOF=inherited/evidence/stage_${SOURCE_MODES}.json" \
+            "RESUME_SHA256=$(jq -er .resume_sha256 results/handoff.json)" >> "$GITHUB_ENV"
+      - name: Assemble and certify consecutive checkpoints
+        timeout-minutes: 330
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          resume=()
+          inherited=()
+          if [[ -n "$RESUME_RUN" || -n "${RESUME_PROOF:-}" ]]; then
+            [[ "$RESUME_MODES" =~ ^[0-9]+$ && "$RESUME_SHA256" =~ ^[0-9a-f]{64}$ ]]
+            resume=(--resume "${RESUME_DIR:-inherited}/head-${RESUME_MODES}-rank-${RANK}-p${PRECISION}.gz"
+                    --resume-modes "$RESUME_MODES" --resume-sha256 "$RESUME_SHA256")
+            if [[ -n "${RESUME_PROOF:-}" ]]; then
+              resume+=(--resume-proof "$RESUME_PROOF")
+            fi
+          fi
+          if [[ "$RANK" == '0' ]]; then
+            inherited=(--inherit-v49)
+          fi
+          python -u -O -m NUMERIA_P93V55_ADAPTIVE.progress --target "$TARGET" --bits "$PRECISION" \
+            --rank "$RANK" --out results --checkpoints checkpoints "${resume[@]}" "${inherited[@]}" 2>&1 | tee results/replay.log
+      - name: Verify the crossing after both full heads are certified
+        if: env.TARGET == '3150' && env.RANK == '0'
+        run: |
+          set -euo pipefail
+          digest=$(sha256sum results/progression.json | cut -d ' ' -f 1)
+          python -O -m NUMERIA_P93V55_ADAPTIVE.final_crossing \
+            --progression results/progression.json --progression-sha256 "$digest" \
+            --out results/crossing.json --replay-spectral
+      - name: Select the last certified checkpoint
+        if: always()
+        id: retained
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          proof = Path("results/progression.json")
+          if proof.exists():
+              rows = [r for r in json.loads(proof.read_text())["stages"] if r["certified"]]
+              if rows:
+                  checkpoint = Path("checkpoints") / rows[-1]["checkpoint"]["file"]
+                  with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+                      print(f"path={checkpoint}", file=output)
+                      print(f"description={checkpoint.with_suffix('.json')}", file=output)
+          PY
+      - name: Hash the evidence files
+        if: always()
+        run: |
+          if [[ -d results ]]; then
+            (cd results && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 |
+              sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v55-direct-evidence
+          path: results/
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.retained.outputs.path != ''
+        with:
+          name: v55-checkpoint
+          compression-level: 0
+          path: |
+            ${{ steps.retained.outputs.path }}
+            ${{ steps.retained.outputs.description }}

@@ -1,0 +1,8 @@
+{'mode': 600, 'status': ['certified', 'certified'], 'seconds': 707.892}
+{'mode': 800, 'status': ['certified', 'certified'], 'seconds': 354.75}
+{'mode': 1000, 'status': ['certified', 'certified'], 'seconds': 463.651}
+{'mode': 1250, 'status': ['certified', 'certified'], 'seconds': 693.694}
+{'mode': 1500, 'status': ['certified', 'certified'], 'seconds': 881.661}
+{'mode': 1750, 'status': ['certified', 'certified'], 'seconds': 1063.243}
+{'mode': 2000, 'status': ['certified', 'certified'], 'seconds': 1267.128}
+{'mode': 2250, 'status': ['certified', 'certified'], 'seconds': 3617.469}
