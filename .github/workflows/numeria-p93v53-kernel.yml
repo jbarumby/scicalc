@@ -1,0 +1,51 @@
+name: NUMERIA P93-V.53 tail kernel
+on:
+  push:
+    branches: [numeria-p93v53-tail-kernel]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - rank: 0
+            target: 400
+          - rank: 16
+            target: 200
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r NUMERIA_P93V40/requirements.txt
+      - name: Replay historical and Bessel trace inputs
+        run: |
+          sha256sum -c NUMERIA_P93V40/SHA256SUMS
+          (cd NUMERIA_P93V39 && sha256sum -c SHA256SUMS.txt)
+          python -O -m NUMERIA_P93V40.v38_audit --verify NUMERIA_P93V40/v38_audit.json
+          mkdir -p results
+          python -m NUMERIA_P93V53_KERNEL.tail_kernel > results/trace.json
+          python -O -m NUMERIA_P93V53_KERNEL.tail_kernel > results/trace-O.json
+          cmp results/trace.json results/trace-O.json
+          python -m NUMERIA_P93V53_KERNEL.merged_budget > results/merged.json
+      - name: Certify selected head
+        env:
+          RANK: ${{ matrix.rank }}
+          TARGET: ${{ matrix.target }}
+        run: |
+          set -euo pipefail
+          python -u -O -m NUMERIA_P93V53_KERNEL.progress --rank "$RANK" --target "$TARGET" --out results 2>&1 | tee results/replay.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v53-kernel-rank-${{ matrix.rank }}
+          path: results/
