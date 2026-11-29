@@ -1,0 +1,9 @@
+# V.52 — concentração por painel com termos mistos controlados
+
+Mantém a V51, corte direto N=3150, T=4500, localização 600, c=1.387. A substituição direta F_Q F_Q^* <= M_g(t) não decorre de uma cota pontual de densidade. Em vez disso, escrevemos o último bloco cruzado como soma C_j de 17 operadores. Para pesos positivos omega_j de soma um, C C^* <= sum C_j C_j^*/omega_j, por Cauchy-Schwarz aplicada aos vetores C_j^*x. A cota histórica de concentração com rho próprio dá C_j C_j^* <= g_j F_j^* M_(s²) F_j. Mantemos o peso Young exterior da banda inteira.
+
+A cota de cada g_j é 2 rho^(-4N) exp(A_up*r*d) (1-1/E_up(A_up*(r-l)*d)) min(1,22/(28*A_lo*l*d))/(d*(1-rho^-4)), onde d=rho-1/rho e exp também é arredondada para cima. E_up >= exp. Usar A_lo < a < A_up; o setor par domina o ímpar. Verificador de frações, arredondamento diádico superior, sem float na prova. Os rhos são candidatos, não ótimos comprovados. Os primeiros 15 pesos são 1/1500 cada, os últimos 0.18 e 0.81. Cada g_j/omega_j < 8e-8, e o máximo <6.5e-8 (aprox 6.45950e-8). Redução mínima dos multiplicadores de concentração ~19.256%; maior em painéis iniciais. Isto não é redução de norma de acoplamento real nem ganho de autovalor.
+
+Com q_j(s) a corda não negativa da V51 (primeiro trecho usa o máximo quadrático), trocar k=g/(lambda mu) por k_j=g_j/(omega_j lambda mu). Como q_j(s)>=s²>=0, a nova cabeça domina V51 na ordem de Loewner. Os termos fora da última banda não mudam. Na implementação Arb somar restos absolutos dos coeficientes por painel, manter recintos anteriores somente após conferir sobreposição. O replay local racional normal e otimizado produziu saídas iguais. A execução matricial GitHub está preparada para 200/400/600; alvos 800 e 1000 opcionais no CLI. Não há nova certificação matricial até a execução; o cruzamento completo de 16 segue aberto.
+
+Reproduzir: python -m NUMERIA_P93V52_PANELS.panel_budget; python -O -m NUMERIA_P93V52_PANELS.progress --target 600 --out results.
