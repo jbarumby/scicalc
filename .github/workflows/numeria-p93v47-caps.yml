@@ -1,0 +1,54 @@
+name: NUMERIA P93-V.47 band caps and directional 1500
+on:
+  push:
+    branches: [numeria-p93v47-symbol-caps]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  progress:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [baseline, reinforced]
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r NUMERIA_P93V40/requirements.txt
+      - name: Replay analytic inputs
+        run: |
+          sha256sum -c NUMERIA_P93V40/SHA256SUMS
+          (cd NUMERIA_P93V39 && sha256sum -c SHA256SUMS.txt)
+          mkdir -p results
+          python -m NUMERIA_P93V47_CAPS.capped_bands > results/caps.json
+          python -O -m NUMERIA_P93V47_CAPS.capped_bands > results/caps-O.json
+          cmp results/caps.json results/caps-O.json
+          python -O -m NUMERIA_P93V45_TAIL.tail_floor > results/floors.json
+          python -O -m NUMERIA_P93V40.edge_schur --verify NUMERIA_P93V40/edge_schur_complement.json
+      - name: Extend selected directional head
+        env:
+          MODE: ${{ matrix.mode }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          { git rev-parse HEAD; python -V; python -m pip freeze; } > results/environment.txt
+          python -u -O -m "NUMERIA_P93V47_CAPS.$MODE" --target 1500 --out results 2>&1 | tee results/replay.log
+      - name: Hash available evidence
+        if: always()
+        run: |
+          if test -d results; then
+            (cd results && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v47-${{ matrix.mode }}
+          path: results/
