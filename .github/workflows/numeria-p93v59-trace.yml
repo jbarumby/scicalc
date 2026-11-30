@@ -1,0 +1,48 @@
+name: NUMERIA P93-V.59 deficit-sensitive trace
+on:
+  push:
+    branches: [numeria-p93v59-deficit-trace]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r NUMERIA_P93V40/requirements.txt
+      - name: Generate and replay rational and spectral premises
+        run: |
+          mkdir -p results
+          python -m NUMERIA_P93V58.propose results/deficit10.csv
+          python -m NUMERIA_P93V58.schur results/deficit10.csv > results/schur.json
+          python -O -m NUMERIA_P93V58.replay results/deficit10.csv > results/spectral.json
+          python -m NUMERIA_P93V59.trace_budget > results/trace.json
+          python -O -m NUMERIA_P93V59.trace_budget > results/trace-O.json
+          cmp results/trace.json results/trace-O.json
+          python -m NUMERIA_P93V59.deficit_floor results/deficit10.csv > results/floor.json
+          python -O -m NUMERIA_P93V59.deficit_floor results/deficit10.csv > results/floor-O.json
+          cmp results/floor.json results/floor-O.json
+      - name: Certify improved head compression
+        run: |
+          set -euo pipefail
+          python -u -O -m NUMERIA_P93V59.pilot --table results/deficit10.csv --modes 400 --cut 3230 --out results/pilot400.json 2>&1 | tee results/replay.log
+      - name: Hash evidence
+        if: always()
+        run: |
+          if test -d results; then
+            (cd results && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v59-deficit-trace
+          path: results/
