@@ -1,0 +1,48 @@
+name: NUMERIA P93-V.57 prime17 budget and pilot
+on:
+  push:
+    branches: [numeria-p93v57-prime17-budget]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r NUMERIA_P93V40/requirements.txt
+      - name: Verify historic premises and new budget
+        run: |
+          sha256sum -c NUMERIA_P93V40/SHA256SUMS
+          (cd NUMERIA_P93V39 && sha256sum -c SHA256SUMS.txt)
+          sha256sum -c NUMERIA_P93V55_ADAPTIVE/SHA256SUMS
+          python -O -m NUMERIA_P93V40.v38_audit --verify NUMERIA_P93V40/v38_audit.json
+          python -O -m NUMERIA_P93V40.spectral_replay --verify NUMERIA_P93V40/spectral_replay.json
+          mkdir -p results
+          python -m NUMERIA_P93V57.budget > results/budget.json
+          python -O -m NUMERIA_P93V57.budget > results/budget-O.json
+          cmp results/budget.json results/budget-O.json
+          python -O -m NUMERIA_P93V48_DEFICIT.upgrade > results/old-floor.json
+      - name: Assemble prime17 pilot
+        run: |
+          set -euo pipefail
+          python -u -O -m NUMERIA_P93V57.pilot --cut 3230 --modes 200 --out results/pilot200.json 2>&1 | tee results/replay.log
+      - name: Hash available evidence
+        if: always()
+        run: |
+          if test -d results; then
+            (cd results && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v57-prime17-pilot
+          path: results/
