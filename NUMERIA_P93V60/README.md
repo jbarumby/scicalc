@@ -1,0 +1,9 @@
+# P93-V.60 — directed prime-17 checkpoints
+
+Parent V59 6d126f9. V57 and V58 workflows certified 200 modes in both parities; V58 replay validated the ten-term table. V59 analytic stage passed; 400-mode result was pending at first check.
+
+Keep the exact V57 width, T=4500, GL120, cutoff 3230, omega=10^7, V59 improved tail floor and band coefficients, ten-term deficit table and c=1.49. The corrected head is the compression of the same sufficient operator used in V59. For j>=600, include -1.49 on the diagonal; the localized positive deficit Gram is subtracted only for i,j<600. Cross-blocks of these two localized terms vanish. For new columns the historical Wronskian and GL routines return rectangular blocks; intersect symmetric entries only if both were computed. The old triangular block is copied unchanged. This is not transfer of prime16 matrices or a claim of positivity beyond the computed prefix.
+
+Save only the two corrected heads instead of the four base+head matrices. Reuse the V55 streamed gzip checkpoint format; bind the exact plan (including independently replayed table and Schur certificate), source hashes, width, cut and precision. Immediately reload with live containment check. On resume require a trusted external data digest and re-certify the restored head rather than accepting a floor from arbitrary JSON. Use V55 shifted Schur with the proved whole-head floor for subsequent extensions; fall back to full congruence if the sufficient test is inconclusive. A negative direction or inconclusive minorant is not a negative Weil direction. Store diagnostics and stop. Checkpoints through 800 initially; CLI supports 3230. No final crossing verifier in this stage.
+
+Regression tests compare full and rectangular spectral/Gram enclosures at small size and exercise checkpoint digest rejection and shifted Schur. CI executes normal and optimized tests, then attempts 200/400/600/800. No new numerical certification before CI. 
