@@ -1,0 +1,9 @@
+# V61 — exact scalar serialization and prime17 closure gate
+
+V59 run 46340625446 certified 400 modes in both parities; V60 run 46341122326 passed incremental regressions but stopped in plan serialization before assembly. The exact scalar debit contains a factorial denominator (2*3230)! squared: about 43618 decimal digits, beyond the default Python 4300-digit conversion guard. Store epsilon, numerator 9*48^2, factorial argument 6460, power 2 and exact tail floor, reconstruct the Fraction before Arb conversion. No change to the minorant, no global disabling of the Python guard. Three standalone regression tests passed locally in normal and optimized modes.
+
+New analytic audit uses direct Arb low-symbol bound, prime-17 edge constants, actual rational width, pole inequalities and rechecks tail and cross budgets with the pinned table and historical concentration lemmas. The spectral/localization plan is recomputed, not taken from a JSON status alone. The complete finite certificate requires both full 3230-dimensional heads. The final gate requires independently supplied SHA256 of the progression and the uncompressed checkpoint payload, checks context, GL120 and both parity dimensions, restores and recertifies both complete matrices. It does not independently rebuild the original matrix entries; their provenance must be trusted. A header test is not a certificate. Partial runs are rejected. Until the full workflow closes, no crossing 17 claim.
+
+Workflow first tries 200/400/600/800. Checkpoint CLI supports continuation with external digest; no automatic artifact download in this revision. No prime16 certificate altered.
+
+Mathematical implication under the analytic premises: D>=mu I>0, CC*<=W, H=A-W/mu>0. Completing the square gives positivity of the sufficient operator in the fixed rational window and thus the corresponding Weil form on its admissible test class. No claim of global RH.
