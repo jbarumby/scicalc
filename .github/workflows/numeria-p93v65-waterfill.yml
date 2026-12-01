@@ -1,0 +1,138 @@
+name: NUMERIA P93-V.65 optimization and V61 checkpoint continuation
+on:
+  push:
+    branches: [numeria-p93v65-waterfill]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r NUMERIA_P93V40/requirements.txt
+      - name: Recompute all analytic premises and optimize
+        run: |
+          mkdir -p results
+          python -m NUMERIA_P93V58.propose results/deficit10.csv
+          python -O - <<'PY'
+          import json
+          from pathlib import Path
+          from flint import ctx
+          from NUMERIA_P93V65.model import plan
+          from NUMERIA_P93V65.audit import audit
+          with ctx.workprec(512):
+              table=Path('results/deficit10.csv')
+              p=plan(table)
+              a=audit(p,table)
+              for name,data in [('plan',p),('audit',a),('chords',p['chord_proof']),('panels',p['panel_proof']),('weights-plan',p['optimized_weights'])]:
+                  Path('results',name+'.json').write_text(json.dumps(data,indent=2)+'\n')
+          PY
+          python -m NUMERIA_P93V65.optimize results/chords.json results/panels.json > results/weights.json
+          python -O -m NUMERIA_P93V65.optimize results/chords.json results/panels.json > results/weights-O.json
+          cmp results/weights.json results/weights-O.json
+          cmp results/weights.json results/weights-plan.json
+      - name: Hash evidence
+        if: always()
+        run: |
+          if test -d results; then
+            (cd results && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v65-optimized-analytic
+          path: results/
+  continue-v61:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r NUMERIA_P93V40/requirements.txt
+      - name: Download and authenticate prior run archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p inherited/evidence inherited/checkpoint results
+          gh api "/repos/$GITHUB_REPOSITORY/actions/runs/46537258442" > inherited/run.json
+          python - <<'PY'
+          import json
+          r=json.load(open('inherited/run.json'))
+          if r['conclusion']!='success' or r['head_sha']!='048c509c40fa8fba42bf41929d46b19faf27ccbd':
+              raise SystemExit('wrong source run')
+          PY
+          gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/15438110116/zip" > inherited/evidence.zip
+          gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/15436644629/zip" > inherited/checkpoint.zip
+          printf '%s  %s\n' d5429a4e711c57ef44c4a4cfbf83aaf1498da22429fa75ec670342ee4db58dc2 inherited/evidence.zip 6122423593b6b08f738da4b286219dee415d8e1a3318519a1cddfd3940f1f17b inherited/checkpoint.zip | sha256sum -c -
+          unzip -q inherited/evidence.zip -d inherited/evidence
+          unzip -q inherited/checkpoint.zip -d inherited/checkpoint
+          (cd inherited/evidence && sha256sum -c SHA256SUMS)
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('inherited/evidence')
+          stage=json.loads((p/'stage_800.json').read_text())
+          progression=json.loads((p/'progression.json').read_text())
+          cp=stage['checkpoint']
+          side=json.loads((Path('inherited/checkpoint')/Path(cp['file']).with_suffix('.json')).read_text())
+          if not (stage==progression['stages'][-1] and stage['modes']==800 and stage['certified'] is True and cp==side and [x['parity'] for x in stage['sectors']]==[0,1] and all(x['status']=='certified' for x in stage['sectors'])):
+              raise SystemExit('invalid authenticated predecessor')
+          if cp['file']!='prime17-head-800-p512.gz':
+              raise SystemExit('unexpected checkpoint name')
+          Path('inherited/data_sha').write_text(cp['data_sha256'])
+          PY
+      - name: Restore and extend V61 to 1500
+        run: |
+          set -euo pipefail
+          python -u -O -m NUMERIA_P93V61.progress --table inherited/evidence/deficit10.csv --target 1500 --out results --checkpoints checkpoints --resume inherited/checkpoint/prime17-head-800-p512.gz --resume-sha256 "$(cat inherited/data_sha)" --resume-modes 800 2>&1 | tee results/replay.log
+      - name: Hash evidence
+        if: always()
+        run: |
+          if test -d results; then
+            (cd results && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v61-continued-evidence
+          path: results/
+      - name: Select last certified checkpoint
+        if: always()
+        id: last
+        run: |
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path('results/progression.json')
+          if p.exists():
+              rows=[x for x in json.loads(p.read_text())['stages'] if x['certified']]
+              if rows:
+                  path=Path('checkpoints')/rows[-1]['checkpoint']['file']
+                  with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+                      print(f'path={path}',file=f)
+                      print(f'sidecar={path.with_suffix(".json")}',file=f)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.last.outputs.path != ''
+        with:
+          name: v61-continued-checkpoint
+          path: |
+            ${{ steps.last.outputs.path }}
+            ${{ steps.last.outputs.sidecar }}
