@@ -1,0 +1,31 @@
+name: NUMERIA P93-V.77 directional stability
+on:
+  push:
+    branches: [numeria-p93v77-directional-stability]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rational:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Exact directional budget replay
+        run: |
+          export PYTHONPATH="$PWD:$PWD/NUMERIA_P93V77"
+          mkdir -p results
+          python -m NUMERIA_P93V77.directional > results/constants.json
+          python -O -m NUMERIA_P93V77.directional > results/constants-O.json
+          cmp results/constants.json results/constants-O.json
+          cat results/constants.json
+          python -m unittest -v NUMERIA_P93V77.test_directional
+          python -O -m unittest -v NUMERIA_P93V77.test_directional
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v77-directional-constants
+          path: results/
