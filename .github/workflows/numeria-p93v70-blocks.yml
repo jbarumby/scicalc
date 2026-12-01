@@ -1,0 +1,55 @@
+name: NUMERIA P93-V.70 signed block localization
+on:
+  push:
+    branches: [numeria-p93v70-signed-blocks]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  analytic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      OPENBLAS_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r NUMERIA_P93V40/requirements.txt scipy==1.17.0
+      - name: Replay signed blocks and bind budget
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          python -m NUMERIA_P93V58.propose results/deficit10.csv
+          python -m NUMERIA_P93V70.block_cert results/deficit10.csv > results/blocks.json
+          python -O -m NUMERIA_P93V70.block_cert results/deficit10.csv > results/blocks-O.json
+          cmp results/blocks.json results/blocks-O.json
+          python -O - <<'PY'
+          import json
+          from pathlib import Path
+          from flint import ctx
+          from NUMERIA_P93V65.model import plan
+          from NUMERIA_P93V65.audit import audit
+          from NUMERIA_P93V70.budget import derive
+          p=Path('results');table=p/'deficit10.csv'
+          with ctx.workprec(512):
+              d=plan(table);a=audit(d,table)
+              proof=json.loads((p/'blocks.json').read_text())
+              b=derive(d,proof,table)
+              for n,x in [('plan-v65',d),('audit-v65',a),('budget-v70',b)]:
+                  (p/(n+'.json')).write_text(json.dumps(x,indent=2)+'\n')
+          PY
+      - name: Hash evidence
+        if: always()
+        run: |
+          if test -d results; then
+            (cd results && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v70-signed-blocks
+          path: results/
