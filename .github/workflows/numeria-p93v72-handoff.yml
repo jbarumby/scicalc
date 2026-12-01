@@ -1,0 +1,130 @@
+name: NUMERIA P93-V.72 authenticated handoff
+on:
+  push:
+    branches: [numeria-p93v72-authenticated-handoff]
+  workflow_dispatch:
+    inputs:
+      source_run:
+        description: Completed trusted V71 or V72 run ID
+        required: true
+        type: string
+      source_commit:
+        description: Independently checked source commit SHA
+        required: true
+        type: string
+      target:
+        description: Next one or two stages, or 3230 for final verification
+        required: true
+        type: number
+permissions:
+  contents: read
+  actions: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m unittest NUMERIA_P93V72.test_handoff -v
+      - run: python -O -m unittest NUMERIA_P93V72.test_handoff -v
+  resume:
+    needs: test
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      OPENBLAS_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r NUMERIA_P93V40/requirements.txt scipy==1.17.0
+      - name: Authenticate source run and both artifact archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN: ${{ inputs.source_run }}
+          SOURCE_COMMIT: ${{ inputs.source_commit }}
+          TARGET: ${{ inputs.target }}
+        run: |
+          set -euo pipefail
+          mkdir -p inherited results checkpoints
+          python - <<'PY'
+          import os,re,json,subprocess
+          from pathlib import Path
+          from NUMERIA_P93V72.handoff import check,unpack,select
+          repo=os.environ['GITHUB_REPOSITORY'];rid=os.environ['SOURCE_RUN'];sha=os.environ['SOURCE_COMMIT']
+          check(re.fullmatch(r'[0-9]+',rid) and re.fullmatch(r'[0-9a-f]{40}',sha),'source inputs')
+          def api(path):return subprocess.check_output(['gh','api',path])
+          prefix=f'/repos/{repo}/actions'
+          r=json.loads(api(f'{prefix}/runs/{rid}'))
+          check(r['status']=='completed' and r['conclusion'] in ('success','failure') and r['head_sha']==sha and r['head_repository']['full_name']==repo,'source run identity')
+          check(r['path'].split('@')[0] in ('.github/workflows/numeria-p93v71-integrated.yml','.github/workflows/numeria-p93v72-handoff.yml'),'trusted workflow path')
+          arts=json.loads(api(f'{prefix}/runs/{rid}/artifacts?per_page=100'))['artifacts']
+          for name,folder in [('v71-head-evidence','evidence'),('v71-last-checkpoint','checkpoint')]:
+              matches=[a for a in arts if a['name']==name and not a['expired']]
+              check(len(matches)==1,'source artifact '+name);a=matches[0]
+              d=a['digest'];check(d.startswith('sha256:'),'official archive digest')
+              z=Path('inherited',folder+'.zip');z.write_bytes(api(f"{prefix}/artifacts/{a['id']}/zip"))
+              unpack(z,d[7:],Path('inherited',folder))
+          z=Path('inherited/analytic.zip');z.write_bytes(api(f'{prefix}/artifacts/15442291610/zip'))
+          unpack(z,'7914b9e7ffa6164fab19b764025284390720369b4ff1704e1b8c6eb6317557cb',Path('inherited/analytic'))
+          from NUMERIA_P93V72.handoff import manifest
+          m=manifest(Path('inherited/analytic'));check(m.get('deficit10.csv')=='58d1e0010ffd264b7d99b28b432a5221fb82156483f801f90acb933eef7c0561','pinned spectral table')
+          h=select('inherited/evidence','inherited/checkpoint',int(os.environ['TARGET']))
+          h.update(source_run=rid,source_commit=sha)
+          Path('results/handoff.json').write_text(json.dumps(h,indent=2)+'\n')
+          PY
+      - name: Resume unchanged V71 or run its final gate
+        run: |
+          set -euo pipefail
+          python -u - <<'PY' 2>&1 | tee results/replay.log
+          import json,subprocess,sys
+          from pathlib import Path
+          h=json.loads(Path('results/handoff.json').read_text())
+          common=['--table','inherited/analytic/deficit10.csv','--checkpoint-sha256',h['checkpoint_sha256']]
+          if h['action']=='final_crossing':
+              cmd=[sys.executable,'-O','-m','NUMERIA_P93V71.final_crossing',*common,'--progression',h['progression'],'--progression-sha256',h['progression_sha256'],'--checkpoint',h['checkpoint'],'--out','results/crossing.json']
+          else:
+              cmd=[sys.executable,'-u','-O','-m','NUMERIA_P93V71.progress','--table','inherited/analytic/deficit10.csv','--target',str(h['target']),'--bits',str(h['bits']),'--resume',h['checkpoint'],'--resume-sha256',h['checkpoint_sha256'],'--resume-modes',str(h['modes']),'--out','results','--checkpoints','checkpoints']
+          subprocess.run(cmd,check=True)
+          PY
+      - name: Hash evidence
+        if: always()
+        run: |
+          if test -d results; then
+            (cd results && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v71-head-evidence
+          path: results/
+      - name: Select last certified checkpoint
+        if: always()
+        id: last
+        run: |
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path('results/progression.json')
+          if p.exists():
+              rows=[r for r in json.loads(p.read_text())['stages'] if r['certified']]
+              if rows:
+                  path=Path('checkpoints')/rows[-1]['checkpoint']['file']
+                  with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+                      print(f'path={path}',file=f);print(f'sidecar={path.with_suffix(".json")}',file=f)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.last.outputs.path != ''
+        with:
+          name: v71-last-checkpoint
+          path: |
+            ${{ steps.last.outputs.path }}
+            ${{ steps.last.outputs.sidecar }}
