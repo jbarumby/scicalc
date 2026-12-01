@@ -1,0 +1,57 @@
+name: NUMERIA P93-V.74 independent stream audit
+on:
+  push:
+    branches: [numeria-p93v74-stream-audit]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Synthetic corruption tests
+        run: |
+          python -m unittest NUMERIA_P93V74.test_stream -v
+          python -O -m unittest NUMERIA_P93V74.test_stream -v
+      - name: Authenticate and stream-check real V71 1250 checkpoint
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p inherited results
+          gh api "/repos/$GITHUB_REPOSITORY/actions/runs/46555351576" > inherited/run.json
+          gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/15444697657/zip" > inherited/evidence.zip
+          gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/15444727712/zip" > inherited/checkpoint.zip
+          python -O - <<'PY'
+          import json
+          from pathlib import Path
+          from NUMERIA_P93V72.handoff import check,unpack,select
+          from NUMERIA_P93V74.stream import audit
+          p=Path('inherited')
+          r=json.loads((p/'run.json').read_text())
+          check(r['head_sha']=='9a08039c92f4df8be0ebfce90d6210c054cd9a3a' and r['conclusion']=='success','trusted source run')
+          unpack(p/'evidence.zip','1da44a29cac77524fb3dee8af3ee0d0b2e42ac64a86cf970a73d0c155a8e9024',p/'evidence')
+          unpack(p/'checkpoint.zip','6389f11520847a79f20429193cdf443b685c66fb6a48cc06b9c4688a836279a9',p/'checkpoint')
+          h=select(p/'evidence',p/'checkpoint',1750)
+          check(h['modes']==1250,'expected dimension')
+          path=Path(h['checkpoint']);side=json.loads(path.with_suffix('.json').read_text())
+          report=audit(path,side['context'],h['checkpoint_sha256'],side['gzip_bytes'])
+          report['source_run']=46555351576
+          report['source_commit']=r['head_sha']
+          report['source_artifacts']=[15444697657,15444727712]
+          Path('results/stream-audit.json').write_text(json.dumps(report,indent=2)+'\n')
+          print(json.dumps(report,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v74-stream-audit
+          path: results/

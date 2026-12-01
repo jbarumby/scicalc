@@ -1,0 +1,7 @@
+# V74 — independent streaming audit of current two-head checkpoint
+
+V73 run 46770595153 is still executing at preparation; archive authentication succeeded. Latest confirmed direct V71 head 1250; V61 head 1500. Do not start a duplicate matrix assembly. This revision leaves all V71 checkpoint context sources unchanged.
+
+Adapt strict V55 audit principles to V71: two heads instead of four, prefix modes may be smaller than exterior cut3230. Validate pinned outer archives, source run, evidence manifest and sidecar via V72, then independently read gzip through EOF. Check exact header context, row labels/order/shape, integer dyadic tuples with nonnegative radius, external payload SHA256, exact trailer, absence of trailing bytes and gzip CRC. Stream memory limited to one row. Expected triangular entries at 1250 = 1563750, at 3230 = 10436130. These counts are exact and not proof of interval validity. Synthetic tests cover valid prefix and 11 rejected cases. CI checks actual V71 1250 archive; no actual archive audit claim until CI succeeds. This does not restore Arb balls, prove enclosure, certify positivity or establish crossing17.
+
+Handoff note: V72 workflow path whitelist does not include V73; future pinned continuation must explicitly include the reviewed V73 workflow path, source SHA and artifact hashes after V73 completes. Do not modify V71 hashed sources. Next target after confirmed 1750 is 2000 then 2250, conditional on its checkpoint. No RH claim.
