@@ -1,0 +1,28 @@
+name: NUMERIA P93-V.76 conditional width stability
+on:
+  push:
+    branches: [numeria-p93v76-width-stability]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rational:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Exact scalar replay
+        working-directory: NUMERIA_P93V76
+        run: |
+          python stability.py > constants.json
+          python -O stability.py > constants-O.json
+          cmp constants.json constants-O.json
+          cat constants.json
+          python -m unittest -v test_stability
+          python -O -m unittest -v test_stability
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v76-conditional-constants
+          path: NUMERIA_P93V76/constants*.json
