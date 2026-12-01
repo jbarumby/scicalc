@@ -1,0 +1,92 @@
+name: NUMERIA P93-V.71 integrated head
+on:
+  push:
+    branches: [numeria-p93v71-integrated-head]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  extend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      OPENBLAS_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r NUMERIA_P93V40/requirements.txt scipy==1.17.0
+      - name: Regression tests
+        run: |
+          python -m unittest NUMERIA_P93V71.test_integration -v
+          python -O -m unittest NUMERIA_P93V71.test_integration -v
+      - name: Authenticate V67 and V70 archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p inherited/evidence inherited/checkpoint inherited/analytic results checkpoints
+          gh api "/repos/$GITHUB_REPOSITORY/actions/runs/46550973188" > inherited/v67.json
+          gh api "/repos/$GITHUB_REPOSITORY/actions/runs/46553971063" > inherited/v70.json
+          python - <<'PY'
+          import json
+          for name,sha in [('v67','e3cc2a5b531609fe208dd2ebf3b519b50f762ba3'),('v70','c8c36483f7c5c4210b07479006e258fd8330efee')]:
+              r=json.load(open('inherited/'+name+'.json'))
+              if r['conclusion']!='success' or r['head_sha']!=sha:raise SystemExit('invalid source run '+name)
+          PY
+          gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/15441217819/zip" > inherited/evidence.zip
+          gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/15441422068/zip" > inherited/checkpoint.zip
+          gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/15442291610/zip" > inherited/analytic.zip
+          printf '%s  %s\n' d0e6009a5282c357581ab1af6b57d6a23611cdfd7d7ab1affc22ceaa79efa561 inherited/evidence.zip cee3a21a1df363d42f08937621be1959da2636ecea8f02c1a22b031a9bf3ded1 inherited/checkpoint.zip 7914b9e7ffa6164fab19b764025284390720369b4ff1704e1b8c6eb6317557cb inherited/analytic.zip | sha256sum -c -
+          for n in evidence checkpoint analytic; do unzip -q "inherited/$n.zip" -d "inherited/$n"; done
+          (cd inherited/evidence && sha256sum -c SHA256SUMS)
+          (cd inherited/analytic && sha256sum -c SHA256SUMS)
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          e=Path('inherited/evidence')
+          r=json.loads((e/'transfer.json').read_text());cp=r['checkpoint']
+          if not (r['direct_recertified'] is True and r['modes']==800 and cp['file']=='prime17-v65-head-800-p512.gz' and cp==json.loads((Path('inherited/checkpoint')/Path(cp['file']).with_suffix('.json')).read_text())):raise SystemExit('invalid source')
+          Path('inherited/data_sha').write_text(cp['data_sha256'])
+          PY
+      - name: Upgrade certified prefix and extend to 1250
+        run: |
+          set -euo pipefail
+          python -u -O -m NUMERIA_P93V71.progress --table inherited/analytic/deficit10.csv --target 1250 --out results --checkpoints checkpoints --resume inherited/checkpoint/prime17-v65-head-800-p512.gz --resume-sha256 "$(cat inherited/data_sha)" --resume-modes 800 --source-plan inherited/evidence/plan.json --source-transfer inherited/evidence/transfer.json 2>&1 | tee results/replay.log
+      - name: Hash evidence
+        if: always()
+        run: |
+          if test -d results; then
+            (cd results && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v71-head-evidence
+          path: results/
+      - name: Select last certified checkpoint
+        if: always()
+        id: last
+        run: |
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path('results/progression.json')
+          if p.exists():
+              rows=[r for r in json.loads(p.read_text())['stages'] if r['certified']]
+              if rows:
+                  path=Path('checkpoints')/rows[-1]['checkpoint']['file']
+                  with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+                      print(f'path={path}',file=f);print(f'sidecar={path.with_suffix(".json")}',file=f)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.last.outputs.path != ''
+        with:
+          name: v71-last-checkpoint
+          path: |
+            ${{ steps.last.outputs.path }}
+            ${{ steps.last.outputs.sidecar }}
