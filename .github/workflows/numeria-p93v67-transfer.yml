@@ -1,0 +1,79 @@
+name: NUMERIA P93-V.67 authenticated prefix transfer
+on:
+  push:
+    branches: [numeria-p93v67-prefix-transfer]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r NUMERIA_P93V40/requirements.txt
+      - name: Check difference quadrature
+        run: |
+          python -m unittest NUMERIA_P93V67.test_transfer -v
+          python -O -m unittest NUMERIA_P93V67.test_transfer -v
+      - name: Authenticate V61 source archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p inherited/evidence inherited/checkpoint results
+          gh api "/repos/$GITHUB_REPOSITORY/actions/runs/46537258442" > inherited/run.json
+          python - <<'PY'
+          import json
+          r=json.load(open('inherited/run.json'))
+          if r['conclusion']!='success' or r['head_sha']!='048c509c40fa8fba42bf41929d46b19faf27ccbd':
+              raise SystemExit('wrong source run')
+          PY
+          gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/15438110116/zip" > inherited/evidence.zip
+          gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/15436644629/zip" > inherited/checkpoint.zip
+          printf '%s  %s\n' d5429a4e711c57ef44c4a4cfbf83aaf1498da22429fa75ec670342ee4db58dc2 inherited/evidence.zip 6122423593b6b08f738da4b286219dee415d8e1a3318519a1cddfd3940f1f17b inherited/checkpoint.zip | sha256sum -c -
+          unzip -q inherited/evidence.zip -d inherited/evidence
+          unzip -q inherited/checkpoint.zip -d inherited/checkpoint
+          (cd inherited/evidence && sha256sum -c SHA256SUMS)
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          e=Path('inherited/evidence')
+          stage=json.loads((e/'stage_800.json').read_text())
+          cp=stage['checkpoint']
+          if not (stage==json.loads((e/'progression.json').read_text())['stages'][-1] and stage['modes']==800 and stage['certified'] is True and cp==json.loads((Path('inherited/checkpoint')/Path(cp['file']).with_suffix('.json')).read_text()) and cp['file']=='prime17-head-800-p512.gz' and [x['parity'] for x in stage['sectors']]==[0,1] and all(x['status']=='certified' for x in stage['sectors'])):
+              raise SystemExit('invalid source stage')
+          Path('inherited/data_sha').write_text(cp['data_sha256'])
+          PY
+      - name: Restore and certify exact upgraded V65 prefix
+        run: |
+          set -euo pipefail
+          python -u -O -m NUMERIA_P93V67.transfer --table inherited/evidence/deficit10.csv --old-plan inherited/evidence/plan.json --stage inherited/evidence/stage_800.json --checkpoint inherited/checkpoint/prime17-head-800-p512.gz --checkpoint-sha256 "$(cat inherited/data_sha)" --modes 800 --out results 2>&1 | tee results/replay.log
+      - name: Hash evidence
+        if: always()
+        run: |
+          if test -d results; then
+            (cd results && find . -maxdepth 1 -type f ! -name SHA256SUMS ! -name '*.gz' -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v67-transfer-evidence
+          path: |
+            results/
+            !results/*.gz
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: v67-v65-checkpoint
+          path: |
+            results/prime17-v65-head-800-p512.gz
+            results/prime17-v65-head-800-p512.json
