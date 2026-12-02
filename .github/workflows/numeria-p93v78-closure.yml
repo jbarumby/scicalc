@@ -1,0 +1,245 @@
+name: NUMERIA P93-V.78 sequential closure to 3230 and final gate
+on:
+  push:
+    branches: [numeria-p93v78-full-closure]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: numeria-p93v78-closure
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: |
+          python -m unittest NUMERIA_P93V72.test_handoff NUMERIA_P93V74.test_stream -v
+          python -O -m unittest NUMERIA_P93V72.test_handoff NUMERIA_P93V74.test_stream -v
+          python -m py_compile NUMERIA_P93V78/*.py
+  extend_2250:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      OPENBLAS_NUM_THREADS: "2"
+      START_MODES: "1750"
+      TARGET: "2250"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r NUMERIA_P93V40/requirements.txt scipy==1.17.0
+      - name: Authenticate and independently stream-check incoming checkpoint
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -u -O -m NUMERIA_P93V78.handoff
+      - name: Certify the next two principal prefixes
+        run: |
+          set -euo pipefail
+          python -u -O -m NUMERIA_P93V78.execute 2>&1 | tee results/replay.log
+      - name: Hash evidence
+        if: always()
+        run: |
+          if test -d results; then
+            (cd results && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v78-2250-evidence
+          path: results/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Select last certified checkpoint even after a failed extension
+        if: always()
+        id: last
+        run: |
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path('results/progression.json')
+          if p.exists():
+              rows=[r for r in json.loads(p.read_text())['stages'] if r['certified']]
+              if rows:
+                  path=Path('checkpoints')/rows[-1]['checkpoint']['file']
+                  with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+                      print(f'path={path}',file=f);print(f'sidecar={path.with_suffix(".json")}',file=f)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.last.outputs.path != ''
+        with:
+          name: v78-2250-checkpoint
+          path: |
+            ${{ steps.last.outputs.path }}
+            ${{ steps.last.outputs.sidecar }}
+          compression-level: 0
+          retention-days: 90
+  extend_2750:
+    needs: extend_2250
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      OPENBLAS_NUM_THREADS: "2"
+      START_MODES: "2250"
+      TARGET: "2750"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r NUMERIA_P93V40/requirements.txt scipy==1.17.0
+      - name: Authenticate and independently stream-check incoming checkpoint
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -u -O -m NUMERIA_P93V78.handoff
+      - name: Certify the next two principal prefixes
+        run: |
+          set -euo pipefail
+          python -u -O -m NUMERIA_P93V78.execute 2>&1 | tee results/replay.log
+      - name: Hash evidence
+        if: always()
+        run: |
+          if test -d results; then
+            (cd results && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v78-2750-evidence
+          path: results/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Select last certified checkpoint even after a failed extension
+        if: always()
+        id: last
+        run: |
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path('results/progression.json')
+          if p.exists():
+              rows=[r for r in json.loads(p.read_text())['stages'] if r['certified']]
+              if rows:
+                  path=Path('checkpoints')/rows[-1]['checkpoint']['file']
+                  with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+                      print(f'path={path}',file=f);print(f'sidecar={path.with_suffix(".json")}',file=f)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.last.outputs.path != ''
+        with:
+          name: v78-2750-checkpoint
+          path: |
+            ${{ steps.last.outputs.path }}
+            ${{ steps.last.outputs.sidecar }}
+          compression-level: 0
+          retention-days: 90
+  extend_3230:
+    needs: extend_2750
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      OPENBLAS_NUM_THREADS: "2"
+      START_MODES: "2750"
+      TARGET: "3230"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r NUMERIA_P93V40/requirements.txt scipy==1.17.0
+      - name: Authenticate and independently stream-check incoming checkpoint
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -u -O -m NUMERIA_P93V78.handoff
+      - name: Certify the next two principal prefixes
+        run: |
+          set -euo pipefail
+          python -u -O -m NUMERIA_P93V78.execute 2>&1 | tee results/replay.log
+      - name: Hash evidence
+        if: always()
+        run: |
+          if test -d results; then
+            (cd results && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v78-3230-evidence
+          path: results/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Select last certified checkpoint even after a failed extension
+        if: always()
+        id: last
+        run: |
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path('results/progression.json')
+          if p.exists():
+              rows=[r for r in json.loads(p.read_text())['stages'] if r['certified']]
+              if rows:
+                  path=Path('checkpoints')/rows[-1]['checkpoint']['file']
+                  with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+                      print(f'path={path}',file=f);print(f'sidecar={path.with_suffix(".json")}',file=f)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.last.outputs.path != ''
+        with:
+          name: v78-3230-checkpoint
+          path: |
+            ${{ steps.last.outputs.path }}
+            ${{ steps.last.outputs.sidecar }}
+          compression-level: 0
+          retention-days: 90
+  final_crossing:
+    needs: extend_3230
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      OPENBLAS_NUM_THREADS: "2"
+      START_MODES: "3230"
+      TARGET: "3230"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r NUMERIA_P93V40/requirements.txt scipy==1.17.0
+      - name: Authenticate and independently stream-check incoming checkpoint
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -u -O -m NUMERIA_P93V78.handoff
+      - name: Recertify both full heads and run final crossing gate
+        run: |
+          set -euo pipefail
+          python -u -O -m NUMERIA_P93V78.execute 2>&1 | tee results/replay.log
+      - name: Hash evidence
+        if: always()
+        run: |
+          if test -d results; then
+            (cd results && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v78-crossing-evidence
+          path: results/
+          if-no-files-found: warn
+          retention-days: 90
