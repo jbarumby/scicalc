@@ -1,0 +1,49 @@
+{
+  "schema": "NUMERIA.P93V81.UNCOMPRESSED_DEFICIT_LOWER.1",
+  "table_sha256": "431bdf6d880352ecb4e715ff30b74e165934d67069f80163a756e7a314bfb549",
+  "spectral_certificate_sha256": "95a45327386f48059ceb065cba192fa538c7515ab538dd52a0da98e6eecb6eea",
+  "width_exact": "184027436197902528750564214492990846077336203831195551158622514775580793879015455544634899/125000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "block_index": 60,
+  "csv_cell_offsets": [
+    605,
+    623
+  ],
+  "left_cell_endpoints_units_1_over_16": [
+    84259,
+    84260,
+    84261,
+    84262,
+    84263,
+    84264,
+    84265,
+    84266,
+    84267,
+    84268,
+    84269,
+    84270,
+    84271,
+    84272,
+    84273,
+    84274,
+    84275,
+    84276
+  ],
+  "precision_bits": 192,
+  "excluded_uncompressed_cap_exact": "17/10",
+  "parities": {
+    "even": {
+      "rayleigh_lower_dyadic": [
+        1339734768399030812311234701324345058233174126732694481079,
+        -189
+      ]
+    },
+    "odd": {
+      "rayleigh_lower_dyadic": [
+        5358494888680571622827995885484299359360434610715256951113,
+        -191
+      ]
+    }
+  },
+  "scope": "Norm of the positive V80 deficit multiplier on each full parity space before compression to the complement of the first 600 modes.",
+  "crossing_certified": false
+}

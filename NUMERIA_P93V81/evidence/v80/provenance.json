@@ -1,0 +1,23 @@
+{
+  "schema": "NUMERIA.P93V81.ACTIONS_PROVENANCE.1",
+  "repository": "jbarumby/scicalc",
+  "run_id": 47010400833,
+  "run_url": "https://github.com/jbarumby/scicalc/actions/runs/47010400833",
+  "head_branch": "numeria-p93v80-eleven-term-deficit",
+  "head_sha": "f152020452779ca7b9cfec1f9a861a988484a760",
+  "run_conclusion": "success",
+  "artifact_id": 15674951032,
+  "artifact_name": "v80-eleven-term-analytic",
+  "archive": "source.zip",
+  "archive_bytes": 241615,
+  "archive_sha256": "5a45ff1be89567ece130f14d2549f7627f8d4f04675adb043b9b8efb458da798",
+  "transport_verified_against": "GitHub Actions artifact metadata size and SHA-256",
+  "original_manifest": "verified over every payload file other than SHA256SUMS",
+  "payload_sha256": {
+    "SHA256SUMS": "a813098e6ffab857352a7dacb557614d5554c55612859fbd4cd6b6781a1ff34f",
+    "deficit11.csv": "431bdf6d880352ecb4e715ff30b74e165934d67069f80163a756e7a314bfb549",
+    "localization.json": "568d0d3b84aee59bfbbd148b35926486b9358bacad93907ff6c8a9ba87a1fd8e",
+    "proposal.log": "643e5be0c99f6e8f85fb8ae6b7b2913579dc4a4912f36501a981fd9cc98862f7",
+    "spectral.json": "95a45327386f48059ceb065cba192fa538c7515ab538dd52a0da98e6eecb6eea"
+  }
+}
