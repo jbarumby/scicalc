@@ -1,0 +1,21 @@
+{
+  "repository": "jbarumby/scicalc",
+  "run_id": 47205654746,
+  "job_id": 144609797010,
+  "commit": "77025e37b86ea7ab3a2a40f3f1769d90d6f84e02",
+  "conclusion": "success",
+  "evidence_artifact": {
+    "id": 15775563470,
+    "name": "v81-pilots-evidence",
+    "bytes": 2207,
+    "archive_sha256": "d85cac84f12df9422115a1bc627dc25ae63c68c1dcb9d60a38f8d84bbb76199b",
+    "pilots_json_sha256": "90fe6529631ddef1db91f550c67061b8383aff2e38aa82c7aab61fd644a7a529"
+  },
+  "checkpoint_artifact": {
+    "id": 15776138109,
+    "name": "v81-pilots-checkpoint",
+    "bytes": 12572722,
+    "archive_sha256": "7742ec6b153b84e4a75ae9941987d305500816da6ef77d3c242dcc35e48a1028",
+    "data_sha256": "fcb9ab0b5b461cfdcded132603bb927d6beb86019e355542ce3de87f0cb59895"
+  }
+}

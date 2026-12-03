@@ -28,7 +28,7 @@ Os dois prefixos passaram em Arb a 512 bits, usando a cabeça corrigida do esque
 | 200 | $2{,}7155261\times10^{-91}$ | $5{,}3179974\times10^{-87}$ |
 | 400 | $2{,}4568465\times10^{-91}$ | $4{,}9232686\times10^{-87}$ |
 
-O relatório local registra os pisos diádicos e os hashes das duas matrizes. Essa execução propôs e verificou diretamente os pesos inteiros. O verificador de evidência confirma que seus parâmetros numéricos coincidem com o plano publicado após acrescentar os campos de proveniência do replay portátil. A execução local emitiu o relatório e o workflow independente está configurado para gravar o checkpoint binário com a versão final das fontes. [Resultado local](evidence/pilot-local.json) · [Workflow](https://github.com/jbarumby/scicalc/actions/runs/47205654746)
+O relatório local registra os pisos diádicos e os hashes das duas matrizes. Essa execução propôs e verificou diretamente os pesos inteiros. O GitHub Actions reproduziu exatamente os quatro pisos e os dois hashes de matriz com o plano publicado. Os ZIPs das duas evidências e o conteúdo do checkpoint foram verificados por SHA‑256. A chave `data_sha256` na proveniência é o digest do conteúdo intervalar descomprimido usado na retomada. [Resultado local](evidence/pilot-local.json) · [Resultado no Actions](evidence/pilot-actions.json) · [Proveniência](evidence/pilot-actions-provenance.json) · [Checkpoint](https://github.com/jbarumby/scicalc/actions/runs/47205654746/artifacts/15776138109)
 
 ## Reprodução
 
