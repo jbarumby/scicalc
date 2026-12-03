@@ -1,0 +1,91 @@
+name: NUMERIA P93-V.82 authenticated continuation to 1000
+on:
+  push:
+    branches: [numeria-p93v82-prime19-progress]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  extend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      OPENBLAS_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r NUMERIA_P93V40/requirements.txt scipy==1.17.0
+      - name: Verify unchanged V81 and V82 boundary tests
+        run: |
+          sha256sum -c NUMERIA_P93V81/SHA256SUMS
+          python -m unittest NUMERIA_P93V82.test_boundary -v
+          python -O -m unittest NUMERIA_P93V82.test_boundary -v
+          python -O -m NUMERIA_P93V81.pilot_evidence
+      - name: Authenticate V81 source artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p inherited results checkpoints
+          python - <<'PY'
+          import os,json,subprocess
+          from pathlib import Path
+          from NUMERIA_P93V72.handoff import check,unpack,manifest,digest
+          repo=os.environ['GITHUB_REPOSITORY'];prefix=f'/repos/{repo}/actions';run=47205654746
+          def api(p):return json.loads(subprocess.check_output(['gh','api',p]))
+          r=api(f'{prefix}/runs/{run}')
+          check(r['head_sha']=='77025e37b86ea7ab3a2a40f3f1769d90d6f84e02' and r['head_repository']['full_name']==repo and r['status']=='completed' and r['conclusion']=='success' and r['path'].split('@')[0]=='.github/workflows/numeria-p93v81-prime19-minorant.yml','V81 source run')
+          arts=api(f'{prefix}/runs/{run}/artifacts')['artifacts']
+          for folder,name,id_,sha in [('evidence','v81-pilots-evidence',15775563470,'d85cac84f12df9422115a1bc627dc25ae63c68c1dcb9d60a38f8d84bbb76199b'),('checkpoint','v81-pilots-checkpoint',15776138109,'7742ec6b153b84e4a75ae9941987d305500816da6ef77d3c242dcc35e48a1028')]:
+              check(len([a for a in arts if a['id']==id_ and a['name']==name and a['digest']=='sha256:'+sha and not a['expired']])==1,'pinned artifact')
+              z=Path('inherited')/(folder+'.zip')
+              with z.open('wb') as f:subprocess.run(['gh','api',f'{prefix}/artifacts/{id_}/zip'],stdout=f,check=True)
+              unpack(z,sha,Path('inherited')/folder)
+          e=Path('inherited/evidence');m=manifest(e)
+          check(m.get('pilots.json')=='90fe6529631ddef1db91f550c67061b8383aff2e38aa82c7aab61fd644a7a529','pilot manifest')
+          check((e/'pilots.json').read_bytes()==Path('NUMERIA_P93V81/evidence/pilot-actions.json').read_bytes(),'published report equality')
+          Path('results/source.json').write_text(json.dumps({'run':run,'commit':r['head_sha'],'evidence_artifact':15775563470,'checkpoint_artifact':15776138109,'report_sha256':m['pilots.json']},indent=2)+'\n')
+          PY
+      - name: Restore and certify 600, 800, 1000 modes
+        run: |
+          set -euo pipefail
+          python -u -O -m NUMERIA_P93V82.progress --source inherited/checkpoint/prime19-v81-400-p512.gz --report inherited/evidence/pilots.json --target 1000 --out results --checkpoints checkpoints 2>&1 | tee results/replay.log
+      - name: Hash evidence
+        if: always()
+        run: |
+          if test -d results; then
+            (cd results && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v82-head-evidence
+          path: results/
+      - name: Select latest certified checkpoint
+        if: always()
+        id: last
+        run: |
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path('results/progression.json')
+          if p.exists():
+              rows=[r for r in json.loads(p.read_text())['stages'] if r['certified']]
+              if rows:
+                  f=Path('checkpoints')/rows[-1]['checkpoint']['file']
+                  with open(os.environ['GITHUB_OUTPUT'],'a') as out:
+                      print(f'path={f}',file=out);print(f'sidecar={f.with_suffix(".json")}',file=out)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.last.outputs.path != ''
+        with:
+          name: v82-last-checkpoint
+          path: |
+            ${{ steps.last.outputs.path }}
+            ${{ steps.last.outputs.sidecar }}
+          compression-level: 0
