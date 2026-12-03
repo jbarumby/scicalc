@@ -26,7 +26,7 @@ Os dois prefixos passaram em Arb a 512 bits, usando a cabeça corrigida do esque
 | Modos por paridade | Piso inferior par | Piso inferior ímpar |
 | ---: | ---: | ---: |
 | 200 | $2{,}7155261\times10^{-91}$ | $5{,}3179974\times10^{-87}$ |
-| 400 | $2{,}4568465\times10^{-91}$ | $4{,}9232687\times10^{-87}$ |
+| 400 | $2{,}4568465\times10^{-91}$ | $4{,}9232686\times10^{-87}$ |
 
 O relatório local registra os pisos diádicos e os hashes das duas matrizes. Essa execução propôs e verificou diretamente os pesos inteiros. O verificador de evidência confirma que seus parâmetros numéricos coincidem com o plano publicado após acrescentar os campos de proveniência do replay portátil. A execução local emitiu o relatório e o workflow independente está configurado para gravar o checkpoint binário com a versão final das fontes. [Resultado local](evidence/pilot-local.json) · [Workflow](https://github.com/jbarumby/scicalc/actions/runs/47205654746)
 
