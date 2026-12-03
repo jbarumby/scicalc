@@ -1,0 +1,11 @@
+{
+  "schema": "NUMERIA.P93V81.V80_LISTED_REPLAY.1",
+  "bits": 128,
+  "table_sha256": "431bdf6d880352ecb4e715ff30b74e165934d67069f80163a756e7a314bfb549",
+  "accepted_listed": 21624,
+  "minimum_listed_lower_dyadic": [
+    "435562220354623740525791096799962135",
+    -135
+  ],
+  "omitted_cells_covered_by_authenticated_V80_report": 3907341
+}
