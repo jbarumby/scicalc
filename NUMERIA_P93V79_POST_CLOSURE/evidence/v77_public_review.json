@@ -1,0 +1,16 @@
+{
+  "schema": "NUMERIA.P93V79.PUBLIC_V77_REPLAY.1",
+  "commit": "f4dc89969639c0df486a596a332a8c442817e2b1",
+  "run_id": 46774707174,
+  "artifact_id": 15554510402,
+  "archive": "archives/v77-public-constants.zip",
+  "archive_bytes": 1052,
+  "archive_sha256": "bd7c2053e128f0d052cb2eb7392acc9be3f80fa4c6e5ea178303b6b7d9069a0b",
+  "byte_identical_local_and_archived_json": ["constants.json", "constants-O.json"],
+  "constants_json_sha256": "0a968d6b90e3a521982a2f51c485f7a6e502f4a5dc9eea1a3693bd087c5b7f55",
+  "public_v77_tests_per_python_mode": 5,
+  "independent_review_bundle_located": false,
+  "independent_review_requested_files": 6,
+  "independent_review_requested_checks": 63,
+  "independent_review_reproduction_status": "blocked: original independent review bundle not available in the consulted repository branches, Actions artifacts, releases, pull requests or supplied attachments"
+}

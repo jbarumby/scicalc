@@ -1,0 +1,24 @@
+{
+  "schema": "NUMERIA.P93V74.STREAM_AUDIT.1",
+  "checkpoint_schema": "NUMERIA.P93V55.ARB_CHECKPOINT.1",
+  "status": "structural_integrity_pass",
+  "context": {
+    "plan_sha256": "96ab1a59651bc3a09d906fc544df29542178757fa1c1885daef73c6441455aaa",
+    "modes": 3230,
+    "bits": 512,
+    "width_exact": "283321334405621608024953461787312653558820301258574478729723773788229257580098128091209487/200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "table_sha256": "58d1e0010ffd264b7d99b28b432a5221fb82156483f801f90acb933eef7c0561",
+    "cut": 3230
+  },
+  "payload_sha256": "36626b204f6d99a554ccd5cd7ffe194f1899f3391ffc257d8130be5fcac213b7",
+  "full_decompressed_sha256": "061c447ec2cafb3cc18e9ba0c24ba0877a2662e39550a85d79bcccbba35426fd",
+  "compressed_bytes": 815207214,
+  "decompressed_bytes": 1853850312,
+  "rows": {
+    "head_even": 3230,
+    "head_odd": 3230
+  },
+  "triangular_entries": 10436130,
+  "mathematical_claims_verified": [],
+  "crossing_certified": false
+}

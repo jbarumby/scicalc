@@ -1,0 +1,27 @@
+{
+  "schema": "NUMERIA.P93V72.HANDOFF.1",
+  "action": "final_crossing",
+  "modes": 3230,
+  "target": 3230,
+  "bits": 512,
+  "checkpoint": "inherited/checkpoint/prime17-v71-head-3230-p512.gz",
+  "checkpoint_sha256": "36626b204f6d99a554ccd5cd7ffe194f1899f3391ffc257d8130be5fcac213b7",
+  "progression": "inherited/evidence/progression.json",
+  "progression_sha256": "efe53ac36707607def0c8f4461b245dc9638d9cb8b49c54074c9831b242a490f",
+  "plan_sha256": "96ab1a59651bc3a09d906fc544df29542178757fa1c1885daef73c6441455aaa",
+  "crossing_certified": false,
+  "source_run": "46899164983",
+  "source_commit": "8d3042879078ae22a351d510c90d89bc55640ffe",
+  "source_artifacts": {
+    "evidence": {
+      "id": 15663494057,
+      "digest": "sha256:b7923d15f5df6cb0d78c7e7a6084d58afde52c2f63c9475666487726c144450f",
+      "name": "v78-3230-evidence"
+    },
+    "checkpoint": {
+      "id": 15663494084,
+      "digest": "sha256:0080d227acd9c499a4760b3432d82e62a6dc44469f69514531dcd7a38c028318",
+      "name": "v78-3230-checkpoint"
+    }
+  }
+}
