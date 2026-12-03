@@ -1,0 +1,59 @@
+name: NUMERIA P93-V.80 eleven-term deficit replay and localization
+on:
+  push:
+    branches: [numeria-p93v80-eleven-term-deficit]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  analytic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      OPENBLAS_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r NUMERIA_P93V40/requirements.txt scipy==1.17.0
+      - name: Synthetic coverage and exact localization tests
+        run: |
+          python -m unittest NUMERIA_P93V80.test_analytic -v
+          python -O -m unittest NUMERIA_P93V80.test_analytic -v
+      - name: Generate eleven-term deficit proposal
+        run: |
+          mkdir -p results
+          python -u -m NUMERIA_P93V80.propose results/deficit11.csv | tee results/proposal.log
+      - name: Certify all listed cells and omitted gaps in Arb
+        run: |
+          set -euo pipefail
+          python -u -O -m NUMERIA_P93V80.replay results/deficit11.csv > results/spectral.tmp
+          mv results/spectral.tmp results/spectral.json
+          cat results/spectral.json
+      - name: Exact localization and tail budget
+        run: |
+          set -euo pipefail
+          python -u -O -m NUMERIA_P93V80.localize results/deficit11.csv results/spectral.json > results/localization.tmp
+          mv results/localization.tmp results/localization.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('results/localization.json').read_text())
+          print(json.dumps({k:v for k,v in r.items() if k!='trials'},indent=2))
+          print([(x['scheme'],x['c_display']) for x in r['trials']])
+          PY
+      - name: Hash evidence
+        if: always()
+        run: |
+          if test -d results; then
+            (cd results && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v80-eleven-term-analytic
+          path: results/
+          if-no-files-found: warn
