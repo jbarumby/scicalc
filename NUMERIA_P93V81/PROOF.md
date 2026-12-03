@@ -62,4 +62,6 @@ $$
 M\succeq\frac{\min(\alpha,\mu)}{(1+\tau)^2}I.
 $$
 
+Na comparação com o esquema V.80 uniforme, a redução dos fatores de Young diminui o débito localizado em ordem de Loewner. A redução de $c$ diminui o débito escalar no complemento dos 600 modos e eleva $mu$. Os multiplicadores de Schur são produtos de Gram positivos com coeficientes proporcionais a $1/mu$. Portanto, a nova cabeça suficiente domina a cabeça obtida com o orçamento V.80 uniforme, usando o mesmo símbolo, largura, corte e pesos de acoplamento.
+
 A conclusão para a janela exige o teste no corte completo nas duas paridades. Os pilotos de 200 e 400 usam somente as respectivas compressões. Um eventual Rayleigh negativo nessas matrizes tem alcance no minorante calculado. [Orçamento racional por bandas](analytic.json)

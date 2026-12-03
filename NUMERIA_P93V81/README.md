@@ -19,6 +19,17 @@ O esquema escolhido usa o fator de Young 2 em 2.810 dos 2.862 blocos. O replay i
 
 O testemunho dirigido de um bloco dá quocientes maiores que 1,70745 e 1,70731 nos setores par e ímpar. Ele exclui uma cota $c\le1{,}7$ para a norma do multiplicador positivo não comprimido da tabela atual. Uma cota após compressão aos modos acima de 600, ou uma tabela diferente, exigiria outro argumento. [Testemunho](evidence/signed-localization-witness.json)
 
+## Pilotos certificados na largura de 19
+
+Os dois prefixos passaram em Arb a 512 bits, usando a cabeça corrigida do esquema adaptativo e a quadratura GL120 da V.81. A montagem local dos blocos de 400 modos levou 678,066 s.
+
+| Modos por paridade | Piso inferior par | Piso inferior ímpar |
+| ---: | ---: | ---: |
+| 200 | $2{,}7155261\times10^{-91}$ | $5{,}3179974\times10^{-87}$ |
+| 400 | $2{,}4568465\times10^{-91}$ | $4{,}9232687\times10^{-87}$ |
+
+O relatório local registra os pisos diádicos e os hashes das duas matrizes. Essa execução propôs e verificou diretamente os pesos inteiros. O verificador de evidência confirma que seus parâmetros numéricos coincidem com o plano publicado após acrescentar os campos de proveniência do replay portátil. A execução local emitiu o relatório e o workflow independente está configurado para gravar o checkpoint binário com a versão final das fontes. [Resultado local](evidence/pilot-local.json) · [Workflow](https://github.com/jbarumby/scicalc/actions/runs/47205654746)
+
 ## Reprodução
 
 Execute da raiz do repositório. O modo rápido valida todos os arquivos da V.80, reproduz as 21.624 células positivas e usa as lacunas certificadas no run original. A opção `audit --full-spectrum --out replay.json` refaz também as lacunas em Arb. [Run V.80](https://github.com/jbarumby/scicalc/actions/runs/47010400833)
@@ -32,9 +43,12 @@ python -O -m unittest discover -s NUMERIA_P93V81 -t . -v
 python -O -m NUMERIA_P93V81.audit --verify NUMERIA_P93V81/analytic.json
 python -O -m NUMERIA_P93V81.listed --verify NUMERIA_P93V81/listed.json
 python -O -m NUMERIA_P93V81.panel_report --verify NUMERIA_P93V81/quadrature-panels.json
+python -O -m NUMERIA_P93V81.pilot_evidence
 ```
 
 Os pilotos avaliam 200 e 400 modos no mesmo cálculo. O checkpoint guarda os recintos Arb, com SHA‑256 do conteúdo, largura, ordem, corte e hash das fontes da montagem. Uma execução separada em 200 pode ser retomada em 400 com `--resume` e `--resume-sha256` fornecido por uma origem autenticada. Um teste inconclusivo preserva a saída e devolve código 2. A opção `--scheme 2` usa o orçamento histórico da V.80.
+
+A montagem atual se limita aos dois pilotos, ambos dentro dos primeiros 600 modos. Uma continuação acima de 600 deve restringir a Gram localizada ao bloco inicial, zerar seus cruzamentos com os demais índices e aplicar o débito escalar $c$ na diagonal complementar antes de certificar novos prefixos.
 
 ```bash
 mkdir -p results checkpoints

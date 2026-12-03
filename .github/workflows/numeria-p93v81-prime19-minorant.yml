@@ -32,6 +32,7 @@ jobs:
           python -O -m NUMERIA_P93V81.audit --verify NUMERIA_P93V81/analytic.json
           python -O -m NUMERIA_P93V81.listed --verify NUMERIA_P93V81/listed.json
           python -O -m NUMERIA_P93V81.panel_report --verify NUMERIA_P93V81/quadrature-panels.json
+          python -O -m NUMERIA_P93V81.pilot_evidence
           python -O - <<'PY'
           from pathlib import Path
           from tempfile import TemporaryDirectory
