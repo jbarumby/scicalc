@@ -1,0 +1,120 @@
+name: NUMERIA P93-V.83 authenticated next handoff
+on:
+  push:
+    branches: [numeria-p93v83-prime19-handoff]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: numeria-p93v83
+  cancel-in-progress: false
+jobs:
+  readiness:
+    runs-on: ubuntu-latest
+    outputs:
+      ready: ${{ steps.source.outputs.ready }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: |
+          python -m unittest NUMERIA_P93V83.test_handoff -v
+          python -O -m unittest NUMERIA_P93V83.test_handoff -v
+          python -m py_compile NUMERIA_P93V83/*.py
+      - name: Check pinned V82 source without waiting or duplicating computation
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os,json,subprocess
+          from NUMERIA_P93V72.handoff import check
+          repo=os.environ['GITHUB_REPOSITORY'];r=json.loads(subprocess.check_output(['gh','api',f'/repos/{repo}/actions/runs/47210557969']))
+          check(r['head_sha']=='a8054b78fa9c9d9971783511ef88d78fb65fc5ac' and r['head_repository']['full_name']==repo and r['path'].split('@')[0]=='.github/workflows/numeria-p93v82-progress.yml','V82 identity')
+          ready=r['status']=='completed' and r['conclusion']=='success'
+          print(json.dumps({'source_status':r['status'],'source_conclusion':r['conclusion'],'ready_for_extension':ready}))
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:print('ready='+str(ready).lower(),file=f)
+          PY
+  extend:
+    needs: readiness
+    if: needs.readiness.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      OPENBLAS_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r NUMERIA_P93V40/requirements.txt scipy==1.17.0
+      - name: Authenticate finished V82 archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p inherited results checkpoints
+          python - <<'PY'
+          import os,json,subprocess,re
+          from pathlib import Path
+          from NUMERIA_P93V72.handoff import check,unpack
+          repo=os.environ['GITHUB_REPOSITORY'];prefix=f'/repos/{repo}/actions';rid=47210557969
+          def api(p):return json.loads(subprocess.check_output(['gh','api',p]))
+          r=api(f'{prefix}/runs/{rid}')
+          check(r['head_sha']=='a8054b78fa9c9d9971783511ef88d78fb65fc5ac' and r['head_repository']['full_name']==repo and r['status']=='completed' and r['conclusion']=='success' and r['path'].split('@')[0]=='.github/workflows/numeria-p93v82-progress.yml','completed pinned V82 identity')
+          arts=api(f'{prefix}/runs/{rid}/artifacts')['artifacts'];record={}
+          for folder,name in [('evidence','v82-head-evidence'),('checkpoint','v82-last-checkpoint')]:
+              matches=[a for a in arts if a['name']==name and not a['expired']]
+              check(len(matches)==1,'unique artifact '+name);a=matches[0];d=a['digest']
+              check(isinstance(d,str) and re.fullmatch(r'sha256:[0-9a-f]{64}',d),'official digest')
+              z=Path('inherited')/(folder+'.zip')
+              with z.open('wb') as f:subprocess.run(['gh','api',f"{prefix}/artifacts/{a['id']}/zip"],stdout=f,check=True)
+              unpack(z,d[7:],Path('inherited')/folder)
+              record[folder]={'id':a['id'],'digest':d}
+          Path('results/source.json').write_text(json.dumps({'run':rid,'commit':r['head_sha'],'artifacts':record},indent=2)+'\n')
+          PY
+      - name: Restore and extend 1000 to 1250 and 1500
+        run: |
+          set -euo pipefail
+          python -u -O -m NUMERIA_P93V83.resume --evidence inherited/evidence --source inherited/checkpoint --start 1000 --target 1500 --out results --checkpoints checkpoints 2>&1 | tee results/replay.log
+      - name: Hash evidence
+        if: always()
+        run: |
+          if test -d results; then
+            (cd results && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v83-head-evidence
+          path: results/
+      - name: Select last certified checkpoint
+        if: always()
+        id: last
+        run: |
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path('results/progression.json')
+          if p.exists():
+              rows=[r for r in json.loads(p.read_text())['stages'] if r['certified']]
+              if rows:
+                  f=Path('checkpoints')/rows[-1]['checkpoint']['file']
+                  with open(os.environ['GITHUB_OUTPUT'],'a') as out:
+                      print(f'path={f}',file=out);print(f'sidecar={f.with_suffix(".json")}',file=out)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.last.outputs.path != ''
+        with:
+          name: v83-last-checkpoint
+          path: |
+            ${{ steps.last.outputs.path }}
+            ${{ steps.last.outputs.sidecar }}
+          compression-level: 0
