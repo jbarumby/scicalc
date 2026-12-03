@@ -1,0 +1,197 @@
+{
+  "schema": "NUMERIA.P93V79.V78_ACTIONS_PROVENANCE.1",
+  "repository": "jbarumby/scicalc",
+  "observed_at_utc": "2026-12-03T00:48:36Z",
+  "run_id": 46899164983,
+  "run_url": "https://github.com/jbarumby/scicalc/actions/runs/46899164983",
+  "commit": "8d3042879078ae22a351d510c90d89bc55640ffe",
+  "branch": "numeria-p93v78-full-closure",
+  "run_status": "completed",
+  "run_conclusion": "success",
+  "created_at_utc": "2026-12-02T14:08:25Z",
+  "updated_at_utc": "2026-12-03T00:41:47Z",
+  "jobs": [
+    {
+      "databaseId": 143523671887,
+      "name": "test",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-02T14:08:28Z",
+      "completedAt": "2026-12-02T14:08:36Z"
+    },
+    {
+      "databaseId": 143523789562,
+      "name": "extend_2250",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-02T14:08:39Z",
+      "completedAt": "2026-12-02T16:05:24Z"
+    },
+    {
+      "databaseId": 143606761146,
+      "name": "extend_2750",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-02T16:05:27Z",
+      "completedAt": "2026-12-02T18:56:51Z"
+    },
+    {
+      "databaseId": 143692698111,
+      "name": "extend_3230",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-02T18:56:54Z",
+      "completedAt": "2026-12-02T22:59:43Z"
+    },
+    {
+      "databaseId": 143855543962,
+      "name": "final_crossing",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-02T22:59:45Z",
+      "completedAt": "2026-12-03T00:41:47Z"
+    }
+  ],
+  "final_evidence": {
+    "artifact_id": 15671194531,
+    "artifact_name": "v78-crossing-evidence",
+    "archive_bytes": 51498,
+    "archive_sha256": "8ac7c7c4255be59fa57c3bc40be845b4d4f752c1cd6973cb97dc2fd7e0368059",
+    "expired_at_observation": false,
+    "archive_verified_against": "GitHub Actions API size and SHA-256",
+    "original_manifest": "verified",
+    "payload_sha256": {
+      "SHA256SUMS": "9160f9da2eeb00abd5ec6b11887cfd3b489f20d79708d4901063771268becec7",
+      "crossing.json": "8023f9895561c128483a60b1edb4cf3507be2765d87bee067b9a7dd08a83cde7",
+      "handoff.json": "b6d44c62db1ecc070ec426321663bc65f6aace38b5db18b601994e941f8d436b",
+      "replay.log": "290f9f8ac59608e87397c7a4cc563f8def185a370fab2e203baff8343279424f",
+      "stream-audit.json": "f638c350debaea8997e6c549ed05f9afcbce13d508820d120a6012977878d4f5"
+    }
+  },
+  "assembled_evidence": {
+    "artifact_id": 15663494057,
+    "artifact_name": "v78-3230-evidence",
+    "archive_bytes": 222765,
+    "archive_sha256": "b7923d15f5df6cb0d78c7e7a6084d58afde52c2f63c9475666487726c144450f",
+    "expired_at_observation": false,
+    "archive_verified_against": "GitHub Actions API size and SHA-256",
+    "original_manifest": "verified",
+    "payload_sha256": {
+      "SHA256SUMS": "e51bddf761ab24636146a096c64dda3fac6a1e2babb7bbe8e3b4db01a6c7ea3f",
+      "analytic_audit.json": "304fa95d3e6adb431aa728106fc58b2c29187f49a35f14cd3da5d4830b087203",
+      "handoff.json": "531f0895b5d73cb979979c092b174dce27e29873a67f7bab1e825bcf0dfbfdc9",
+      "plan.json": "bf5f044446fce66ee2beae0e1c99a3cb9ae69d9a635ba097edd6fb4b3e0af3d2",
+      "progression.json": "efe53ac36707607def0c8f4461b245dc9638d9cb8b49c54074c9831b242a490f",
+      "replay.log": "25eaa0bcc1fe9aed3265a8d517e8d99b18503bc3acfb76544f02be35e17c9afd",
+      "resumed_from.json": "03e48584fd647d6957d7387672cb81129ea9670f1b147690ff04c1502ea0c383",
+      "stage_3000.json": "569d7bc95d2c1b741c19dcab3d15d5c1eec61053bdcd7ed33b9be36131917688",
+      "stage_3230.json": "05efdd54f2123e18ac582c6a50ba3fa57227244cd89ae15342dae3ef209a63ca",
+      "stream-audit.json": "2839ab2b1430792ae83513c8a6c4399e72023b6d239834250d8e81243a22ea25"
+    }
+  },
+  "checkpoint": {
+    "artifact_id": 15663494084,
+    "artifact_name": "v78-3230-checkpoint",
+    "archive_bytes": 815208219,
+    "archive_sha256": "0080d227acd9c499a4760b3432d82e62a6dc44469f69514531dcd7a38c028318",
+    "expired_at_observation": false,
+    "archive_sha256_source": "GitHub Actions API metadata",
+    "binary_downloaded_locally": false,
+    "checkpoint_sidecar_from_stage": {
+      "file": "prime17-v71-head-3230-p512.gz",
+      "data_sha256": "36626b204f6d99a554ccd5cd7ffe194f1899f3391ffc257d8130be5fcac213b7",
+      "gzip_bytes": 815207214,
+      "context": {
+        "plan_sha256": "96ab1a59651bc3a09d906fc544df29542178757fa1c1885daef73c6441455aaa",
+        "modes": 3230,
+        "bits": 512,
+        "width_exact": "283321334405621608024953461787312653558820301258574478729723773788229257580098128091209487/200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "table_sha256": "58d1e0010ffd264b7d99b28b432a5221fb82156483f801f90acb933eef7c0561",
+        "cut": 3230
+      },
+      "restoration": "checked containment of each live triangular entry"
+    },
+    "stream_audit_from_final_runner": {
+      "schema": "NUMERIA.P93V74.STREAM_AUDIT.1",
+      "checkpoint_schema": "NUMERIA.P93V55.ARB_CHECKPOINT.1",
+      "status": "structural_integrity_pass",
+      "context": {
+        "plan_sha256": "96ab1a59651bc3a09d906fc544df29542178757fa1c1885daef73c6441455aaa",
+        "modes": 3230,
+        "bits": 512,
+        "width_exact": "283321334405621608024953461787312653558820301258574478729723773788229257580098128091209487/200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "table_sha256": "58d1e0010ffd264b7d99b28b432a5221fb82156483f801f90acb933eef7c0561",
+        "cut": 3230
+      },
+      "payload_sha256": "36626b204f6d99a554ccd5cd7ffe194f1899f3391ffc257d8130be5fcac213b7",
+      "full_decompressed_sha256": "061c447ec2cafb3cc18e9ba0c24ba0877a2662e39550a85d79bcccbba35426fd",
+      "compressed_bytes": 815207214,
+      "decompressed_bytes": 1853850312,
+      "rows": {
+        "head_even": 3230,
+        "head_odd": 3230
+      },
+      "triangular_entries": 10436130,
+      "mathematical_claims_verified": [],
+      "crossing_certified": false
+    },
+    "validation_in_final_runner": {
+      "job_id": 143855543962,
+      "steps": [
+        {
+          "name": "Authenticate and independently stream-check incoming checkpoint",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-02T23:00:03Z",
+          "completed_at": "2026-12-02T23:00:42Z"
+        },
+        {
+          "name": "Recertify both full heads and run final crossing gate",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-02T23:00:42Z",
+          "completed_at": "2026-12-03T00:41:44Z"
+        }
+      ]
+    }
+  },
+  "verified_links": {
+    "assembled_progression_sha256": "efe53ac36707607def0c8f4461b245dc9638d9cb8b49c54074c9831b242a490f",
+    "checkpoint_data_sha256": "36626b204f6d99a554ccd5cd7ffe194f1899f3391ffc257d8130be5fcac213b7",
+    "opening_checkpoint_modes": 2750,
+    "opening_checkpoint_data_sha256": "1aa5fe96499b5593939e1c096690704f6c48ada92eaab4b580163a0e43c6322d",
+    "assembled_stage_modes": [
+      3000,
+      3230
+    ],
+    "positive_floors_and_schur_joins_checked_in_both_parities": true,
+    "runtime_source_hashes_bound_to_plan": 46,
+    "bound_plan_sha256": "96ab1a59651bc3a09d906fc544df29542178757fa1c1885daef73c6441455aaa",
+    "closing_analytic_audit_matches_assembled_audit": true
+  },
+  "closure": {
+    "prime_power": 17,
+    "window_half_width_exact": "283321334405621608024953461787312653558820301258574478729723773788229257580098128091209487/200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "cut_per_parity": 3230,
+    "bits": 512,
+    "rank": 0,
+    "quadrature_order": 120,
+    "quadrature_panels": 345,
+    "seconds": 6062.0,
+    "floors_lower_dyadic": {
+      "0": [
+        "4128103092921746069847514648529588458972353870356019349093851781889131349329635233468169423038599616458968561664454935764435791608212394963393845911598381",
+        -776
+      ],
+      "1": [
+        "2076401385124936954474528641527156921227237254738741252993184777986574825202125992526999832496495837429127800575976646510218968527189622295213839254379463",
+        -761
+      ]
+    },
+    "crossing_certified": true,
+    "global_riemann_hypothesis_certified": false,
+    "scope": "trusted checkpoint of assembled heads, restored and independently recertified; matrix entries not independently rebuilt"
+  }
+}

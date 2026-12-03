@@ -1,0 +1,27 @@
+{
+  "schema": "NUMERIA.P93V72.HANDOFF.1",
+  "action": "extend",
+  "modes": 2750,
+  "target": 3230,
+  "bits": 512,
+  "checkpoint": "inherited/checkpoint/prime17-v71-head-2750-p512.gz",
+  "checkpoint_sha256": "1aa5fe96499b5593939e1c096690704f6c48ada92eaab4b580163a0e43c6322d",
+  "progression": "inherited/evidence/progression.json",
+  "progression_sha256": "f84aad5e0915a71c6e9e8cfda064039c6972e31880041037aafa60faec8a4164",
+  "plan_sha256": "96ab1a59651bc3a09d906fc544df29542178757fa1c1885daef73c6441455aaa",
+  "crossing_certified": false,
+  "source_run": "46899164983",
+  "source_commit": "8d3042879078ae22a351d510c90d89bc55640ffe",
+  "source_artifacts": {
+    "evidence": {
+      "id": 15641925771,
+      "digest": "sha256:7afbfa21870c1538f8e2447e43acf7647e6c7ba6df336dc3fe51362000bdecc4",
+      "name": "v78-2750-evidence"
+    },
+    "checkpoint": {
+      "id": 15638374806,
+      "digest": "sha256:48f73153c88a82bfe92d44e12f86e473e095b3463dc37df1782965fa68b79ac6",
+      "name": "v78-2750-checkpoint"
+    }
+  }
+}
