@@ -30,6 +30,7 @@ ARCHIVES = {
 CHECKPOINT_ID = 15663494084
 CHECKPOINT_ZIP_SHA = "0080d227acd9c499a4760b3432d82e62a6dc44469f69514531dcd7a38c028318"
 TABLE_SHA = "58d1e0010ffd264b7d99b28b432a5221fb82156483f801f90acb933eef7c0561"
+V77_CONSTANTS_ZIP_SHA = "bd7c2053e128f0d052cb2eb7392acc9be3f80fa4c6e5ea178303b6b7d9069a0b"
 
 
 def hash_bytes(data):
@@ -55,6 +56,17 @@ def verified_zip(path, digest):
         check(all(hash_bytes(value) == manifest[name] for name, value in result.items()),
               "internal artifact SHA-256 mismatch")
         return {**result, "SHA256SUMS": original_manifest}
+
+
+def verify_public_v77(evidence=ROOT / "evidence"):
+    path = evidence / "archives" / "v77-public-constants.zip"
+    check(hash_bytes(path.read_bytes()) == V77_CONSTANTS_ZIP_SHA, "V77 constants transport SHA-256")
+    local = (json.dumps(directional.constants(), indent=2)+"\n").encode()
+    with ZipFile(path) as archive:
+        names = ("constants.json", "constants-O.json")
+        check(sorted(archive.namelist()) == sorted(names)
+              and all(archive.read(name) == local for name in names), "V77 public constants replay differs")
+    return hash_bytes(local)
 
 
 def dyadic_floor(pair):

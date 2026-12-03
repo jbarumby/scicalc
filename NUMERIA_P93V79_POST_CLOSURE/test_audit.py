@@ -1,6 +1,7 @@
 """Adversarial checks on the pinned artifacts and the exact 19 preflight."""
 
 from copy import deepcopy
+from fractions import Fraction
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -8,9 +9,8 @@ import unittest
 from NUMERIA_P93V75.bridge import bind
 from NUMERIA_P93V76.stability import log
 
-from .audit import ARCHIVES, ROOT, authenticate, dyadic_floor, floors, verified_zip
+from .audit import ARCHIVES, ROOT, authenticate, dyadic_floor, floors, verified_zip, verify_public_v77
 from .next_nineteen import feasibility
-from fractions import Fraction
 
 
 class AuditTests(unittest.TestCase):
@@ -23,6 +23,9 @@ class AuditTests(unittest.TestCase):
         self.assertGreater(self.heads[1], self.heads[0])
         verified = bind(self.plan)
         self.assertEqual(Fraction(verified["coercivity_factor"]), Fraction(256000000, 256032001))
+
+    def test_public_v77_constants_match_the_two_archived_files(self):
+        self.assertEqual(verify_public_v77(), "0a968d6b90e3a521982a2f51c485f7a6e502f4a5dc9eea1a3693bd087c5b7f55")
 
     def test_incomplete_or_nonpositive_heads_do_not_supply_a_floor(self):
         for mutation in ("dimension", "sector status", "not positive", "wrong scope"):
