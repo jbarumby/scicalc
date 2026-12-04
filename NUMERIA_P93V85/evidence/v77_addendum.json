@@ -1,0 +1,40 @@
+{
+  "schema": "NUMERIA.P93V85.V77_ADDENDUM.1",
+  "attachment_sha256": "32deffe04de7726f3261e2bf643784b93226f3cd2e1ffe3aabfb7bcd75957067",
+  "attachment_payload_sha256": {
+    "ADENDO_V77.md": "4d6b3bc5beec46b5984005f47a6374c5e22b810cd248a6f534a496965b274ce0",
+    "replay_corrigido.json": "84d5d5bd9276799a049e7d0a2c885f98ef7ea08361a21a7046194a74794a3762",
+    "replay_corrigido_O.json": "84d5d5bd9276799a049e7d0a2c885f98ef7ea08361a21a7046194a74794a3762",
+    "verificacao_v77_corrigida.py": "83cdbe49513025aef0a237f70c7516d163e4cd9733018bef1e665a34d142b51d"
+  },
+  "public_constants_archive_sha256": "bd7c2053e128f0d052cb2eb7392acc9be3f80fa4c6e5ea178303b6b7d9069a0b",
+  "public_constants_artifact_id": 15554510402,
+  "public_v77_run_id": 46774707174,
+  "independent_check": {
+    "c2_correct_threshold_exact": "69513/5000000",
+    "c2_original_threshold_exact": "69513/5000000000",
+    "c2_strict_margin_lower_exact": "433919273/12500000000000000",
+    "arb_bits": 256,
+    "directional_B": 230000029,
+    "directional_tau_exact": "1/16000",
+    "directional_mu_exact": "569999999999/1000000000000",
+    "h_max_exact": "1/1000000000000000000",
+    "bridge_exact": "256000000/256032001",
+    "maximum_tail_loss_exact": "230000029/250000000000000000",
+    "head_loss_from_pre_debit_floor_per_h_exact": "29440003942000029/64000000",
+    "post_debit_example_floor_exact": "230000029/1000125003906250000",
+    "post_debit_example_repeated_debit_negative": true
+  },
+  "replay": {
+    "public_tests_passed_per_mode": 5,
+    "corrected_checks_passed_per_mode": 63,
+    "public_constants_match_original_public_artifact": true,
+    "example_modes_match": true,
+    "matches_attached_replay_excluding_path_and_fixture_manifest_count": true,
+    "original_nine_file_standalone_archive_replayed": false,
+    "original_independent_review_archive_replayed": false
+  },
+  "full_directional_gram_certified": false,
+  "crossing_at_19_certified_by_this_addendum": false,
+  "global_riemann_hypothesis_certified": false
+}

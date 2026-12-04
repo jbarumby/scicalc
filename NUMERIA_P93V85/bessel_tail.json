@@ -1,0 +1,330 @@
+{
+  "schema": "NUMERIA.P93V85.BESSEL_TAIL.1",
+  "scope": "conditional analytic outer Schur budget; no sign claim for the assembled head",
+  "v81_analytic_sha256": "ed0c75417459d7ae3407494a646bd36471ff1457efd7ec5bb5f5a30445edaf00",
+  "precision_bits": 256,
+  "width_exact": "184027436197902528750564214492990846077336203831195551158622514775580793879015455544634899/125000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "cut_per_parity": 3450,
+  "bessel_full_concentration_upper_dyadic": [
+    "70627990312782854570527047972686917531907692028629423589331533468519864395271",
+    -419
+  ],
+  "v81_full_concentration_lower_dyadic": [
+    "6152376526514409833228557154556364742844119884724258237979",
+    -335
+  ],
+  "revised_tail_floor_lower_dyadic": [
+    "26053220078396143970303471626954779266985746549648312828844203141753407043231",
+    -256
+  ],
+  "tail_floor_improvement_lower_dyadic": [
+    "814259770161129183076642072967111077",
+    -258
+  ],
+  "bands": [
+    {
+      "left": 0,
+      "right": 500,
+      "parities": [
+        {
+          "parity": 0,
+          "bessel_concentration_upper_dyadic": [
+            "31497433819140192416236533270584428280254756909016135353023118928081141501855",
+            -38776
+          ],
+          "certified_improvement_over_v81": true,
+          "schur_gram_coefficient_upper_dyadic": [
+            "109366089649792334778599073856195931528662350379035400553404868509486197422597",
+            -38757
+          ],
+          "schur_debit_improved_over_v81": true
+        },
+        {
+          "parity": 1,
+          "bessel_concentration_upper_dyadic": [
+            "23063920006764260652357348089784555583478450381750493318250045325676219310211",
+            -38784
+          ],
+          "certified_improvement_over_v81": true,
+          "schur_gram_coefficient_upper_dyadic": [
+            "20020763894760642927393531327937982277325043734251254692628228706081162261859",
+            -38763
+          ],
+          "schur_debit_improved_over_v81": true
+        }
+      ]
+    },
+    {
+      "left": 500,
+      "right": 1000,
+      "parities": [
+        {
+          "parity": 0,
+          "bessel_concentration_upper_dyadic": [
+            "29235677804534691071609163618677985967639383458331153127967285711646134231517",
+            -25146
+          ],
+          "certified_improvement_over_v81": true,
+          "schur_gram_coefficient_upper_dyadic": [
+            "6344548134664646499915183076970049038116185646368646899241358872428372053555",
+            -25123
+          ],
+          "schur_debit_improved_over_v81": true
+        },
+        {
+          "parity": 1,
+          "bessel_concentration_upper_dyadic": [
+            "87136678077804922281340592643094157316558720137239702950828469015535106228463",
+            -25154
+          ],
+          "certified_improvement_over_v81": true,
+          "schur_gram_coefficient_upper_dyadic": [
+            "37819738749047275295720743334676283557534166726407887781402773450445229304781",
+            -25132
+          ],
+          "schur_debit_improved_over_v81": true
+        }
+      ]
+    },
+    {
+      "left": 1000,
+      "right": 2000,
+      "parities": [
+        {
+          "parity": 0,
+          "bessel_concentration_upper_dyadic": [
+            "103042637020295901985269686762193243786137198234911104292769282419255054403075",
+            -12047
+          ],
+          "certified_improvement_over_v81": true,
+          "schur_gram_coefficient_upper_dyadic": [
+            "44723366762281207458884412657201928726622047845220891474286907839028659680521",
+            -12025
+          ],
+          "schur_debit_improved_over_v81": true
+        },
+        {
+          "parity": 1,
+          "bessel_concentration_upper_dyadic": [
+            "10342280996382757241850338859733461319181305750787054596823017613542549780883",
+            -12048
+          ],
+          "certified_improvement_over_v81": true,
+          "schur_gram_coefficient_upper_dyadic": [
+            "35910697904106795978647009929630074024935089412621575892872959992535856421513",
+            -12029
+          ],
+          "schur_debit_improved_over_v81": true
+        }
+      ]
+    },
+    {
+      "left": 2000,
+      "right": 3000,
+      "parities": [
+        {
+          "parity": 0,
+          "bessel_concentration_upper_dyadic": [
+            "34431853159915348786884908121149203368697307396596747596549427365623084526689",
+            -5205
+          ],
+          "certified_improvement_over_v81": true,
+          "schur_gram_coefficient_upper_dyadic": [
+            "14944380711768814577641019149804341739885984113175527388095802878358977500063",
+            -5183
+          ],
+          "schur_debit_improved_over_v81": true
+        },
+        {
+          "parity": 1,
+          "bessel_concentration_upper_dyadic": [
+            "36067034204114303757226472159857977138276368073979870548690808964233777369197",
+            -5208
+          ],
+          "certified_improvement_over_v81": true,
+          "schur_gram_coefficient_upper_dyadic": [
+            "1956761838330854153495359817700628099949889760967183198858956311571198885359",
+            -5183
+          ],
+          "schur_debit_improved_over_v81": true
+        }
+      ]
+    },
+    {
+      "left": 3000,
+      "right": 4000,
+      "parities": [
+        {
+          "parity": 0,
+          "bessel_concentration_upper_dyadic": [
+            "84556821287631814782433947311360095406845028288212076461165463474804137937967",
+            -1400
+          ],
+          "certified_improvement_over_v81": true,
+          "schur_gram_coefficient_upper_dyadic": [
+            "73400018478847061443085023707777860596219642611635576074721245638001716778569",
+            -1379
+          ],
+          "schur_debit_improved_over_v81": true
+        },
+        {
+          "parity": 1,
+          "bessel_concentration_upper_dyadic": [
+            "53149971789199377744150600817663518851082413193938548760969190769961502332857",
+            -1401
+          ],
+          "certified_improvement_over_v81": true,
+          "schur_gram_coefficient_upper_dyadic": [
+            "92274256578471141916928126419554720227573634017682319426115757369899056446265",
+            -1381
+          ],
+          "schur_debit_improved_over_v81": true
+        }
+      ]
+    },
+    {
+      "left": 4000,
+      "right": 4250,
+      "parities": [
+        {
+          "parity": 0,
+          "bessel_concentration_upper_dyadic": [
+            "94207211844317173188060061553606976584087200458231412010419506653411555154551",
+            -827
+          ],
+          "certified_improvement_over_v81": true,
+          "schur_gram_coefficient_upper_dyadic": [
+            "81777093614858657281302136765283833840353472620371762162305877303855254800805",
+            -806
+          ],
+          "schur_debit_improved_over_v81": true
+        },
+        {
+          "parity": 1,
+          "bessel_concentration_upper_dyadic": [
+            "9560059194193289664062631202252679921852303769590260242518160091755095922375",
+            -825
+          ],
+          "certified_improvement_over_v81": true,
+          "schur_gram_coefficient_upper_dyadic": [
+            "2074665623739863208346925174099973941374197866674173650447644641768345702185",
+            -802
+          ],
+          "schur_debit_improved_over_v81": true
+        }
+      ]
+    },
+    {
+      "left": 4250,
+      "right": 4500,
+      "parities": [
+        {
+          "parity": 0,
+          "bessel_concentration_upper_dyadic": [
+            "70627990312782854570527047972686917531907692028629423589331533468519864395271",
+            -419
+          ],
+          "certified_improvement_over_v81": true,
+          "schur_gram_coefficient_upper_dyadic": [
+            "7723970944092613142008644791413704891940911201766944438348838082675569535881",
+            -405
+          ],
+          "schur_debit_improved_over_v81": true,
+          "max_successive_ratio_upper_dyadic": [
+            "5426431490916674324931764508180747472822993644241499263084590475744377509083",
+            -252
+          ],
+          "log_derivative_lower_dyadic": [
+            "1055496040983318940215660169597966454189226005246577652202041061095213406535",
+            -251
+          ],
+          "bessel_anchor_interval_dyadic": [
+            [
+              "13788411147602139227092806925829620331536382255296338461403738814951853856465",
+              -342
+            ],
+            [
+              "13788411147602139227092806925829620331536382255296338461403738814951854164527",
+              -342
+            ]
+          ],
+          "concentration_gain_lower_dyadic": [
+            "93032496341329826684036875342735956807547242984510313307670272238338865734565",
+            -235
+          ]
+        },
+        {
+          "parity": 1,
+          "bessel_concentration_upper_dyadic": [
+            "39551566068270641994307357344680547122963009520057320612132101924565930034909",
+            -419
+          ],
+          "certified_improvement_over_v81": true,
+          "schur_gram_coefficient_upper_dyadic": [
+            "69206589795749154845682165082555638010433962415119386295231026224221066892555",
+            -409
+          ],
+          "schur_debit_improved_over_v81": true,
+          "max_successive_ratio_upper_dyadic": [
+            "10847257896157826230255046851684807800186008247392091239354020540540487686967",
+            -253
+          ],
+          "log_derivative_lower_dyadic": [
+            "16919096040258825547629839876445083362352983199792621906629517372154669109729",
+            -255
+          ],
+          "bessel_anchor_interval_dyadic": [
+            [
+              "82655853900735661286126248614983040023380296119651894247113109750703959180129",
+              -345
+            ],
+            [
+              "82655853900735661286126248614983040023380296119651894247113109750703961026863",
+              -345
+            ]
+          ],
+          "concentration_gain_lower_dyadic": [
+            "41532478379159838506555077302243364923148576467520074929297033394693258165423",
+            -233
+          ]
+        }
+      ]
+    }
+  ],
+  "top_band_cut_comparison": [
+    {
+      "test_cut": 3437,
+      "top_band_bounds_upper_dyadic": [
+        [
+          "82584339542087021988733537273222760539383861782790286204463516441485564171149",
+          -398
+        ],
+        [
+          "95033715250600272719636302741722814746655891143685561913577206070676325157913",
+          -399
+        ]
+      ],
+      "our_upper_bound_below_v81_top_band_bound": [
+        false,
+        true
+      ]
+    },
+    {
+      "test_cut": 3438,
+      "top_band_bounds_upper_dyadic": [
+        [
+          "54621637600588247245460245322631154467911393635857874753793470206143942940003",
+          -399
+        ],
+        [
+          "62721956827559572508306227425573350869471962612589041298738274872118894078453",
+          -400
+        ]
+      ],
+      "our_upper_bound_below_v81_top_band_bound": [
+        true,
+        true
+      ]
+    }
+  ]
+}

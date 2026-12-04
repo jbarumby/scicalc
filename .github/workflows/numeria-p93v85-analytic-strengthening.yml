@@ -1,0 +1,37 @@
+name: NUMERIA P93-V.85 analytical strengthening
+on:
+  push:
+    branches: [numeria-p93v85-analytic-strengthening]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r NUMERIA_P93V40/requirements.txt scipy==1.17.0
+      - name: Check manifest and tests in both Python modes
+        run: |
+          sha256sum -c NUMERIA_P93V85/SHA256SUMS
+          python -m unittest discover -s NUMERIA_P93V85 -t . -v
+          python -O -m unittest discover -s NUMERIA_P93V85 -t . -v
+          python -m unittest NUMERIA_P93V82.test_boundary NUMERIA_P93V83.test_handoff -v
+          python -O -m unittest NUMERIA_P93V82.test_boundary NUMERIA_P93V83.test_handoff -v
+      - name: Replay the directed calculations and historical audit
+        run: |
+          python -O -m NUMERIA_P93V85.closure_audit
+          python -O -m NUMERIA_P93V85.bessel_tail --verify NUMERIA_P93V85/bessel_tail.json
+          python -O -m NUMERIA_P93V85.localization --verify NUMERIA_P93V85/localization.json
+          python -O -m NUMERIA_P93V85.schur --verify NUMERIA_P93V85/schur.json
+          python -O -m NUMERIA_P93V85.prime23 --verify NUMERIA_P93V85/prime23.json
+          python -O -m NUMERIA_P93V85.v77_addendum --verify NUMERIA_P93V85/evidence/v77_addendum.json
