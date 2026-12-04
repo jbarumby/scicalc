@@ -1,0 +1,7 @@
+# NUMERIA P93-V.84 — automatic sequential closure for prime 19
+
+V82 run 47210557969 completed with 600, 800, 1000 in both parities. Pinned V82 evidence and checkpoint IDs and external SHA256 values in handoff.py. Preserve V81, V82 and V83 files unchanged. V83 initial readiness run passed ten synthetic tests but skipped extension; this new workflow replaces that unstarted extension, without redundant numerical work.
+
+The jobs are strictly ordered: test, extend_1500, extend_2000, extend_2500, extend_3000, extend_3450, final_crossing. Each extension performs the two intermediate stages from V82 STAGES. Each new runner authenticates the prior archive from the successful pinned source or prerequisite of the same run and commit. V83 verifies the manifest, context, source stage, structural stream and payload hash, replays the exact V81 analytic plan, restores and recertifies both heads, and extends using unchanged V82 assembly. Failed/inconclusive stages block subsequent jobs; the last certified checkpoint is published if available and the runner can execute upload steps. Each numerical job has its own 330-minute timeout. Rerun only with unique source artifacts or start a new run; no silent replacement.
+
+Only the final job can issue the finite-window crossing record after recertifying both full heads and combining their positive floors with the V81 tail and bridge. This uses trusted assembled Arb interval matrices, not independent entry reconstruction. No assertion of global RH. No new finite numerical result is asserted before the corresponding job passes.
