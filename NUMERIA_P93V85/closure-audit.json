@@ -1,0 +1,73 @@
+{
+  "schema": "NUMERIA.P93V85.CLOSURE_AUDIT.1",
+  "observed_at_utc": "2026-12-04T02:17:21+00:00",
+  "run_v84": {
+    "id": 47246461442,
+    "head_sha": "2c504ba61c7f18017dfec1a86e6ec923bdc18622",
+    "head_branch": "numeria-p93v84-prime19-full-closure",
+    "run_attempt": 1,
+    "status": "in_progress",
+    "conclusion": null,
+    "html_url": "https://github.com/jbarumby/scicalc/actions/runs/47246461442"
+  },
+  "jobs_v84": [
+    {
+      "id": 144750856683,
+      "name": "test",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144751008059,
+      "name": "extend_1500",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "run_v82": {
+    "id": 47210557969,
+    "head_sha": "a8054b78fa9c9d9971783511ef88d78fb65fc5ac",
+    "head_branch": "numeria-p93v82-prime19-progress",
+    "run_attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/jbarumby/scicalc/actions/runs/47210557969"
+  },
+  "artifacts_v82": {
+    "v82-last-checkpoint": {
+      "id": 15779921804,
+      "digest": "sha256:8170565673f1d1826737e6ee29114485cc4d674f448def02531252abfd274ce3",
+      "size_in_bytes": 78306568
+    },
+    "v82-head-evidence": {
+      "id": 15778567571,
+      "digest": "sha256:62e32608e1a437d7ead78f0ea09a76844884532fdc99d1e6e2ef6640e09fd165",
+      "size_in_bytes": 16583
+    }
+  },
+  "v84_baseline_file_sha256": {
+    ".github/workflows/numeria-p93v84-closure.yml": "f216000995f9597dbb93416b92d0cd4a3ad22daf0917174dd596ded54a5a2a3f",
+    "NUMERIA_P93V55_ADAPTIVE/checkpoint.py": "7397ae0eb0039f3aa6143771db31ffbe8d258286fbbd257665394a1485440574",
+    "NUMERIA_P93V55_ADAPTIVE/gate.py": "470832c62d8396494d302a179d1bc3e907698eac0efc9e2e727aabf254b1b286",
+    "NUMERIA_P93V55_ADAPTIVE/join_gate.py": "a60ce8dbc7d24b16061f52e5dbc1e52460fac9e2e2ae6efa8fc5aaee8d564f84",
+    "NUMERIA_P93V72/handoff.py": "4b6ad9fe1a3d901de8dc9f0febf8777b4d9ecd5233e8d2cada06f6fbe08eab47",
+    "NUMERIA_P93V81/audit.py": "3b7e683bcffece9c15d9c75032f95b64daf7a3ea3a015418b8e9e49b82aa4207",
+    "NUMERIA_P93V81/coupling.py": "91303988aa30fdccf2e9191ee433370e688f2f941f2e7d67856dcdba5e2432f5",
+    "NUMERIA_P93V81/localization.py": "96650aa6197253871f2dd5827253accb41ecf334a10d67cbd5193d313812e76a",
+    "NUMERIA_P93V81/pilot.py": "b65084510fdcd353b6970def036164dbbdbcbf16ec38ddf3ffda2623ed836328",
+    "NUMERIA_P93V81/quadrature.py": "e8bc8b21c1e1907cbaaae3fb4d69c108cb0cf2726b604f59edc6b8dc9a79bd0f",
+    "NUMERIA_P93V81/source.py": "5b2ae4013e904ca6aec6c57db2611e5a6cb3205e31931c48984318fb0c4ddc29",
+    "NUMERIA_P93V82/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "NUMERIA_P93V82/progress.py": "06dd6d0f9002a24210229b8964e6e59a8498a8618cecbcd0f4049d1a93b2e63c",
+    "NUMERIA_P93V82/test_boundary.py": "c28d974f5dd7c553b8a2c2848c9370a83b6ff5f5a791508e5d88e5f6e097fac6",
+    "NUMERIA_P93V83/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "NUMERIA_P93V83/handoff.py": "6beddfe89f866fb84d11a7e5a32015d695727f099c3d38901d3aab5cb64fd854",
+    "NUMERIA_P93V83/resume.py": "dde8614c426d49b4ea1ba308f0c5529e02c2d5c5de3fb1fab4df79b379b94dc4",
+    "NUMERIA_P93V83/stream.py": "641e2e9537e2d211ae8f33d78d221295e8d0745bb0b3e2277cf4203e63012d83",
+    "NUMERIA_P93V83/test_handoff.py": "249a9abf33db78c4d259341a9263348fd020894f7bfd8548c0b6e9c3bc984683",
+    "NUMERIA_P93V84/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "NUMERIA_P93V84/execute.py": "1fd68d9769f33f719df7ac129d05a5f1c7272346dd7970080ef582304210ead8",
+    "NUMERIA_P93V84/handoff.py": "abbeba0a848a5b033222739c8971edee3a66c3df8f753153fde07cb878ba5966"
+  },
+  "v82_checkpoint_payload_sha256": "ff51937372ccd85ac7e5286eeb19301940f186348d3feb13d02cdc22c85a005d"
+}
