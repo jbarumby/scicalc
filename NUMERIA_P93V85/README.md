@@ -8,8 +8,9 @@ A V85 audita o fechamento iniciado na V84, certifica um minorante mais forte na 
 | Localização na largura de 19 | O esquema conjunto usa $c=1{,}772573$ e reduz os fatores de Young de dois blocos. Com os fatores antigos, outra cota certificada é $c=1{,}770735$. |
 | Compressão aos modos acima de 600 | Um testemunho dirigido certifica norma superior a $1{,}74$ para o multiplicador complementar usado na V81 em ambas as paridades. |
 | Schur na largura de 19 | A banda dominante $[4250,4500]$ usa $\lvert s_{11}\rvert<12$. Sua concentração fica abaixo de $5{,}217\times10^{-50}$ no setor par e $2{,}922\times10^{-50}$ no ímpar. A combinação com a nova localização dá piso da cauda superior a $0{,}227426999999$ e uma cabeça suficiente maior em ordem de Loewner. |
-| Pré-teste de 23 | Doze termos regulares, absorção de Binet em $\Omega=150\,000\,000$ e fim suficiente para a tabela em $21\,000\,000$. No corte de 3.675 modos por paridade, GL120 tem erro em norma inferior a $2{,}816\times10^{-96}$. Schur fecha sob a hipótese de um teto de localização $c\le1{,}95$. |
-| Obstrução para 23 | Um testemunho do déficit comprimido acima de 600 modos dá norma superior a $1{,}92598$ nos dois setores. O teto anterior de $1{,}775$ é inviável nesse modelo de déficit. |
+| Pré-teste de 23 | Doze termos regulares, absorção de Binet em $\Omega=150\,000\,000$ e fim suficiente para a tabela em $21\,000\,000$. No corte de 3.675 modos por paridade, GL120 tem erro em norma inferior a $2{,}816\times10^{-96}$. Schur fecha sob a hipótese de um teto de localização $c\le1{,}96$. |
+| Obstrução para 23 | Um testemunho do déficit comprimido acima de 600 modos dá norma superior a $1{,}95$ nos dois setores. Com fatores de Young até 32 no suporte do testemunho, a norma complementar supera 2 e esgota a reserva escalar. |
+| Correção local para 23 | Uma direção adicional por paridade reduz a cota da norma residual do bloco testemunha para menos de $0{,}112219$. A comparação abrange apenas esse bloco do déficit. |
 | Adendo V77 | O teste C2 corrigido passa com folga dirigida superior a $3{,}471354184\times10^{-8}$. A prova do piso registra onde o débito direcional é pago. |
 
 O esquema conjunto de 19 melhora simultaneamente a cabeça suficiente e a reserva exterior da V81. As duas alternativas V85 de localização têm débitos de cabeça diferentes. O valor de $c$ sozinho é insuficiente para ordenar as duas cabeças em ordem de Loewner.
@@ -21,7 +22,7 @@ O esquema conjunto de 19 melhora simultaneamente a cabeça suficiente e a reserv
 - [Pré-teste de 23](PRIME23.md) distingue as cotas dirigidas da busca exploratória em `float64`. A busca assinalou 37.043 células candidatas. O replay dirigido da tabela, a cota superior de localização e as matrizes completas permanecem pendentes.
 - [Adendo V77](V77_ADDENDUM.md) preserva o ZIP recebido, o replay corrigido e a análise do piso. Foram reproduzidas as 63 verificações com um pacote reconstruído a partir das fontes públicas. A Gram direcional completa e a verificação direta de dois ZIPs históricos citados no adendo permanecem pendentes.
 
-O cruzamento de 19 depende do verificador final da V84. A próxima prioridade matemática independente é construir a tabela dirigida de 23 e testar se a localização assinada pode certificar $c\le1{,}95$ apesar da obstrução local. A Hipótese de Riemann global continua em aberto.
+O cruzamento de 19 depende do verificador final da V84. A próxima prioridade matemática independente é certificar a tabela de 23 e testar uma localização que inclua a direção testemunha no espaço finito. Será preciso refazer os débitos da cabeça e as cotas entre blocos para obter uma reserva exterior positiva. A Hipótese de Riemann global continua em aberto.
 
 ## Reprodução
 

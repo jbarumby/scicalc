@@ -189,14 +189,58 @@ def schur_budget(gamma, epsilon, assumed_cap):
             'bridge_factor_lower_dyadic': dyadic((1/(1+tau)**2).lower())}
 
 
+def witness_projection(a, pi, left, h, masses, mass):
+    """Compute the removed mode contribution to the Gram Rayleigh quotient."""
+    totals = [arb(0) for _ in range(2*LOCAL_MODES)]
+    square_totals = [arb(0) for _ in totals]
+    for offset, weight in masses:
+        if not weight:
+            continue
+        x = a*ball(left+offset)
+        sine, cosine = x.sin_cos()
+        reciprocal = 1/x
+        previous = sine*reciprocal
+        current = (previous-cosine)*reciprocal
+        m = ball(weight)
+        totals[0] += m*previous
+        totals[1] += m*current
+        square_totals[0] += m*previous**2
+        square_totals[1] += m*current**2
+        for n in range(1, len(totals)-1):
+            previous, current = current, (2*n+1)*reciprocal*current-previous
+            totals[n+1] += m*current
+            square_totals[n+1] += m*current**2
+
+    # Each unit-norm Fourier–Legendre coefficient divided by sqrt(pi)
+    # has second derivative bounded by a² sqrt(2a/pi). Midpoint integration
+    # has error at most this bound times h²/24 for each cell average.
+    vector_error = ball(mass*h*h/24)*a*a*(2*a*LOCAL_MODES/pi).sqrt()
+    result, traces = {}, {}
+    for parity, label in enumerate(('even', 'odd')):
+        modes = range(parity, len(totals), 2)
+        norms = [2*a*(2*n+1)/pi for n in modes]
+        norm_squared = sum((c*totals[n]**2 for n, c in zip(modes, norms, strict=True)), arb(0))
+        debit = (norm_squared.sqrt()+vector_error)**2/ball(mass)
+        result[label] = debit.upper()
+        # Jensen bounds each cell integral of the squared coefficient from
+        # below by its mass times the squared cell-average coefficient.
+        trace_midpoint = sum((c*square_totals[n] for n, c in zip(modes, norms, strict=True)), arb(0))
+        trace_root = trace_midpoint.sqrt()-vector_error/ball(mass).sqrt()
+        check(trace_root > 0, 'trace of first 600 projected deficit modes')
+        traces[label] = (trace_root**2).lower()
+    return result, vector_error.upper(), traces
+
+
 def deficit_witness(width, terms):
     """Lower-bound the raw and Q_600-compressed deficit norms in both parities."""
     a, p = ball(width), arb.pi()
     left, right = WITNESS_LEFT, WITNESS_RIGHT
     h = F(1, WITNESS_GRID)
     curvature = sum((c*w*w for w, c in terms), arb(0))
+    arch_lower = acb(arb(1)/4, ball(left)/2).digamma().real-p.log()
     arch_upper = acb(arb(1)/4, ball(right)/2).digamma().real-p.log()
     masses = []
+    upper_mass = F(0)
     for j in range(int(left/h), int(right/h)):
         midpoint = j*h+h/2
         center, slope = arb(0), arb(0)
@@ -204,10 +248,11 @@ def deficit_witness(width, terms):
             sine, cosine = (w*ball(midpoint)).sin_cos()
             center += c*cosine
             slope += c*w*sine
-        lower = (2-arch_upper+center-abs(slope)*ball(h/2)-curvature*ball(h*h/8)).lower()
-        scaled = 10**6*endpoint(lower)
-        micro = max(0, scaled.numerator//scaled.denominator)
-        masses.append((midpoint-left, micro*h/10**6))
+        variation = abs(slope)*ball(h/2)+curvature*ball(h*h/8)
+        lower = 10**6*endpoint((2-arch_upper+center-variation).lower())
+        upper = 10**6*endpoint((2-arch_lower+center+variation).upper())
+        masses.append((midpoint-left, max(0, lower.numerator//lower.denominator)*h/10**6))
+        upper_mass += max(0, -(-upper.numerator//upper.denominator))*h/10**6
     mass = sum(m for _, m in masses)
     check(mass > 0, 'empty deficit lower witness')
     mean = sum(t*m for t, m in masses)/mass
@@ -220,17 +265,46 @@ def deficit_witness(width, terms):
     denominator = (a*ball(left))**2-highest*(highest+1)
     check(denominator > 0, 'oscillatory Bessel projection regime')
     degree_sum = LOCAL_MODES*(2*LOCAL_MODES+1)
-    projection = ball(mass)*2*a*degree_sum/(p*denominator)
+    coarse_projection = ball(mass)*2*a*degree_sum/(p*denominator)
+    coarse_projected = raw-coarse_projection
+    debits, vector_error, head_traces = witness_projection(a, p, left, h, masses, mass)
+    projection = max(debits.values())
     projected = raw-projection
-    check(raw > ball(F(197, 100)) and projected > ball(F(192, 100)), 'deficit obstruction does not close')
+    young32 = ball(F(32, 31))*projected
+    young223 = ball(F(223, 222))*projected
+    # Pushing the normalized frequency witness through the adjoint gives u
+    # with Rayleigh quotient at least the frequency quotient (Cauchy–Schwarz).
+    # The true block dominates the lower step multiplier. Remove u and bound
+    # the remaining positive block by its trace, using the upper step weight.
+    trace_upper = ball(upper_mass)*(a/p+1/(2*p*ball(left)))
+    deflated = trace_upper-min(head_traces.values())-projected
+    check(raw > ball(F(197, 100)) and coarse_projected > ball(F(192, 100))
+          and projected > ball(F(39, 20)), 'deficit obstruction does not close')
+    check(young32 > 2 and young223 > ball(F(49, 25)), 'pointwise Young obstruction does not close')
+    check(deflated < ball(F(3, 20)), 'rank-one localized deflation bound')
     return {'scope': 'lower witness for the positive deficit multiplier; valid in each parity',
             'left_exact': str(left), 'right_exact': str(right), 'cells': len(masses),
             'cell_width_exact': str(h), 'cell_weight_sum_exact': str(mass),
             'raw_norm_lower_dyadic': dyadic(raw.lower()),
             'removed_first_modes_per_parity': LOCAL_MODES,
+            'midpoint_projection_vector_error_upper_dyadic': dyadic(vector_error),
+            'coarse_projection_norm_debit_upper_dyadic': dyadic(coarse_projection.upper()),
+            'coarse_complement_norm_lower_dyadic': dyadic(coarse_projected.lower()),
+            'parity_projection_norm_debit_upper_dyadic': {k: dyadic(v) for k, v in debits.items()},
+            'parity_complement_norm_lower_dyadic': {k: dyadic((raw-v).lower()) for k, v in debits.items()},
             'projection_norm_debit_upper_dyadic': dyadic(projection.upper()),
             'complement_norm_lower_dyadic': dyadic(projected.lower()),
-            'excludes_reusing_localization_cap_exact': '71/40'}
+            'excludes_reusing_localization_cap_exact': '71/40',
+            'excludes_proposed_localization_cap_exact': '39/20',
+            'pointwise_young_32_deficit_norm_lower_dyadic': dyadic(young32.lower()),
+            'pointwise_young_223_deficit_norm_lower_dyadic': dyadic(young223.lower()),
+            'local_rank_one_deflation': {
+                'scope': 'using the true deficit restricted to the witness band in either parity',
+                'deficit_mass_upper_exact': str(upper_mass),
+                'trace_upper_dyadic': dyadic(trace_upper.upper()),
+                'parity_removed_head_trace_lower_dyadic': {k: dyadic(v) for k, v in head_traces.items()},
+                'residual_norm_upper_dyadic': dyadic(deflated.upper()),
+            }}
 
 
 def run():
@@ -243,7 +317,7 @@ def run():
                 'regular_prime_powers': [q for q, _ in PRIME_TERMS], 'edge_prime': 23,
                 'scalar': scalar, 'quadrature': quadrature(terms),
                 'deficit_witness': deficit_witness(a, terms),
-                'conditional_schur': schur_budget(endpoint(gamma), endpoint(epsilon), F(39, 20)),
+                'conditional_schur': schur_budget(endpoint(gamma), endpoint(epsilon), F(49, 25)),
                 'full_deficit_table_certified': False, 'localization_cap_certified': False,
                 'matrix_built': False, 'crossing_certified': False}
 

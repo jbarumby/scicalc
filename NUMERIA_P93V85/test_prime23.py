@@ -41,19 +41,34 @@ class Prime23Tests(TestCase):
         self.assertEqual(F(data['entry_error_upper_exact']), expected)
         self.assertEqual(F(data['operator_norm_error_upper_exact']), MODES*expected)
         schur = self.result['conditional_schur']
-        self.assertGreater(exact_dyadic(schur['tail_floor_lower_dyadic']), F(49, 1000))
+        self.assertEqual(F(schur['assumed_localization_cap_exact']), F(49, 25))
+        self.assertGreater(exact_dyadic(schur['tail_floor_lower_dyadic']), F(39, 1000))
         self.assertLess(F(schur['total_concentration_upper_exact']), F('6.326e-48'))
-        self.assertLess(exact_dyadic(schur['total_schur_norm_debit_upper_dyadic']), F('5.624e-44'))
-        self.assertLess(exact_dyadic(schur['elimination_norm_upper_dyadic']), F('1.061e-21'))
+        self.assertLess(exact_dyadic(schur['total_schur_norm_debit_upper_dyadic']), F('7.029e-44'))
+        self.assertLess(exact_dyadic(schur['elimination_norm_upper_dyadic']), F('1.326e-21'))
 
     def test_projected_obstruction_in_each_parity(self):
         witness = self.result['deficit_witness']
         self.assertEqual(witness['cells'], 288)
         self.assertEqual(witness['removed_first_modes_per_parity'], 600)
         observed = exact_dyadic(witness['complement_norm_lower_dyadic'])
-        self.assertGreater(observed, F(1925, 1000))
+        self.assertGreater(observed, F('1.9512'))
         self.assertGreater(observed, F(witness['excludes_reusing_localization_cap_exact']))
+        self.assertGreater(observed, F(witness['excludes_proposed_localization_cap_exact']))
+        self.assertGreater(exact_dyadic(witness['pointwise_young_32_deficit_norm_lower_dyadic']), 2)
+        self.assertGreater(exact_dyadic(witness['pointwise_young_223_deficit_norm_lower_dyadic']), F(49, 25))
+        self.assertEqual(set(witness['parity_complement_norm_lower_dyadic']), {'even', 'odd'})
+        self.assertLess(max(exact_dyadic(x) for x in witness['parity_projection_norm_debit_upper_dyadic'].values()),
+                        F('0.01928'))
         self.assertEqual(F(witness['cell_weight_sum_exact']), F('4.13053280078125'))
+
+    def test_local_rank_one_deflation(self):
+        data = self.result['deficit_witness']['local_rank_one_deflation']
+        trace = exact_dyadic(data['trace_upper_dyadic'])
+        self.assertLess(trace, F('2.08528'))
+        head_debit = min(exact_dyadic(x) for x in data['parity_removed_head_trace_lower_dyadic'].values())
+        self.assertGreater(head_debit, F('0.02183'))
+        self.assertLess(exact_dyadic(data['residual_norm_upper_dyadic']), F('0.11222'))
 
     def test_archive_and_unproven_scope(self):
         archive = Path(__file__).with_name('prime23.json')
