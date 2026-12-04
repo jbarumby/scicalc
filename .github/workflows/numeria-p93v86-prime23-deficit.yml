@@ -1,0 +1,61 @@
+name: NUMERIA P93-V.86 twelve-term deficit and enriched localization
+on:
+  push:
+    branches: [numeria-p93v86-prime23-deficit]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  analytic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      OPENBLAS_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r NUMERIA_P93V40/requirements.txt scipy==1.17.0
+      - name: Verify V85 and synthetic coverage and direction tests
+        run: |
+          sha256sum -c NUMERIA_P93V85/SHA256SUMS
+          python -m unittest NUMERIA_P93V86.test_analytic -v
+          python -O -m unittest NUMERIA_P93V86.test_analytic -v
+          python -O -m NUMERIA_P93V85.prime23 --verify NUMERIA_P93V85/prime23.json
+      - name: Generate twelve-term proposal
+        run: |
+          mkdir -p results
+          python -u -m NUMERIA_P93V86.propose results/deficit12.csv | tee results/proposal.log
+      - name: Certify every listed cell and all gaps
+        run: |
+          set -euo pipefail
+          python -u -O -m NUMERIA_P93V86.replay results/deficit12.csv > results/spectral.tmp
+          mv results/spectral.tmp results/spectral.json
+          cat results/spectral.json
+      - name: Preserve certified table before localization
+        uses: actions/upload-artifact@v4
+        with:
+          name: v86-certified-table
+          path: |
+            results/deficit12.csv
+            results/spectral.json
+            results/proposal.log
+      - name: Test global enriched localization
+        run: |
+          set -euo pipefail
+          python -u -O -m NUMERIA_P93V86.directional results/deficit12.csv results/spectral.json --out results/directional.json | tee results/directional.log
+      - name: Hash evidence
+        if: always()
+        run: |
+          if test -d results; then
+            (cd results && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v86-analytic-evidence
+          path: results/
+          if-no-files-found: warn
