@@ -1,0 +1,45 @@
+name: NUMERIA P93-V.88 quantitative refined moment Gram
+on:
+  push:
+    branches: [numeria-p93v88-refined-moment-gram]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gram:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r NUMERIA_P93V40/requirements.txt scipy==1.17.0
+      - name: Verify V87 provenance and moment budget; test V88 in both modes
+        run: |
+          sha256sum -c NUMERIA_P93V87/SHA256SUMS
+          python -O -m NUMERIA_P93V87.provenance --verify NUMERIA_P93V87/evidence/provenance.json
+          python -O -m NUMERIA_P93V87.moment_budget --verify NUMERIA_P93V87/moment_budget.json
+          python -m unittest NUMERIA_P93V88.test_gram -v
+          python -O -m unittest NUMERIA_P93V88.test_gram -v
+      - name: Enclose twelve moment Grams and preliminary ordinary coupling
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          python -u -O -m NUMERIA_P93V88.gram --out results/gram.json | tee results/replay.log
+      - name: Hash evidence
+        if: always()
+        run: |
+          if test -d results; then
+            (cd results && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v88-moment-gram
+          path: results/
+          if-no-files-found: warn
