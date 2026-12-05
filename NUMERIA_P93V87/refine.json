@@ -1,0 +1,63 @@
+{
+  "schema": "NUMERIA.P93V87.LOCAL_DEFICIT_REFINEMENT.1",
+  "width_exact": "1567747107964574845403376415905098059221190157420217870999317688741496622992424149099200547/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "grid_subdivisions_per_old_cell": 64,
+  "blocks": [
+    {
+      "block": 68,
+      "support_units_16": [
+        84258,
+        84276
+      ],
+      "fine_cell_count": 1152,
+      "positive_fine_cell_count": 1086,
+      "old_mass_exact": "73200147/16000000",
+      "fine_mass_upper_exact": "4260209051/1024000000",
+      "both_parities_operator_norm_upper_exact": "39773319/20000000",
+      "midpoint_exact": "84267/16",
+      "centered_even_moments_exact": {
+        "6": "5271367313271457131751841/1180591620717411303424000000",
+        "8": "9264009388159117878871359823631/11141460353568422474092118016000000"
+      },
+      "below_two": true
+    },
+    {
+      "block": 175,
+      "support_units_16": [
+        107610,
+        107628
+      ],
+      "fine_cell_count": 1152,
+      "positive_fine_cell_count": 1067,
+      "old_mass_exact": "17501287/4000000",
+      "fine_mass_upper_exact": "405188771/102400000",
+      "both_parities_operator_norm_upper_exact": "189421051/100000000",
+      "midpoint_exact": "107619/16",
+      "centered_even_moments_exact": {
+        "6": "14525613651843171586893721/4132070672510939561984000000",
+        "8": "134104359323665517267403975529/222829207071368449481842360320000"
+      },
+      "below_two": true
+    },
+    {
+      "block": 424,
+      "support_units_16": [
+        170839,
+        170856
+      ],
+      "fine_cell_count": 1088,
+      "positive_fine_cell_count": 1028,
+      "old_mass_exact": "67858153/16000000",
+      "fine_mass_upper_exact": "3913824041/1024000000",
+      "both_parities_operator_norm_upper_exact": "91733069/50000000",
+      "midpoint_exact": "341695/32",
+      "centered_even_moments_exact": {
+        "6": "22638721659501305434528313/8264141345021879123968000000",
+        "8": "4860085310476996963654035231641/11141460353568422474092118016000000"
+      },
+      "below_two": true
+    }
+  ],
+  "global_localization_recertified_with_refinement": false,
+  "scope": "upper majorants on three intervals; the archived V86 table is unchanged"
+}

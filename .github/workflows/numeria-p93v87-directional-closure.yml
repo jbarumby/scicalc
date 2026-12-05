@@ -1,0 +1,44 @@
+name: NUMERIA P93-V.87 directional closure
+on:
+  push:
+    branches: [numeria-p93v87-prime23-directional-closure]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  directed-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r NUMERIA_P93V40/requirements.txt scipy==1.17.0
+      - name: Check manifest and both Python modes
+        run: |
+          sha256sum -c NUMERIA_P93V87/SHA256SUMS
+          python -m unittest discover -s NUMERIA_P93V87 -t . -v
+          python -O -m unittest discover -s NUMERIA_P93V87 -t . -v
+      - name: Replay from authenticated spectral and closing evidence
+        run: |
+          python -O -m NUMERIA_P93V87.provenance --verify NUMERIA_P93V87/evidence/provenance.json
+          python -O - <<'PY'
+          import os
+          from pathlib import Path
+          from NUMERIA_P93V87.provenance import V86_MEMBERS, V86_TABLE, V86_ZIP_SHA, read_archive
+          files=read_archive(V86_TABLE, V86_ZIP_SHA, 284904, V86_MEMBERS)
+          root=Path(os.environ["RUNNER_TEMP"])/"numeria-v87"
+          root.mkdir(exist_ok=True)
+          for name in ("deficit12.csv", "spectral.json"):
+              (root/name).write_bytes(files[name])
+          PY
+          python -O -m NUMERIA_P93V87.localization "$RUNNER_TEMP/numeria-v87/deficit12.csv" "$RUNNER_TEMP/numeria-v87/spectral.json" --verify NUMERIA_P93V87/localization.json
+          python -O -m NUMERIA_P93V87.enriched --verify NUMERIA_P93V87/enriched.json
+          python -O -m NUMERIA_P93V87.refine --verify NUMERIA_P93V87/refine.json
+          python -O -m NUMERIA_P93V87.moment_budget --verify NUMERIA_P93V87/moment_budget.json
