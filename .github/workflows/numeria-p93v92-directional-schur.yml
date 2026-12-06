@@ -1,0 +1,50 @@
+name: NUMERIA P93-V.92 exact serialization and directional Schur preflight
+
+on:
+  push:
+    branches: [numeria-p93v92-directional-schur]
+  pull_request:
+    branches: [numeria-p93v91-precision-joint]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: numeria-p93v92-directional-schur-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  exact-serialization-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install pinned numerical dependencies
+        run: python -m pip install -r NUMERIA_P93V40/requirements.txt scipy==1.17.0
+      - name: Audit pinned V91 completed-run evidence
+        run: python -m NUMERIA_P93V92.audit_completed_run NUMERIA_P93V92/evidence/v91-completed-run --output results/v91-completed-run-summary.json
+      - name: Audit pinned V91 prior diagnosis
+        run: python -m NUMERIA_P93V92.audit_prior_diagnosis NUMERIA_P93V92/evidence/v91-diagnosis --output results/prior-diagnosis-summary.json
+      - name: Verify untouched V89 historical manifest
+        run: sha256sum -c NUMERIA_P93V89/SHA256SUMS
+      - name: Run light tests normally and optimized
+        run: python -u -m NUMERIA_P93V92.run_tests --output results/test-results.json
+      - name: Hash test evidence
+        if: always()
+        run: |
+          mkdir -p results
+          (cd results && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: numeria-p93v92-exact-tests
+          path: results/
+          if-no-files-found: warn

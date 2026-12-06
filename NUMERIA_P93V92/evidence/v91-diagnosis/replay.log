@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/scicalc/scicalc/NUMERIA_P93V91/joint.py", line 244, in <module>
+    a=p.parse_args();run(a.modes,a.out)
+                     ^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/scicalc/scicalc/NUMERIA_P93V91/joint.py", line 185, in run
+    report=refined_gram(out)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/scicalc/scicalc/NUMERIA_P93V91/upgrade.py", line 34, in refined_gram
+    r=G.run()
+      ^^^^^^^
+  File "/home/runner/work/scicalc/scicalc/NUMERIA_P93V88/gram.py", line 204, in run
+    'source_interpolation_errors_exact':[str(e) for e in errors],
+                                         ^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/fractions.py", line 415, in __str__
+    return '%s/%s' % (self._numerator, self._denominator)
+                      ^^^^^^^^^^^^^^^
+ValueError: Exceeds the limit (4300 digits) for integer string conversion; use sys.set_int_max_str_digits() to increase the limit

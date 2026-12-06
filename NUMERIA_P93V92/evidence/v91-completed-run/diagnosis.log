@@ -1,0 +1,10 @@
+{"p": 0, "n": 4, "directed": "certified", "midpoint": "certified", "midpoint_unshifted": "certified"}
+{"p": 0, "n": 8, "directed": "certified", "midpoint": "certified", "midpoint_unshifted": "certified"}
+{"p": 0, "n": 16, "directed": "inconclusive_proposal", "midpoint": "negative_direction", "midpoint_unshifted": "certified"}
+{"p": 0, "n": 32, "directed": "inconclusive_proposal", "midpoint": "negative_direction", "midpoint_unshifted": "certified"}
+{"p": 0, "n": 64, "directed": "inconclusive_proposal", "midpoint": "negative_direction", "midpoint_unshifted": "certified"}
+{"p": 1, "n": 4, "directed": "certified", "midpoint": "certified", "midpoint_unshifted": "certified"}
+{"p": 1, "n": 8, "directed": "certified", "midpoint": "certified", "midpoint_unshifted": "certified"}
+{"p": 1, "n": 16, "directed": "inconclusive_proposal", "midpoint": "negative_direction", "midpoint_unshifted": "certified"}
+{"p": 1, "n": 32, "directed": "inconclusive_proposal", "midpoint": "negative_direction", "midpoint_unshifted": "certified"}
+{"p": 1, "n": 64, "directed": "inconclusive_proposal", "midpoint": "negative_direction", "midpoint_unshifted": "certified"}

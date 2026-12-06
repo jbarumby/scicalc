@@ -21,6 +21,7 @@ from NUMERIA_P93V89.basis import projection,decode
 from NUMERIA_P93V89.reduced import symmetric
 import NUMERIA_P93V88.gram as G
 from .upgrade import refined_gram,configure,overlap_check
+from NUMERIA_P93V92.loss_budget import scalar_loss_ledger
 
 ROOT=Path(__file__).resolve().parents[1]
 V89=ROOT/'NUMERIA_P93V89'
@@ -221,6 +222,8 @@ def run(m,out):
             pole=arb_mat(m+RANK,1,poles[p::2]+[arb(0)]*RANK)
             # Uniform lower form: all quadrature/operator errors paid once.
             loss=((m+RANK)*(oerr+ball(kerr))+xerr+epsilon.upper()+ball(outer)+pole_error).upper()
+            ledger=scalar_loss_ledger(m,RANK,oerr,ball(kerr),xerr,epsilon,ball(outer),pole_error)
+            check(ledger['legacy_loss_upper_dyadic']==dyadic(loss),'loss ledger preserves legacy debit')
             H=sym(2*identity(m+RANK)+regs[p]-ords[p]-exc[p]
                     +2*(-1)**p*pole*pole.transpose()-gamma*edge*edge.transpose()-loss*identity(m+RANK))
             B=block(H,m,m+RANK,m,m+RANK)
@@ -231,6 +234,7 @@ def run(m,out):
                 r=gate(A,B,C);rows.append({'legendre_modes':n,**r})
                 print(json.dumps({'parity':p,'legendre_modes':n,'schur_status':r['status']}),flush=True)
             result.append({'parity':p,'lower_form_loss_upper_dyadic':dyadic(loss),
+                           'loss_source_ledger':ledger,
                            'head_lower_intervals':matrix_bounds(H),'prefixes':rows})
     rec={'schema':'NUMERIA.P93V91.SMALL_JOINT_SCHUR.1','width_exact':str(width),'bits':BITS,'legendre_modes':m,
          'moment_rank':RANK,'ordinary_signed_sha256':hashlib.sha256((out/'ordinary-signed.json').read_bytes()).hexdigest(),
