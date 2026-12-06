@@ -1,0 +1,13 @@
+# V95T3 — hierarchical residual-certified Schur
+
+Independent continuation from V95T2 20bfa5a14bbed3c38284158bd7bde90f3e408279. V95T2 run 47678237415 passed: both parities certify the TT representation with max actual rank 36, but require 5070 scalar slots (dense baseline 3002). All tested caps <=32 failed the sufficient residual test. Thus no demonstrated storage benefit. The parallel V95A preparation passed and released eight ordinary shards; it remains untouched. This proposal consumes only the already-certified V94 64+12 head. Authenticate V94 and V95T2 ZIPs and manifests.
+
+## Local identity and certificate
+
+For a block head H=[[A,C],[C^T,D]], propose a local dyadic R by midpoint LDL. Verify G=R^T A R >= alpha I with alpha>0 by directed congruence; square R is invertible. Put B=R^T C. For any exact X (possibly product of two exact dyadic factors), E=B-GX and
+C^T A^-1 C = X^T B+B^T X-X^T G X+E^T G^-1 E.
+Consequently D-C^T A^-1 C >= S=D-X^T B-B^T X+X^T G X-E^T E/alpha. All products are enclosed in Arb. No approximate residual used as a proof. Local factor proposal X is obtained by full-pivot cross on a column-normalized point solve; exact reconstructed dyadic factors may differ from the point solve. Recompute the actual residual rigorously. Try ranks 1,2,4,8,12,16,24,32 (within dimensions) and full rank. Accept only if S is certified positive by congruence; otherwise use the uncompressed exact dyadic point solution, with the same residual bound. A failure is inconclusive, not a proof of negative form. No local rank or storage gain is assumed.
+
+Recursively eliminate moment block (12), then consecutive Legendre panels of size 8,16,32,64. At each stage the exact lower Schur surrogate is enclosed and becomes the next head. Terminal congruence certifies positivity. The original-coordinate pivot floor is a=alpha/||R||_F². The exact elimination A^-1 C = R G^-1 B has norm <= x=||R||_F(||X||_F+||E||_F/alpha). If the sufficient Schur floor is b, the block inverse congruence gives lower floor min(a,b)/(1+x)². Apply backwards recursively. This bound is conservative and need not match the original V94 floor. No change to the mathematical form, width, localization or exterior budget.
+
+Count factor slots vs dense coupling slots at each step; this is only nominal coupling storage, not whole factor memory or measured speed. Dense interval products remain in this prototype. Future work if useful: retain factored application and checkpointed elimination, sharpen residual via whitened coordinates, avoid repeated dense reconstruction. Compare with archived dense floor. No new finite head or crossing certification.
