@@ -1,0 +1,52 @@
+name: NUMERIA P93-V.91 precision diagnosis and joint Schur
+on:
+  push:
+    branches: [numeria-p93v91-precision-joint]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  precision:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      OPENBLAS_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r NUMERIA_P93V40/requirements.txt scipy==1.17.0
+      - name: Verify historical manifest and test precision upgrade
+        run: |
+          sha256sum -c NUMERIA_P93V89/SHA256SUMS
+          python -m unittest NUMERIA_P93V91.test_upgrade -v
+          python -O -m unittest NUMERIA_P93V91.test_upgrade -v
+      - name: Authenticate V90 and diagnose its archived intervals
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          gh api /repos/${{ github.repository }}/actions/artifacts/15964846189/zip > v90.zip
+          echo 'eff01a6e5cbce9ddeb3b3edfec02ab764a6680339a1865c19ba1e0e83517770d  v90.zip' | sha256sum -c -
+          python -u -O -m NUMERIA_P93V91.diagnosis v90.zip results/diagnosis.json | tee results/diagnosis.log
+      - name: Recompute only the small joint head with tighter enclosures
+        run: |
+          set -euo pipefail
+          python -u -O -m NUMERIA_P93V91.joint --modes 24 --out results 2>&1 | tee results/replay.log
+      - name: Hash evidence
+        if: always()
+        run: |
+          if test -d results; then
+            (cd results && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v91-precision-joint
+          path: results/
+          if-no-files-found: warn
