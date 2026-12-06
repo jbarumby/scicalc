@@ -6,6 +6,9 @@ on:
 permissions:
   contents: read
   actions: read
+concurrency:
+  group: numeria-p93v91-precision
+  cancel-in-progress: true
 jobs:
   precision:
     runs-on: ubuntu-latest

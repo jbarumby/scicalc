@@ -14,6 +14,7 @@ class Upgrade(unittest.TestCase):
         self.assertEqual(G.BITS,BITS)
         self.assertEqual(O.NODES,NODES)
         self.assertGreater(O.ORDER,24)
+        self.assertEqual(G.interpolation_error(F(1568,1000),F(9,8),F(5),0),interpolation_error(F(1568,1000),F(9,8),F(5),0,NODES))
     def test_interpolation_gain(self):
         a=F(1568,1000);l=F(9,8);m=F(5)
         self.assertLess(interpolation_error(a,l,m,0,64),interpolation_error(a,l,m,0,40)/10**30)

@@ -16,8 +16,14 @@ BITS=768
 ORDINARY_RECIPROCAL_ORDER=80
 LOW_RECIPROCAL_ORDER=32
 
+_original_error=G.interpolation_error
+
+def refined_error(a,length,mass,j,n=NODES):
+    return _original_error(a,length,mass,j,n)
+
 def configure():
     G.NODES=NODES
+    G.interpolation_error=refined_error
     G.BITS=BITS
     O.NODES=NODES
     O.ORDER=ORDINARY_RECIPROCAL_ORDER
