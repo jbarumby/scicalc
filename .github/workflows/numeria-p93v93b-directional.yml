@@ -1,0 +1,49 @@
+name: NUMERIA P93-V.93B stable directional joint head
+on:
+  push:
+    branches: [numeria-p93v93b-directional-joint]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  joint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      OPENBLAS_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r NUMERIA_P93V40/requirements.txt scipy==1.17.0
+      - name: Verify historical manifests and test both Python modes
+        run: |
+          sha256sum -c NUMERIA_P93V89/SHA256SUMS
+          sha256sum -c NUMERIA_P93V92/SHA256SUMS
+          python -m unittest NUMERIA_P93V93B.test_joint -v
+          python -O -m unittest NUMERIA_P93V93B.test_joint -v
+      - name: Authenticate V93A and replay directional joint head
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          gh api /repos/${{ github.repository }}/actions/artifacts/15966600445/zip > v93a.zip
+          echo 'e1c24bd03d1109787aff81db0a6c9196281086a1f4fbf0a44148ffb18656ff37  v93a.zip' | sha256sum -c -
+          python -u -O -m NUMERIA_P93V93B.joint --archive v93a.zip --out results 2>&1 | tee results/replay.log
+      - name: Hash evidence
+        if: always()
+        run: |
+          if test -d results; then
+            (cd results && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v93b-directional-joint
+          path: results/
+          if-no-files-found: warn
