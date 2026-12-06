@@ -1,0 +1,49 @@
+name: NUMERIA P93-V.94A dimension-free analytical quadrature
+on:
+  push:
+    branches: [numeria-p93v94a-operator-quadrature]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  budget:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r NUMERIA_P93V40/requirements.txt scipy==1.17.0
+      - name: Verify historical manifests and analytical formula tests
+        run: |
+          sha256sum -c NUMERIA_P93V89/SHA256SUMS
+          sha256sum -c NUMERIA_P93V92/SHA256SUMS
+          python -m unittest NUMERIA_P93V94A.test_budget -v
+          python -O -m unittest NUMERIA_P93V94A.test_budget -v
+      - name: Verify dimension-free analytical bounds without assembling any head
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          gh api /repos/${{ github.repository }}/actions/artifacts/15967144115/zip > v93b.zip
+          echo 'd945d21a9e4389ff0b05b58241e84e5ce4502e3f6163590abed8e41381526a98  v93b.zip' | sha256sum -c -
+          python -u -O -m NUMERIA_P93V94A.operator_budget --archive v93b.zip --out results | tee results/replay.log
+      - name: Hash evidence
+        if: always()
+        run: |
+          if test -d results; then
+            (cd results && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v94a-operator-budget
+          path: results/
+          if-no-files-found: warn
