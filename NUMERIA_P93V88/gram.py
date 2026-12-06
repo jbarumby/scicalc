@@ -17,6 +17,7 @@ from NUMERIA_P93V87.refine import _subcells,SUBDIVISIONS,DENSITY_SCALE
 from NUMERIA_P93V87.localization import HEAVY,HEAVY_SUPPORTS
 from NUMERIA_P93V87.phase import require,PI_LO
 from NUMERIA_P93V86.directional import block_geometry
+from NUMERIA_P93V92.exact_decimal import fraction_to_text
 
 ROOT=Path(__file__).resolve().parents[1]
 ARCH=ROOT/'NUMERIA_P93V87'
@@ -199,10 +200,10 @@ def run():
                                 'ordinary_debit_raw_trace_upper_dyadic':dyadic(tr),
                                 'ordinary_legendre_to_extra_cross_norm_upper_dyadic':dyadic((ball(op)*upper).sqrt().upper())})
             parities.append({'parity':p,'raw_gram_floor_lower_dyadic':dyadic(raw_floor),'projected':sectors})
-    return {'schema':'NUMERIA.P93V88.REFINED_MOMENT_GRAM.1','width_exact':str(width),'table_sha256':V86_CSV_SHA,
+    return {'schema':'NUMERIA.P93V88.REFINED_MOMENT_GRAM.1','width_exact':fraction_to_text(width),'table_sha256':V86_CSV_SHA,
             'blocks':list(HEAVY),'moment_degree':DEGREE,'nodes_per_block':NODES,'bits':BITS,
-            'source_interpolation_errors_exact':[str(e) for e in errors],
-            'ordinary_operator_norm_upper_exact':str(op),'ordinary_raw_direction_debits_upper_exact':list(map(str,ordinary)),
+            'source_interpolation_errors_exact':[fraction_to_text(e) for e in errors],
+            'ordinary_operator_norm_upper_exact':fraction_to_text(op),'ordinary_raw_direction_debits_upper_exact':[fraction_to_text(x) for x in ordinary],
             'parities':parities,'both_gram_spaces_certified':True,
             'ordinary_debit_full_head_certified':False,'finite_head_certified':False,'crossing_certified':False}
 

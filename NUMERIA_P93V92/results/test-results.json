@@ -1,0 +1,55 @@
+{
+  "schema": "NUMERIA.P93V92.LIGHT_TESTS.1",
+  "generated_at_utc": "2026-12-06T02:16:55.441378+00:00",
+  "tests": [
+    "NUMERIA_P93V92.test_exact_decimal",
+    "NUMERIA_P93V92.test_loss_budget",
+    "NUMERIA_P93V92.test_prior_diagnosis",
+    "NUMERIA_P93V92.test_completed_run",
+    "NUMERIA_P93V88.test_gram"
+  ],
+  "heavy_head_or_matrix_recomputation_started": false,
+  "mathematical_positivity_certified": false,
+  "modes": [
+    {
+      "mode": "normal",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "-v",
+        "NUMERIA_P93V92.test_exact_decimal",
+        "NUMERIA_P93V92.test_loss_budget",
+        "NUMERIA_P93V92.test_prior_diagnosis",
+        "NUMERIA_P93V92.test_completed_run",
+        "NUMERIA_P93V88.test_gram"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "test_count": 14,
+      "reported_seconds": 0.033,
+      "output": "test_fraction_above_default_conversion_limit (NUMERIA_P93V92.test_exact_decimal.ExactDecimalTests.test_fraction_above_default_conversion_limit) ... ok\ntest_integer_round_trip_and_sign (NUMERIA_P93V92.test_exact_decimal.ExactDecimalTests.test_integer_round_trip_and_sign) ... ok\ntest_legacy_text_for_small_values (NUMERIA_P93V92.test_exact_decimal.ExactDecimalTests.test_legacy_text_for_small_values) ... ok\ntest_rejects_approximate_and_malformed_inputs (NUMERIA_P93V92.test_exact_decimal.ExactDecimalTests.test_rejects_approximate_and_malformed_inputs) ... ok\ntest_components_dominate_unchanged_legacy_expression (NUMERIA_P93V92.test_loss_budget.LossBudgetTests.test_components_dominate_unchanged_legacy_expression) ... ok\ntest_rejects_negative_dimension (NUMERIA_P93V92.test_loss_budget.LossBudgetTests.test_rejects_negative_dimension) ... ok\ntest_pinned_evidence_and_limits (NUMERIA_P93V92.test_prior_diagnosis.PriorDiagnosisTests.test_pinned_evidence_and_limits) ... ok\ntest_tampered_diagnostic_is_rejected (NUMERIA_P93V92.test_prior_diagnosis.PriorDiagnosisTests.test_tampered_diagnostic_is_rejected) ... ok\ntest_pinned_successful_run_is_only_partially_certifying (NUMERIA_P93V92.test_completed_run.CompletedRunAuditTests.test_pinned_successful_run_is_only_partially_certifying) ... ok\ntest_tampered_run_output_is_rejected (NUMERIA_P93V92.test_completed_run.CompletedRunAuditTests.test_tampered_run_output_is_rejected) ... ok\ntest_error (NUMERIA_P93V88.test_gram.Tests.test_error) ... ok\ntest_gram (NUMERIA_P93V88.test_gram.Tests.test_gram) ... ok\ntest_moments (NUMERIA_P93V88.test_gram.Tests.test_moments) ... ok\ntest_signed_polynomial (NUMERIA_P93V88.test_gram.Tests.test_signed_polynomial) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.033s\n\nOK\n"
+    },
+    {
+      "mode": "optimized",
+      "command": [
+        "python3",
+        "-O",
+        "-m",
+        "unittest",
+        "-v",
+        "NUMERIA_P93V92.test_exact_decimal",
+        "NUMERIA_P93V92.test_loss_budget",
+        "NUMERIA_P93V92.test_prior_diagnosis",
+        "NUMERIA_P93V92.test_completed_run",
+        "NUMERIA_P93V88.test_gram"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "test_count": 14,
+      "reported_seconds": 0.032,
+      "output": "test_fraction_above_default_conversion_limit (NUMERIA_P93V92.test_exact_decimal.ExactDecimalTests.test_fraction_above_default_conversion_limit) ... ok\ntest_integer_round_trip_and_sign (NUMERIA_P93V92.test_exact_decimal.ExactDecimalTests.test_integer_round_trip_and_sign) ... ok\ntest_legacy_text_for_small_values (NUMERIA_P93V92.test_exact_decimal.ExactDecimalTests.test_legacy_text_for_small_values) ... ok\ntest_rejects_approximate_and_malformed_inputs (NUMERIA_P93V92.test_exact_decimal.ExactDecimalTests.test_rejects_approximate_and_malformed_inputs) ... ok\ntest_components_dominate_unchanged_legacy_expression (NUMERIA_P93V92.test_loss_budget.LossBudgetTests.test_components_dominate_unchanged_legacy_expression) ... ok\ntest_rejects_negative_dimension (NUMERIA_P93V92.test_loss_budget.LossBudgetTests.test_rejects_negative_dimension) ... ok\ntest_pinned_evidence_and_limits (NUMERIA_P93V92.test_prior_diagnosis.PriorDiagnosisTests.test_pinned_evidence_and_limits) ... ok\ntest_tampered_diagnostic_is_rejected (NUMERIA_P93V92.test_prior_diagnosis.PriorDiagnosisTests.test_tampered_diagnostic_is_rejected) ... ok\ntest_pinned_successful_run_is_only_partially_certifying (NUMERIA_P93V92.test_completed_run.CompletedRunAuditTests.test_pinned_successful_run_is_only_partially_certifying) ... ok\ntest_tampered_run_output_is_rejected (NUMERIA_P93V92.test_completed_run.CompletedRunAuditTests.test_tampered_run_output_is_rejected) ... ok\ntest_error (NUMERIA_P93V88.test_gram.Tests.test_error) ... ok\ntest_gram (NUMERIA_P93V88.test_gram.Tests.test_gram) ... ok\ntest_moments (NUMERIA_P93V88.test_gram.Tests.test_moments) ... ok\ntest_signed_polynomial (NUMERIA_P93V88.test_gram.Tests.test_signed_polynomial) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.032s\n\nOK\n"
+    }
+  ],
+  "all_passed": true
+}

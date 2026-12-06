@@ -1,0 +1,258 @@
+{
+  "schema": "NUMERIA.P93V92.PINNED_V91_COMPLETED_RUN.1",
+  "provenance": {
+    "repository": "jbarumby/scicalc",
+    "workflow_run_id": 47595711254,
+    "workflow_run_url": "https://github.com/jbarumby/scicalc/actions/runs/47595711254",
+    "workflow_conclusion": "success",
+    "head_sha": "e5d61ca148e749a4a72038ae8193897ae49d89f9",
+    "artifact_id": 15965098699,
+    "artifact_file_sha256": {
+      "diagnosis.json": "e7dbf8ffa7481b2313beadc03f65ad16679180954d9f3e8b885a245c0227bd27",
+      "diagnosis.log": "10f3a67eaea80812cff8eed4fbd3d382f8faeb9368debc8a19f5d86ebbf3c9bf",
+      "joint-schur.json": "a134bd9cbcf5a059485a4da5c53439ff619415e30ce0b6f86dc2a7f1d44722a6",
+      "ordinary-signed.json": "269ff2dc7925175fe2f6d6963aa2c45576216c8cb35fa0590db83accc2c38dcd",
+      "refined-gram.json": "bcd963319eccfc44d6b2b7b75e0fd3978439051927a7a37511213cae86f50054",
+      "replay.log": "4949ce92f1e2f20aa02c2004a42db3ba4b503274fdc79b4150051e72b060d2ea"
+    }
+  },
+  "joint": {
+    "schema": "NUMERIA.P93V91.SMALL_JOINT_SCHUR.1",
+    "width_exact": "1567747107964574845403376415905098059221190157420217870999317688741496622992424149099200547/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "bits": 768,
+    "legendre_modes": 24,
+    "moment_rank": 12,
+    "parities": [
+      {
+        "parity": 0,
+        "scalar_lower_form_loss_upper_dyadic": [
+          "840563404746258103676943658025200495086489658479095111078493530749408454424135153448962998533961302590841003017753695313140640626073171342655136835379559701089429711675698949697554494319200114223177785788222174369652826441349611123",
+          -908
+        ],
+        "source_loss_ledger_present": false,
+        "prefixes": [
+          {
+            "legendre_modes": 4,
+            "joint_status": "inconclusive_moment_block",
+            "moment_gate_status": "inconclusive_congruence",
+            "moment_gate_subprefixes": [
+              {
+                "size": 12,
+                "certified": false,
+                "row_margin_lower_dyadic": [
+                  "-19668200892501351049775662623946061119501",
+                  -134
+                ]
+              }
+            ]
+          },
+          {
+            "legendre_modes": 8,
+            "joint_status": "inconclusive_moment_block",
+            "moment_gate_status": "inconclusive_congruence",
+            "moment_gate_subprefixes": [
+              {
+                "size": 12,
+                "certified": false,
+                "row_margin_lower_dyadic": [
+                  "-19668200892501351049775662623946061119501",
+                  -134
+                ]
+              }
+            ]
+          },
+          {
+            "legendre_modes": 12,
+            "joint_status": "inconclusive_moment_block",
+            "moment_gate_status": "inconclusive_congruence",
+            "moment_gate_subprefixes": [
+              {
+                "size": 12,
+                "certified": false,
+                "row_margin_lower_dyadic": [
+                  "-19668200892501351049775662623946061119501",
+                  -134
+                ]
+              }
+            ]
+          },
+          {
+            "legendre_modes": 16,
+            "joint_status": "inconclusive_moment_block",
+            "moment_gate_status": "inconclusive_congruence",
+            "moment_gate_subprefixes": [
+              {
+                "size": 12,
+                "certified": false,
+                "row_margin_lower_dyadic": [
+                  "-19668200892501351049775662623946061119501",
+                  -134
+                ]
+              }
+            ]
+          },
+          {
+            "legendre_modes": 20,
+            "joint_status": "inconclusive_moment_block",
+            "moment_gate_status": "inconclusive_congruence",
+            "moment_gate_subprefixes": [
+              {
+                "size": 12,
+                "certified": false,
+                "row_margin_lower_dyadic": [
+                  "-19668200892501351049775662623946061119501",
+                  -134
+                ]
+              }
+            ]
+          },
+          {
+            "legendre_modes": 24,
+            "joint_status": "inconclusive_moment_block",
+            "moment_gate_status": "inconclusive_congruence",
+            "moment_gate_subprefixes": [
+              {
+                "size": 12,
+                "certified": false,
+                "row_margin_lower_dyadic": [
+                  "-19668200892501351049775662623946061119501",
+                  -134
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "parity": 1,
+        "scalar_lower_form_loss_upper_dyadic": [
+          "840563404746258103676943658025200495086489658479095111078493530749408454424135153448962998533961302590841003017753695313140640626073171342655136835379559701089429711675698949697554494319200114223177785788222174369652826441349611123",
+          -908
+        ],
+        "source_loss_ledger_present": false,
+        "prefixes": [
+          {
+            "legendre_modes": 4,
+            "joint_status": "inconclusive_moment_block",
+            "moment_gate_status": "inconclusive_congruence",
+            "moment_gate_subprefixes": [
+              {
+                "size": 12,
+                "certified": false,
+                "row_margin_lower_dyadic": [
+                  "-188808147670079318052577",
+                  -80
+                ]
+              }
+            ]
+          },
+          {
+            "legendre_modes": 8,
+            "joint_status": "inconclusive_moment_block",
+            "moment_gate_status": "inconclusive_congruence",
+            "moment_gate_subprefixes": [
+              {
+                "size": 12,
+                "certified": false,
+                "row_margin_lower_dyadic": [
+                  "-188808147670079318052577",
+                  -80
+                ]
+              }
+            ]
+          },
+          {
+            "legendre_modes": 12,
+            "joint_status": "inconclusive_moment_block",
+            "moment_gate_status": "inconclusive_congruence",
+            "moment_gate_subprefixes": [
+              {
+                "size": 12,
+                "certified": false,
+                "row_margin_lower_dyadic": [
+                  "-188808147670079318052577",
+                  -80
+                ]
+              }
+            ]
+          },
+          {
+            "legendre_modes": 16,
+            "joint_status": "inconclusive_moment_block",
+            "moment_gate_status": "inconclusive_congruence",
+            "moment_gate_subprefixes": [
+              {
+                "size": 12,
+                "certified": false,
+                "row_margin_lower_dyadic": [
+                  "-188808147670079318052577",
+                  -80
+                ]
+              }
+            ]
+          },
+          {
+            "legendre_modes": 20,
+            "joint_status": "inconclusive_moment_block",
+            "moment_gate_status": "inconclusive_congruence",
+            "moment_gate_subprefixes": [
+              {
+                "size": 12,
+                "certified": false,
+                "row_margin_lower_dyadic": [
+                  "-188808147670079318052577",
+                  -80
+                ]
+              }
+            ]
+          },
+          {
+            "legendre_modes": 24,
+            "joint_status": "inconclusive_moment_block",
+            "moment_gate_status": "inconclusive_congruence",
+            "moment_gate_subprefixes": [
+              {
+                "size": 12,
+                "certified": false,
+                "row_margin_lower_dyadic": [
+                  "-188808147670079318052577",
+                  -80
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "all_small_prefixes_certified": false,
+    "pilot_200_400_certified": false,
+    "crossing_certified": false,
+    "global_riemann_hypothesis_certified": false
+  },
+  "refined_gram": {
+    "both_gram_spaces_certified": true,
+    "ordinary_debit_full_head_certified": false,
+    "finite_head_certified": false,
+    "crossing_certified": false
+  },
+  "ordinary_quadrature": {
+    "legendre_modes": 24,
+    "moment_rank": 12,
+    "removed_legendre_modes": 600,
+    "ordinary_cells": 36990,
+    "gauss_legendre_order": 12,
+    "bits": 768,
+    "entry_error_upper_dyadic": [
+      "1261382858210019190016609490520472511055470977337753910221534973034680663225187331284163066648360702563248644203911675653169010565010735722257888417588289610071891701453175992671983052472779647739252011895552466178074120100349937007",
+      -914
+    ]
+  },
+  "interpretation": {
+    "workflow_success_means_execution_completed_not_positivity_certified": true,
+    "moment_gate_inconclusive_is_not_proof_of_negative_form": true,
+    "archived_v91_has_no_source_loss_breakdown": true,
+    "v92_loss_ledger_not_present_in_this_historical_run": true,
+    "no_v92_or_pilot_calculation_started_by_this_audit": true
+  },
+  "all_pinned_hashes_verified": true
+}
