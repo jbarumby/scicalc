@@ -1,0 +1,45 @@
+name: NUMERIA P93-V.90 signed ordinary mixed and small joint Schur
+on:
+  push:
+    branches: [numeria-p93v90-signed-joint-schur]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  joint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      OPENBLAS_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r NUMERIA_P93V40/requirements.txt scipy==1.17.0
+      - name: Authenticate V89 and test Schur gate in both modes
+        run: |
+          sha256sum -c NUMERIA_P93V89/SHA256SUMS
+          python -O -m NUMERIA_P93V89.provenance --verify NUMERIA_P93V89/evidence/v88-provenance.json
+          python -O -m NUMERIA_P93V89.reduced --verify NUMERIA_P93V89/reduced.json
+          python -m unittest NUMERIA_P93V90.test_joint -v
+          python -O -m unittest NUMERIA_P93V90.test_joint -v
+      - name: Integrate signed ordinary entries and verify small joint Schur
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          python -u -O -m NUMERIA_P93V90.joint --modes 64 --out results 2>&1 | tee results/replay.log
+      - name: Hash evidence
+        if: always()
+        run: |
+          if test -d results; then
+            (cd results && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v90-signed-joint-schur
+          path: results/
+          if-no-files-found: warn
