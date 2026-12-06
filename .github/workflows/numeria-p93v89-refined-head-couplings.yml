@@ -1,0 +1,39 @@
+name: NUMERIA P93-V.89 reduced head and directed couplings
+on:
+  push:
+    branches: [numeria-p93v89-refined-head-couplings]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r NUMERIA_P93V40/requirements.txt scipy==1.17.0
+      - name: Verify manifests and both Python modes
+        run: |
+          sha256sum -c NUMERIA_P93V89/SHA256SUMS
+          python -m unittest discover -s NUMERIA_P93V89 -t . -v
+          python -O -m unittest discover -s NUMERIA_P93V89 -t . -v
+          python -m unittest NUMERIA_P93V88.test_gram -v
+          python -O -m unittest NUMERIA_P93V88.test_gram -v
+      - name: Reproduce the reduced head from the archived V88 Gram
+        run: |
+          python -O -m NUMERIA_P93V89.provenance --verify NUMERIA_P93V89/evidence/v88-provenance.json
+          python -O -m NUMERIA_P93V89.ordinary --verify NUMERIA_P93V89/ordinary.json
+          python -O -m NUMERIA_P93V89.exceptional NUMERIA_P93V89/evidence/v88.zip --verify NUMERIA_P93V89/exceptional.json
+          python -O -m NUMERIA_P93V89.low_couplings --verify NUMERIA_P93V89/low_couplings.json
+          python -O -m NUMERIA_P93V89.low_couplings --mixed-verify NUMERIA_P93V89/low_mixed.json
+          python -O -m NUMERIA_P93V89.reduced --verify NUMERIA_P93V89/reduced.json
+          python -O -m NUMERIA_P93V89.mixed --verify NUMERIA_P93V89/mixed.json
+          python -O -m NUMERIA_P93V89.tradeoff --verify NUMERIA_P93V89/tradeoff.json

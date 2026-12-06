@@ -1,0 +1,51 @@
+{
+  "schema": "NUMERIA.P93V89.ORDINARY_MIXED_LOEWNER.1",
+  "ordinary_certificate_sha256": "f5da4438c3225d4f38e07243991675ec7e7040da948b73c41f9835a031ab3213",
+  "width_exact": "1567747107964574845403376415905098059221190157420217870999317688741496622992424149099200547/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "modes_discarded_from_moment_space": 600,
+  "directional_matrix": "use ordinary active Gram plus upper quadrature error and omitted PSD trace times identity",
+  "certificate_inequality": "C_m^* C_m <= trace_cap_p_m * O_UU_upper",
+  "prefixes": [
+    {
+      "modes": 200,
+      "parities": [
+        {
+          "parity": 0,
+          "trace_cap_exact": "1013196000644141286489579/1208925819614629174706176"
+        },
+        {
+          "parity": 1,
+          "trace_cap_exact": "127285301634596224710253/151115727451828646838272"
+        }
+      ]
+    },
+    {
+      "modes": 400,
+      "parities": [
+        {
+          "parity": 0,
+          "trace_cap_exact": "4076474826310104843443961/1208925819614629174706176"
+        },
+        {
+          "parity": 1,
+          "trace_cap_exact": "4086741434306696145118699/1208925819614629174706176"
+        }
+      ]
+    },
+    {
+      "modes": 600,
+      "parities": [
+        {
+          "parity": 0,
+          "trace_cap_exact": "4623487309962459985499903/604462909807314587353088"
+        },
+        {
+          "parity": 1,
+          "trace_cap_exact": "2315653778505177535103039/302231454903657293676544"
+        }
+      ]
+    }
+  ],
+  "signed_cross_entries_certified": false,
+  "pilot_gate_approved": false
+}
