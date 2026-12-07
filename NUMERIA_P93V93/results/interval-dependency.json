@@ -1,0 +1,183 @@
+{
+  "schema": "NUMERIA.P93V93.INTERVAL_DEPENDENCY_AUDIT.1",
+  "provenance": {
+    "repository": "jbarumby/scicalc",
+    "V90": {
+      "run_id": 47593952439,
+      "run_url": "https://github.com/jbarumby/scicalc/actions/runs/47593952439",
+      "artifact_id": 15964846189,
+      "head_sha": "401652bf95bf4b5d6ebf6a07df788518e84ad96e",
+      "artifact_manifest_verified": true,
+      "artifact_hashes": {
+        "joint-schur.json": "1605d06d332666b0493c64b140f3ec9767383315b7f53d9c2bf500cce08ef3ae",
+        "ordinary-signed.json": "0eec46d90bea63e200d861b45288d941967ea5d3d37c317e5365887fd6c90531",
+        "replay.log": "e23a9352794b378999e65c75b05cacae5c9981857e4f2f0921df2c96bee3c1d6"
+      }
+    },
+    "V91": {
+      "run_id": 47595711254,
+      "run_url": "https://github.com/jbarumby/scicalc/actions/runs/47595711254",
+      "artifact_id": 15965098699,
+      "head_sha": "e5d61ca148e749a4a72038ae8193897ae49d89f9",
+      "artifact_manifest_verified": true,
+      "artifact_hashes": {
+        "diagnosis.json": "e7dbf8ffa7481b2313beadc03f65ad16679180954d9f3e8b885a245c0227bd27",
+        "diagnosis.log": "10f3a67eaea80812cff8eed4fbd3d382f8faeb9368debc8a19f5d86ebbf3c9bf",
+        "joint-schur.json": "a134bd9cbcf5a059485a4da5c53439ff619415e30ce0b6f86dc2a7f1d44722a6",
+        "ordinary-signed.json": "269ff2dc7925175fe2f6d6963aa2c45576216c8cb35fa0590db83accc2c38dcd",
+        "refined-gram.json": "bcd963319eccfc44d6b2b7b75e0fd3978439051927a7a37511213cae86f50054",
+        "replay.log": "4949ce92f1e2f20aa02c2004a42db3ba4b503274fdc79b4150051e72b060d2ea"
+      }
+    }
+  },
+  "source_dimensions": {
+    "V90_legendre_modes": 64,
+    "V91_legendre_modes": 24,
+    "moment_rank": 12,
+    "common_subspace_dimension": 36
+  },
+  "common_moment_basis_alignment": {
+    "same_exact_source_metadata": true,
+    "entries_compared": 576,
+    "all_projected_gram_intervals_overlap": true,
+    "historical_source": "V88 Gram archive read and manifest-verified through V89 provenance code",
+    "refined_source": "refined-gram.json from the manifested V91 artifact"
+  },
+  "moment_block_radii": [
+    {
+      "parity": 0,
+      "V90": {
+        "entry_count": 144,
+        "max_radius_dyadic": [
+          "230865679",
+          -74
+        ],
+        "max_radius_decimal_approx": "1.22219272814522020905587E-14",
+        "frobenius_radii_squared_exact": "136273896800565582160097625098979/803469022129495137770981046170581301261101496891396417650688",
+        "frobenius_radius_upper_dyadic_768": [
+          "20218942576064998685533063958401375313389361774709375340734559484130815590936075734598152349158483711903000193196747141285934336182921483420303307421179116632898468912815790877892708826098392898746886745214945560111039",
+          -768
+        ]
+      },
+      "V91": {
+        "entry_count": 144,
+        "max_radius_dyadic": [
+          "1011956875",
+          -34
+        ],
+        "max_radius_decimal_approx": "5.89036426390521228313446E-2",
+        "frobenius_radii_squared_exact": "1133867138172426896466024231048958364451509529713393792977516507221676398080066689652351645516322141775039098562552094490634119786847051995027391659974614030113490358216443739527010818776600556904364119924325453298952633186966711173775797856837235298606231810577334569317773094118407750747696282855833233802827018232054439764737476796052620860005984579749125948141330757572891772802858880383719217182024903614685248796686478913134170980076154267429640336989705224586497/323506657711507029453181996836191423905396619463411038446198094561650090834658129016932671774513214895603258054623797825080015583482483484232107124273991285878310628167094662616223691281230181914258943006826185063003544899878166133222730683256654548979910340343826467244288339582435491406633661091415684711613441555541905919139844401376823168582616809204524334129355122052967451896036907461665139744654591052601185535036609569335078232285100451894601039817927601378295808",
+        "frobenius_radius_upper_dyadic_768": [
+          "91912830982170455009580313661623405304342737631620491321520528814506349714723558039859186009502541932263132401181250803211326614290691077461100712440765810755439393302158313854927124140906824805759762054713119745416058000529762161",
+          -768
+        ]
+      },
+      "radius_growth_factor_decimal_approx": "4.81950524517056586830301E+12"
+    },
+    {
+      "parity": 1,
+      "V90": {
+        "entry_count": 144,
+        "max_radius_dyadic": [
+          "570108349",
+          -76
+        ],
+        "max_radius_decimal_approx": "7.54532117355864452275596E-15",
+        "frobenius_radii_squared_exact": "395196763332176818045267406933225/6427752177035961102167848369364650410088811975131171341205504",
+        "frobenius_radius_upper_dyadic_768": [
+          "12173453394244599572427171201274648180263910340185247991509014482436413948413421136129773509984024014630029584215274604916326071912388050694956247214440760449839546340249464233357811387444586284644160220004334586549938",
+          -768
+        ]
+      },
+      "V91": {
+        "entry_count": 144,
+        "max_radius_dyadic": [
+          "4878391",
+          -27
+        ],
+        "max_radius_decimal_approx": "3.63468453288078308105469E-2",
+        "frobenius_radii_squared_exact": "6743060297543129210855607584650029290294228645751829900128162024133198135384020708232525347931904505927904782058124331667303630433029566019654879660497030457796684647616200099844791935261787184538819191080658628391221001496085467044985377463828197382144581145669816700714386642985466779386888031369630701478802994857823434745260895239083606685836342267934005753247039354271792788064509002977776447179255821711521300367475039733122201671852559918258042867581311778837/5054791526742297335205968700565490998521822179115797475721845227525782669291533265889572996476768982743800907103496841016875243491913804441126673816781113841848603565110854103378495176269221592410295984481659141609430389060596345831605166925885227327811099067872288550692005305975554553228650954553370073618960024305342279986560068771512862009103387643820692720771173782077616435875576679088517808510227985196893523984947024520860597379454694560853141247155118771535872",
+        "frobenius_radius_upper_dyadic_768": [
+          "56703983192301263927878246945398193857235069210551425223213396349903724063034851287284986949664841522321548250217205510003286992659212425352587290337739008132258292294260888153469401011195972069152815891562664743292598646971553008",
+          -768
+        ]
+      },
+      "radius_growth_factor_decimal_approx": "4.81713693728233344814952E+12"
+    }
+  ],
+  "ordinary_matrix_comparison": {
+    "method": "V90 index map [0:24] + [64:76] compared with V91 [0:36], two parities, each 36x36; interval endpoints parsed exactly as dyadics. Then each interval is expanded symmetrically by its archived entry_error_upper_dyadic before the compatibility check.",
+    "V90_entry_error_upper_dyadic": [
+      "8244155501239867622193343309142005053388172853996017717844710785840842530906993283430287185986678542269474345886970477439405301220619142774318352435805153",
+      -596
+    ],
+    "V91_entry_error_upper_dyadic": [
+      "1261382858210019190016609490520472511055470977337753910221534973034680663225187331284163066648360702563248644203911675653169010565010735722257888417588289610071891701453175992671983052472779647739252011895552466178074120100349937007",
+      -914
+    ],
+    "compared_entries": 2592,
+    "overlap_before_explicit_GL_error": 1440,
+    "overlap_after_uniform_GL_error_padding": 2592,
+    "all_2592_compatible_after_GL_error": true,
+    "per_parity": [
+      {
+        "parity": 0,
+        "entry_count": 1296,
+        "overlap_before_explicit_GL_error": 720,
+        "overlap_after_uniform_GL_error_padding": 1296,
+        "all_compatible_after_GL_error": true,
+        "first_nonoverlap_after_padding": null
+      },
+      {
+        "parity": 1,
+        "entry_count": 1296,
+        "overlap_before_explicit_GL_error": 720,
+        "overlap_after_uniform_GL_error_padding": 1296,
+        "all_compatible_after_GL_error": true,
+        "first_nonoverlap_after_padding": null
+      }
+    ]
+  },
+  "entry_error_semantics_verified_with_arb": {
+    "V90": {
+      "verified": true,
+      "meaning": "uniform absolute quadrature-error upper bound for each matrix entry",
+      "formula": "2*(2a/pi)*(a/16)^(2q)*weighted_mass/(2q)!, q=GL order",
+      "order": 8,
+      "work_precision_bits": 512,
+      "archived_entry_error_upper_dyadic": [
+        "8244155501239867622193343309142005053388172853996017717844710785840842530906993283430287185986678542269474345886970477439405301220619142774318352435805153",
+        -596
+      ]
+    },
+    "V91": {
+      "verified": true,
+      "meaning": "uniform absolute quadrature-error upper bound for each matrix entry",
+      "formula": "2*(2a/pi)*(a/16)^(2q)*weighted_mass/(2q)!, q=GL order",
+      "order": 12,
+      "work_precision_bits": 768,
+      "archived_entry_error_upper_dyadic": [
+        "1261382858210019190016609490520472511055470977337753910221534973034680663225187331284163066648360702563248644203911675653169010565010735722257888417588289610071891701453175992671983052472779647739252011895552466178074120100349937007",
+        -914
+      ]
+    }
+  },
+  "causal_conclusion": {
+    "ordinary_interval_change_observed": true,
+    "ordinary_change_proves_cause_of_moment_block_radius_growth": false,
+    "amplification_origin_identified": false,
+    "reason": "The ordinary comparison concerns a different block; interval compatibility does not identify which dependent interval operation enlarged the 12x12 moment block. Componentwise moment-source enclosures are absent from V90/V91 outputs."
+  },
+  "heavy_replay_started": false,
+  "precision_policy": {
+    "maximum_final_audit_work_precision_bits": 768,
+    "final_gl_bound_check_bits": {
+      "V90": 512,
+      "V91": 768
+    },
+    "matrix_replay_above_768_bits": false,
+    "discarded_initial_scalar_check_bits": 1536,
+    "discarded_initial_scalar_check_used_in_results": false,
+    "final_results_recomputed_within_cap": true
+  }
+}
