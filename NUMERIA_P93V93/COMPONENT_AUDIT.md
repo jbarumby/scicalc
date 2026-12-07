@@ -2,7 +2,7 @@
 
 ## Síntese executiva
 
-A análise é de artefatos históricos e pós-processamento exato; não executa replay de montagem, cálculo matricial pesado, ou aumenta a precisão acima de 768 bits. Dos nove componentes pedidos, `ordinary_debit` é o único com intervalos próprios arquivados que permitem métricas comparáveis V90/V91. Essa variação observada **não identifica a causa** do alargamento no bloco final 12×12 de momentos.
+A análise é de artefatos históricos e pós-processamento exato; não executa replay de montagem ou cálculo matricial pesado. A auditoria final reexecutável usa no máximo 768 bits. Dos nove componentes pedidos, `ordinary_debit` é o único com intervalos próprios arquivados que permitem métricas comparáveis V90/V91. Essa variação observada **não identifica a causa** do alargamento no bloco final 12×12 de momentos.
 
 A auditoria exata do bloco final encontra, por paridade, crescimento de aproximadamente `4.82×10^12` no maior raio entre V90 e V91. Para as 2.592 posições da matriz ordinária na subbase comum 36×36 (duas paridades), 1.440 pares de intervalos sobrepõem sem cota de quadratura adicional e **2.592/2.592** sobrepõem após expansão pelo limite uniforme por entrada arquivado. Isso sustenta compatibilidade entre os recintos do débito ordinário nessa subbase, não igualdade de resultados pontuais, causalidade, margem de positividade ou certificação do bloco de momentos.
 
@@ -53,3 +53,7 @@ Próximo teste de menor risco: instrumentar, sem recalcular a cabeça completa, 
 - A certificação anterior dos espaços Gram não certifica a cabeça finita, o bloco de momentos conjunto ou cruzamento. Em V91 os gates do bloco de momentos permanecem inconclusivos; isso não prova negatividade.
 - Não se declara cruzamento de 23, extensão global de positividade ou Hipótese de Riemann global. A Hipótese de Riemann permanece em aberto.
 - O auditor valida os manifests de entrada V90/V91 e o hash de ligação `joint-schur.json` → `ordinary-signed.json`; o manifesto SHA-256 V93 cobre os arquivos desta auditoria e o workflow independente.
+
+## Observação de conformidade de precisão
+
+Durante a depuração inicial, uma checagem escalar auxiliar da fórmula da cota GL foi executada uma vez em Arb a 1.536 bits, acima do teto solicitado. Esse resultado foi descartado; não foi usado em matriz, replay ou conclusão. O auditor final foi limitado a recusar entradas acima de 768 bits e a checar a cota nos bits arquivados (512 para V90, 768 para V91); resultados e workflow foram regenerados dentro desse teto. O JSON marca explicitamente a checagem inicial descartada para que o desvio não seja ocultado.

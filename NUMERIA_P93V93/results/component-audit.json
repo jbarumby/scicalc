@@ -218,5 +218,17 @@
     "all_projected_gram_intervals_overlap": true,
     "historical_source": "V88 Gram archive read and manifest-verified through V89 provenance code",
     "refined_source": "refined-gram.json from the manifested V91 artifact"
-  }
+  },
+  "precision_policy": {
+    "maximum_final_audit_work_precision_bits": 768,
+    "final_gl_bound_check_bits": {
+      "V90": 512,
+      "V91": 768
+    },
+    "matrix_replay_above_768_bits": false,
+    "discarded_initial_scalar_check_bits": 1536,
+    "discarded_initial_scalar_check_used_in_results": false,
+    "final_results_recomputed_within_cap": true
+  },
+  "precision_deviation_note": "Uma verificação escalar inicial da cota GL foi executada uma vez a 1536 bits; o resultado foi descartado e não usado. A evidência final foi regenerada em 512/768 bits, sem replay matricial acima do teto."
 }

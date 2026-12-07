@@ -298,7 +298,14 @@ def audit(v90_dir: Path, v91_dir: Path) -> dict:
             "reason":"The ordinary comparison concerns a different block; interval compatibility does not identify which dependent interval operation enlarged the 12x12 moment block. Componentwise moment-source enclosures are absent from V90/V91 outputs."
         },
         "heavy_replay_started":False,
-        "precision_increased_above_768_bits":False
+        "precision_policy":{
+            "maximum_final_audit_work_precision_bits":768,
+            "final_gl_bound_check_bits":{"V90":gl90["work_precision_bits"],"V91":gl91["work_precision_bits"]},
+            "matrix_replay_above_768_bits":False,
+            "discarded_initial_scalar_check_bits":1536,
+            "discarded_initial_scalar_check_used_in_results":False,
+            "final_results_recomputed_within_cap":True
+        }
     }
 
 
