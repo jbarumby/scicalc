@@ -1,0 +1,222 @@
+{
+  "audit": "P93-V93",
+  "status": "auditoria somente de artefatos; falhas reportadas: nenhuma",
+  "components_analyzed": 9,
+  "components_with_isolated_v90_v91_metrics": 1,
+  "amplification_source_identified": false,
+  "quantitative_origin": "A causa do alargamento do bloco final 12x12 de momentos não foi identificada. A auditoria exata encontrou crescimento de aproximadamente 4.82e12 no raio máximo em ambas as paridades. As 2.592 entradas ordinárias da subbase comum são compatíveis apenas após aplicar o limite uniforme GL por entrada; isso não prova causalidade nem explica o alargamento do bloco de momentos.",
+  "components": [
+    {
+      "component_id": "projected_gram",
+      "status": "parcialmente disponível apenas em V91; comparação V90-V91 não isolável",
+      "v90_metrics": "não isolável dos artefatos salvos",
+      "v91_metrics": {
+        "availability": "quatro matrizes projected em refined-gram.json",
+        "error_norm_upper": "não isolável dos artefatos salvos",
+        "frobenius_radius": "sqrt(1170182758315840012036965913/273406340597876490546562778389702670669146178861651554553221325801244124899921990402939147127881728) ≈ 2.068819287033776e-36; soma das meias-larguras ao quadrado sobre as quatro matrizes",
+        "max_interval_radius": "4.220508395833854e-37",
+        "minimum_floor": "≈ 1.599593431599064e-11; menor dos quatro floors, corte 3675, paridade 1",
+        "limitation": "raios resumem quatro setores; não são limite independente de erro de quadratura nem comparáveis com V90"
+      },
+      "limitation": "V91 both_gram_spaces_certified=true, mas finite_head_certified=false, crossing_certified=false e ordinary_debit_full_head_certified=false."
+    },
+    {
+      "component_id": "inverse_cholesky",
+      "status": "não isolável em V90 ou V91",
+      "v90_metrics": "error_norm_upper, frobenius_radius, max_interval_radius e post_congruence_lower_margin não isoláveis",
+      "v91_metrics": "error_norm_upper, frobenius_radius, max_interval_radius e post_congruence_lower_margin não isoláveis",
+      "limitation": "os artefatos agregados não guardam fatores intervalares ou raios atribuíveis à transformação"
+    },
+    {
+      "component_id": "ordinary_debit",
+      "status": "isolado por intervalos do componente em V90 e V91",
+      "v90_metrics": {
+        "availability": "1.536 entradas, 64x12 em cada paridade",
+        "error_norm_upper": "1579298/2^100",
+        "frobenius_radius": "12120708781/2^100",
+        "max_interval_radius": "213437181/158456325028528675187087900672",
+        "post_congruence_lower_margin": "não isolável dos artefatos salvos"
+      },
+      "v91_metrics": {
+        "availability": "576 entradas, 24x12 em cada paridade",
+        "error_norm_upper": "1/2^100",
+        "frobenius_radius": "11057227002543072/2^100",
+        "max_interval_radius": "602740619/302231454903657293676544",
+        "post_congruence_lower_margin": "não isolável dos artefatos salvos"
+      },
+      "comparison": "raio máximo e raio de Frobenius maiores em V91; limite por entrada entry_error_upper_dyadic menor em V91",
+      "limitation": "dimensões distintas; normas agregadas não são escalas invariantes nem margens de positividade. Não foi estabelecida causa da diferença."
+    },
+    {
+      "component_id": "exceptional_direct",
+      "status": "não isolável em V90 ou V91",
+      "v90_metrics": "error_norm_upper, frobenius_radius, max_interval_radius e post_congruence_lower_margin não isoláveis",
+      "v91_metrics": "error_norm_upper, frobenius_radius, max_interval_radius e post_congruence_lower_margin não isoláveis",
+      "limitation": "exceptional.json é V89 e não fornece métricas V90/V91"
+    },
+    {
+      "component_id": "exceptional_localized_correction",
+      "status": "não isolável em V90 ou V91",
+      "v90_metrics": "error_norm_upper, frobenius_radius, max_interval_radius e post_congruence_lower_margin não isoláveis",
+      "v91_metrics": "error_norm_upper, frobenius_radius, max_interval_radius e post_congruence_lower_margin não isoláveis",
+      "limitation": "não há ledger de origem para essa parcela nos artefatos V90/V91; dados V89 não foram transplantados"
+    },
+    {
+      "component_id": "regular_symbol",
+      "status": "não isolável em V90 ou V91",
+      "v90_metrics": "error_norm_upper, frobenius_radius, max_interval_radius e post_congruence_lower_margin não isoláveis",
+      "v91_metrics": "error_norm_upper, frobenius_radius, max_interval_radius e post_congruence_lower_margin não isoláveis",
+      "limitation": "perdas V90/V91 agregadas; low_couplings é artefato V89"
+    },
+    {
+      "component_id": "poles",
+      "status": "não isolável em V90 ou V91",
+      "v90_metrics": "error_norm_upper, frobenius_radius, max_interval_radius e post_congruence_lower_margin não isoláveis",
+      "v91_metrics": {
+        "error_norm_upper": "norma do erro total não isolável; código fornece somente cota de cauda omitida pole_error = 16*sqrt(5)/1200! + 32/(1200!)^2",
+        "frobenius_radius": "não isolável dos artefatos salvos",
+        "max_interval_radius": "não isolável dos artefatos salvos",
+        "post_congruence_lower_margin": "não isolável dos artefatos salvos"
+      },
+      "limitation": "cota de cauda não é erro total nem raio intervalar do componente"
+    },
+    {
+      "component_id": "border",
+      "status": "não isolável em V90 ou V91",
+      "v90_metrics": "error_norm_upper, frobenius_radius, max_interval_radius e post_congruence_lower_margin não isoláveis",
+      "v91_metrics": "error_norm_upper, frobenius_radius, max_interval_radius e post_congruence_lower_margin não isoláveis",
+      "limitation": "vetor de borda e orçamento escalar não são exportados isoladamente nos artefatos históricos"
+    },
+    {
+      "component_id": "exterior_schur",
+      "status": "não isolável em V90 ou V91",
+      "v90_metrics": "error_norm_upper, frobenius_radius, max_interval_radius e post_congruence_lower_margin não isoláveis",
+      "v91_metrics": "error_norm_upper, frobenius_radius, max_interval_radius e post_congruence_lower_margin não isoláveis",
+      "limitation": "dados Schur/gates disponíveis são agregados, sem decomposição por exterior_schur"
+    }
+  ],
+  "global_limitations": [
+    "Em V91, joint_status=inconclusive_moment_block, moment_gate_status=inconclusive_congruence e certified=false; inconclusividade não prova negatividade.",
+    "V91 não certifica cabeça finita nem cruzamento; sucesso operacional não equivale a positividade certificada.",
+    "Campos não isoláveis não significam zero nem falha numérica; métricas agregadas não foram atribuídas a componentes.",
+    "Nenhum replay, reconstrução da cabeça, montagem de Gram ou cálculo matricial pesado foi executado.",
+    "A compatibilidade do débito ordinário após a cota GL não identifica a causa dos raios grandes no bloco final 12x12; faltam intervalos por componente."
+  ],
+  "recommended_next_step": "Instrumentar ledger componentwise apenas para o bloco 12x12 e ambas as paridades, preservando correlações até a congruência; exportar nove fontes antes de testar Q_loc e majorante Loewner direcional. Não ampliar dimensões nem iniciar replay pesado até localizar a origem.",
+  "markdown_path": "/home/ubuntu/scicalc-v92/NUMERIA_P93V93/COMPONENT_AUDIT.md",
+  "json_path": "/home/ubuntu/scicalc-v92/NUMERIA_P93V93/results/component-audit.json",
+  "moment_block_audit": {
+    "result_file": "NUMERIA_P93V93/results/interval-dependency.json",
+    "causal_origin_identified": false,
+    "per_parity": [
+      {
+        "parity": 0,
+        "V90_max_radius_dyadic": [
+          "230865679",
+          -74
+        ],
+        "V90_max_radius_decimal_approx": "1.22219272814522020905587E-14",
+        "V91_max_radius_dyadic": [
+          "1011956875",
+          -34
+        ],
+        "V91_max_radius_decimal_approx": "5.89036426390521228313446E-2",
+        "growth_factor_decimal_approx": "4.81950524517056586830301E+12",
+        "V90_frobenius_radius_upper_dyadic_768": [
+          "20218942576064998685533063958401375313389361774709375340734559484130815590936075734598152349158483711903000193196747141285934336182921483420303307421179116632898468912815790877892708826098392898746886745214945560111039",
+          -768
+        ],
+        "V91_frobenius_radius_upper_dyadic_768": [
+          "91912830982170455009580313661623405304342737631620491321520528814506349714723558039859186009502541932263132401181250803211326614290691077461100712440765810755439393302158313854927124140906824805759762054713119745416058000529762161",
+          -768
+        ]
+      },
+      {
+        "parity": 1,
+        "V90_max_radius_dyadic": [
+          "570108349",
+          -76
+        ],
+        "V90_max_radius_decimal_approx": "7.54532117355864452275596E-15",
+        "V91_max_radius_dyadic": [
+          "4878391",
+          -27
+        ],
+        "V91_max_radius_decimal_approx": "3.63468453288078308105469E-2",
+        "growth_factor_decimal_approx": "4.81713693728233344814952E+12",
+        "V90_frobenius_radius_upper_dyadic_768": [
+          "12173453394244599572427171201274648180263910340185247991509014482436413948413421136129773509984024014630029584215274604916326071912388050694956247214440760449839546340249464233357811387444586284644160220004334586549938",
+          -768
+        ],
+        "V91_frobenius_radius_upper_dyadic_768": [
+          "56703983192301263927878246945398193857235069210551425223213396349903724063034851287284986949664841522321548250217205510003286992659212425352587290337739008132258292294260888153469401011195972069152815891562664743292598646971553008",
+          -768
+        ]
+      }
+    ]
+  },
+  "ordinary_common_subspace_audit": {
+    "method": "V90 index map [0:24] + [64:76] compared with V91 [0:36], two parities, each 36x36; interval endpoints parsed exactly as dyadics. Then each interval is expanded symmetrically by its archived entry_error_upper_dyadic before the compatibility check.",
+    "V90_entry_error_upper_dyadic": [
+      "8244155501239867622193343309142005053388172853996017717844710785840842530906993283430287185986678542269474345886970477439405301220619142774318352435805153",
+      -596
+    ],
+    "V91_entry_error_upper_dyadic": [
+      "1261382858210019190016609490520472511055470977337753910221534973034680663225187331284163066648360702563248644203911675653169010565010735722257888417588289610071891701453175992671983052472779647739252011895552466178074120100349937007",
+      -914
+    ],
+    "compared_entries": 2592,
+    "overlap_before_explicit_GL_error": 1440,
+    "overlap_after_uniform_GL_error_padding": 2592,
+    "all_2592_compatible_after_GL_error": true,
+    "per_parity": [
+      {
+        "parity": 0,
+        "entry_count": 1296,
+        "overlap_before_explicit_GL_error": 720,
+        "overlap_after_uniform_GL_error_padding": 1296,
+        "all_compatible_after_GL_error": true,
+        "first_nonoverlap_after_padding": null
+      },
+      {
+        "parity": 1,
+        "entry_count": 1296,
+        "overlap_before_explicit_GL_error": 720,
+        "overlap_after_uniform_GL_error_padding": 1296,
+        "all_compatible_after_GL_error": true,
+        "first_nonoverlap_after_padding": null
+      }
+    ]
+  },
+  "entry_error_semantics_verified_with_arb": {
+    "V90": {
+      "verified": true,
+      "meaning": "uniform absolute quadrature-error upper bound for each matrix entry",
+      "formula": "2*(2a/pi)*(a/16)^(2q)*weighted_mass/(2q)!, q=GL order",
+      "order": 8,
+      "work_precision_bits": 512,
+      "archived_entry_error_upper_dyadic": [
+        "8244155501239867622193343309142005053388172853996017717844710785840842530906993283430287185986678542269474345886970477439405301220619142774318352435805153",
+        -596
+      ]
+    },
+    "V91": {
+      "verified": true,
+      "meaning": "uniform absolute quadrature-error upper bound for each matrix entry",
+      "formula": "2*(2a/pi)*(a/16)^(2q)*weighted_mass/(2q)!, q=GL order",
+      "order": 12,
+      "work_precision_bits": 768,
+      "archived_entry_error_upper_dyadic": [
+        "1261382858210019190016609490520472511055470977337753910221534973034680663225187331284163066648360702563248644203911675653169010565010735722257888417588289610071891701453175992671983052472779647739252011895552466178074120100349937007",
+        -914
+      ]
+    }
+  },
+  "common_moment_basis_alignment": {
+    "same_exact_source_metadata": true,
+    "entries_compared": 576,
+    "all_projected_gram_intervals_overlap": true,
+    "historical_source": "V88 Gram archive read and manifest-verified through V89 provenance code",
+    "refined_source": "refined-gram.json from the manifested V91 artifact"
+  }
+}

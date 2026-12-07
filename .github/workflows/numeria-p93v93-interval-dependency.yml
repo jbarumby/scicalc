@@ -1,0 +1,66 @@
+name: NUMERIA P93-V.93 interval dependency audit
+
+on:
+  push:
+    branches: [numeria-p93v93-interval-dependency]
+  pull_request:
+    branches: [numeria-p93v92-directional-schur]
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: numeria-p93v93-interval-dependency-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  exact-artifact-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install pinned numerical dependencies
+        run: python -m pip install -r NUMERIA_P93V40/requirements.txt
+      - name: Download immutable V90 artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: v90-signed-joint-schur
+          path: ${{ runner.temp }}/v90-signed-joint-schur
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: 47593952439
+      - name: Download immutable V91 artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: v91-precision-joint
+          path: ${{ runner.temp }}/v91-precision-joint
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: 47595711254
+      - name: Verify V93 SHA-256 manifest
+        run: cd NUMERIA_P93V93 && sha256sum -c SHA256SUMS
+      - name: Run focused tests normally and optimized
+        run: |
+          python -m unittest NUMERIA_P93V93.test_interval_dependency
+          python -O -m unittest NUMERIA_P93V93.test_interval_dependency
+      - name: Recompute exact historical audit and compare checked-in evidence
+        run: |
+          python -m NUMERIA_P93V93.audit_interval_dependency \
+            --v90-dir "$RUNNER_TEMP/v90-signed-joint-schur" \
+            --v91-dir "$RUNNER_TEMP/v91-precision-joint" \
+            --output "$RUNNER_TEMP/interval-dependency.json"
+          cmp NUMERIA_P93V93/results/interval-dependency.json "$RUNNER_TEMP/interval-dependency.json"
+      - name: Recompute under optimized Python
+        run: |
+          python -O -m NUMERIA_P93V93.audit_interval_dependency \
+            --v90-dir "$RUNNER_TEMP/v90-signed-joint-schur" \
+            --v91-dir "$RUNNER_TEMP/v91-precision-joint" \
+            --output "$RUNNER_TEMP/interval-dependency-optimized.json"
+          cmp NUMERIA_P93V93/results/interval-dependency.json "$RUNNER_TEMP/interval-dependency-optimized.json"
