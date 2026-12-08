@@ -1,0 +1,8 @@
+test_authenticated_measure_and_nodal_moments (test_v115.V115MeasureAndTransportTests.test_authenticated_measure_and_nodal_moments) ... ok
+test_projector_transport_and_eta_debit_difference (test_v115.V115MeasureAndTransportTests.test_projector_transport_and_eta_debit_difference) ... ok
+test_residual_gram_must_have_strict_positive_floor (test_v115.V115MeasureAndTransportTests.test_residual_gram_must_have_strict_positive_floor) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 20.685s
+
+OK
