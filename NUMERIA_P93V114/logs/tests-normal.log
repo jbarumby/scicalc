@@ -1,0 +1,9 @@
+test_associated_transformed_head_product (test_v113.V113ResidualTests.test_associated_transformed_head_product) ... ok
+test_certified_residual_bound (test_v113.V113ResidualTests.test_certified_residual_bound) ... ok
+test_inconclusive_if_residual_not_positive (test_v113.V113ResidualTests.test_inconclusive_if_residual_not_positive) ... ok
+test_requires_fixed_exact_dyadic_Y (test_v113.V113ResidualTests.test_requires_fixed_exact_dyadic_Y) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK

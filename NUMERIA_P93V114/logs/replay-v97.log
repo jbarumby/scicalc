@@ -1,0 +1,27 @@
+{
+  "schema": "NUMERIA.P93V114.V97_HEAD_SOURCE_REPLAY.1",
+  "source_joint_sha256": "79305a3f26ce86e22ea7debce0942b078908d32819b4b0d6a875dd914bdc9ec4",
+  "source_prepared_sha256": "1f29c3325414be649e88c8eec36b45cab442a7b1a3124b9163827d99af1e4f82",
+  "source_ordinary_sha256": "da0a3cb31df83652f385f457b1d1b87dab83211b2bd1ec206da152b01f011de5",
+  "precision_bits": 768,
+  "quadrature_recomputed": false,
+  "factorization_performed": false,
+  "parities": [
+    {
+      "parity": 0,
+      "dimension": 612,
+      "entry_positions": 374544,
+      "finite_Arb_intervals": true,
+      "symmetric_interval_overlap": true,
+      "old_GL_debit_preserved": true
+    },
+    {
+      "parity": 1,
+      "dimension": 612,
+      "entry_positions": 374544,
+      "finite_Arb_intervals": true,
+      "symmetric_interval_overlap": true,
+      "old_GL_debit_preserved": true
+    }
+  ]
+}

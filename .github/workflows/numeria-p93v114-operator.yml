@@ -1,0 +1,29 @@
+name: NUMERIA P93 V114 operator and V113 Schur gate
+
+on:
+  push:
+    branches: [numeria-p93v114-operator-audit]
+    paths:
+      - 'NUMERIA_P93V114/**'
+      - '.github/workflows/numeria-p93v114-operator.yml'
+  pull_request:
+    paths:
+      - 'NUMERIA_P93V114/**'
+      - '.github/workflows/numeria-p93v114-operator.yml'
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --upgrade pip python-flint
+      - name: Compile
+        run: python -m py_compile NUMERIA_P93V114/v113.py NUMERIA_P93V114/test_v113.py NUMERIA_P93V114/scripts/replay_v112_baseline.py NUMERIA_P93V114/scripts/replay_v97_head_source.py
+      - name: Arb tests (normal)
+        run: python -m unittest discover -s NUMERIA_P93V114 -p 'test_*.py' -v
+      - name: Arb tests (optimized)
+        run: python -O -m unittest discover -s NUMERIA_P93V114 -p 'test_*.py' -v
