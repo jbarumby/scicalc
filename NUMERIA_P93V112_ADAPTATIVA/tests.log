@@ -1,0 +1,12 @@
+test_duplicate (test_adaptive.Tests.test_duplicate) ... ok
+test_invalid (test_adaptive.Tests.test_invalid) ... ok
+test_nested (test_adaptive.Tests.test_nested) ... ok
+test_residual (test_adaptive.Tests.test_residual) ... ok
+test_target_exact (test_adaptive.Tests.test_target_exact) ... ok
+test_threshold (test_adaptive.Tests.test_threshold) ... ok
+test_woodbury_reduced_inertia (test_adaptive.Tests.test_woodbury_reduced_inertia) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.052s
+
+OK
