@@ -1,13 +1,14 @@
 # NUMERIA P93 — auditoria de pré-requisitos V106–V112
 
-**Status:** auditoria documental e matemática de escopo limitado; nenhum cálculo incremental 800+12 foi executado.
+**Status:** auditoria documental/matemática e validação de um precondicionador reutilizável para a cabeça 600+12; nenhum cálculo incremental 800+12 foi executado.
 
 ## 1. Evidência de referência conferida
 
 - **V97, run 47713210317:** certificado histórico 600+12 nas duas paridades, com 768 bits e matrizes 612×612. O replay V108 usa o resultado final arquivado e certifica novamente o gate nas duas paridades. O hash do `prepared.json.gz` é `1f29c3325414be649e88c8eec36b45cab442a7b1a3124b9163827d99af1e4f82`; `joint.json.gz`: `79305a3f26ce86e22ea7debce0942b078908d32819b4b0d6a875dd914bdc9ec4`; `ordinary.json.gz`: `da0a3cb31df83652f385f457b1d1b87dab83211b2bd1ec206da152b01f011de5`.
 - **V98A, run 47718640394:** o transporte/isometria geométrica até 800 está verificado nas duas paridades, hash `7dfd9ebe1b99c2d25959d05f86027393418db142021b6400e3d9d59c586dc6bb`; o artefato afirma `new_head_assembled: false`. Portanto, não é evidência de positividade da cabeça 800+12.
-- **V108:** recertificação da cabeça arquivada 600+12 em Arb a 768 bits passou nas duas paridades, em Python normal e `python -O`. A envoltória arquivada contém a reconstrução de um único débito [0mGL ordinário; o gate foi aplicado à envoltória arquivada, sem novo débito. Foram preservadas 374.544 posições por paridade e não houve remontagem de quadraturas.
-- **Árvore de trabalho anterior:** os ramos locais de desenvolvimento V93 anteriores permaneceram intocados por esta auditoria. Esta branch, baseada em `main`, contém somente este relatório.
+- **V108:** recertificação da cabeça arquivada 600+12 em Arb a 768 bits passou nas duas paridades, em Python normal e `python -O`. A envoltória arquivada contém a reconstrução de um único débito GL ordinário; o gate foi aplicado à envoltória arquivada, sem novo débito. Foram preservadas 374.544 posições por paridade e não houve remontagem de quadraturas.
+- **Precondicionador V112:** foi gerado uma vez por paridade um `R` triangular superior exato dyádico de 612×612. Após a serialização compacta, a congruência `R* H R` foi novamente certificada em Arb a 768 bits nas duas paridades. O artefato contém pisos estritos positivos e vincula os hashes V97/V108; não contém ganho V112 real.
+- **Árvores de trabalho:** os ramos locais de desenvolvimento V93 e os certificados históricos permaneceram intocados. Esta branch de auditoria, baseada em `main`, contém a derivação Woodbury/Schur, protótipo racional, sete testes e scripts de reprodução; o fator Arb de 42 MB é entregue separadamente.
 
 ## 2. Inventário remoto
 
@@ -46,7 +47,7 @@ precisa de `G \succeq 0`, da identidade de completar quadrados que relaciona `G`
 
 O scan adaptativo V112 de postos 4/8/12/24/48 também não foi executado: a seleção não pode depender de autovalores de midpoint, e não existem ainda os operadores/acoplamentos V109–V111 validados com os quais compararia os minorantes certificados. Seria necessário calcular e certificar os menores limites espectrais para ambas as paridades, com e sem redução excepcional, usando um método de recintos (por exemplo, congruência/Schur certificado), em vez de promover eigenvalues de midpoint a certificados.
 
-Assim, os prefixos 650, 700, 750 e 800 permanecem bloqueados. V98A verifica apenas a geometria do transporte; faltam montagem da nova cabeça, positividade do Gram apropriado, transporte das contribuições localizadas e os gates conjuntos/Schur. Não se executaram cálculos pesados, nem se alterou a largura ou a fonte.
+Assim, os prefixos 650, 700, 750 e 800 permanecem bloqueados. V98A verifica apenas a geometria do transporte; faltam montagem da nova cabeça, positividade do Gram apropriado, transporte das contribuições localizadas e os gates conjuntos/Schur. Não se executaram novas quadraturas ou montagens para 800 modos, nem se alterou a largura ou a fonte; a única etapa matricial nova foi gerar/verificar uma vez o precondicionador 612×612 por paridade.
 
 Para a matriz completa 812×812, os blocos densos novos correspondem a uma matriz cruzada retangular de 612×200 = 122.400 entradas e sua transposta (ou seja, 244.800 posições na matriz completa), mais o bloco novo 200×200 = 40.000; total: 284.800 posições densas novas por paridade. É uma contagem de planejamento, não um cálculo realizado. As 374.544 posições antigas por paridade são preservadas.
 
