@@ -47,10 +47,11 @@ com `c` igual ao centro do bloco. O replay V115 recalcula os momentos como somas
 Para um bloco de comprimento `ℓ`, massa `M` e ordem `N=64`, o limite de produto arquivado é
 
 \[
-\epsilon_{prod}=\frac{2aM}{\pi}\frac{(2a\ell)^{64}}{64!}.
+\epsilon_{prod}=\frac{2aM}{\pi_{LO}}\frac{(2a\ell)^{64}}{64!},
+\qquad 0<\pi_{LO}<\pi.
 \]
 
-Ele decorre de interpolar o kernel de produto em cada bloco e limitar a derivada de ordem 64 pela representação de Gram. A cota de erro do vetor interpolado é propagada separadamente para a direção `U0`. `stable_bounds` converte o erro do átomo e o erro de direção em `ed` e `ec`. O código acrescenta `ed+η⁻¹ec` uma vez ao débito escalar. O fator permanece exatamente `η=1/16`; nenhuma reserva exterior é recalculada nem cobrada uma segunda vez. [1] [5] [6]
+Ele decorre de interpolar o kernel de produto em cada bloco e limitar a derivada de ordem 64 pela representação de Gram. `π_LO` é o limite racional inferior usado no certificado, para arredondar a cota para cima. A cota de erro do vetor interpolado é propagada separadamente para a direção `U0`. `stable_bounds` converte o erro do átomo e o erro de direção em `ed` e `ec`. O código acrescenta `ed+η⁻¹ec` uma vez ao débito escalar. O fator permanece exatamente `η=1/16`; nenhuma reserva exterior é recalculada nem cobrada uma segunda vez. [1] [5] [6] [8]
 
 O argumento nodal-exato dá recintos para as formas e para o operador integral. Ele não prova, sozinho, que os pesos nodais formem um operador positivo nem que o corte do projetor varie de modo aninhado. Essas duas questões têm gates separados.
 
@@ -91,3 +92,4 @@ O caminho V97 também fixa `m=24` e seu preflight rejeita outros cortes. O bloco
 [5]: https://github.com/jbarumby/scicalc/blob/f0be347e9bf33ce37e1e094308253d61df189557/NUMERIA_P93V93A/stable.py "Propagação rigorosa dos erros de interpolação e direção"
 [6]: https://github.com/jbarumby/scicalc/blob/f0be347e9bf33ce37e1e094308253d61df189557/NUMERIA_P93V87/moment_budget.py "Orçamento excepcional e eta fixo igual a um dezesseis avos"
 [7]: https://github.com/jbarumby/scicalc/pull/123 "Infraestrutura V112/V113 e auditoria V114"
+[8]: https://github.com/jbarumby/scicalc/blob/f0be347e9bf33ce37e1e094308253d61df189557/NUMERIA_P93V87/phase.py "Limite racional inferior de pi usado nas cotas"
