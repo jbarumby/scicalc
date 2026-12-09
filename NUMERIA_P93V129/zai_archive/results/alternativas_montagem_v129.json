@@ -1,0 +1,64 @@
+{
+ "A1_reuso_bessel": {
+  "avaliacoes_economizadas": 134284800,
+  "fonte_lote_unico": 499200,
+  "nos_fonte_compartilhados": 384,
+  "razao_economia": "1076/1485",
+  "sequencias_por_no": 1300,
+  "teorema": "T7.1: o nucleo K_Q(s,t) separa as variaveis s (fontes) e t (janela); os 384 nos-fonte sao comuns a todos os paineis",
+  "total_270_com_reuso": 51043200,
+  "total_270_sem_reuso": 185328000
+ },
+ "A2_schur_cabeca_certificada": {
+  "cabeca_reaproveitada": "600 colunas x 50 via piso certificado",
+  "entradas_por_painel_cheio": 33100,
+  "entradas_por_painel_schur": 3100,
+  "razao": "31/331",
+  "teorema": "T7.2 (Schur): se a cabeca precondicionada tem piso certificado e o complemento de Schur e certificado, a forma conjunta e positiva; as 600 colunas Legendre nao sao remontadas por painel"
+ },
+ "A3_eliminacao_estendida": {
+  "alcance_v127": "4/75",
+  "alcance_v127_float": 0.05333333333333334,
+  "alcance_v129_Tstar22": "401/4500",
+  "alcance_v129_Tstar80": "22/225",
+  "banda_0_totalmente_coberta_Tstar22": false,
+  "fator_melhoria_22": "401/240",
+  "float": 0.08911111111111111,
+  "float80": 0.09777777777777778,
+  "paineis_restantes_v127": 271,
+  "paineis_v127": 78,
+  "teorema": "T6.2: r_ext(x) <= 2401*B1(1200,x)/(1 - x/2401) enquanto B1 <= B2 e x < 2401; orcamentos 44*T*r_ext e 22*T*r_ext^2"
+ },
+ "A4_dominacao_nula_por_painel": {
+  "T_limite_correspondente": "795000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000/1567747107964574845403376415905098059221190157420217870999317688741496622992424149099200547",
+  "criterio": "painel pi com a*r_pi <= x* e orcamento carregado 22*T*r_ext^2 < piso => blocos D_pi, B_pi dominados",
+  "teorema": "T7.3 (debito em vez de zero): a omisso de um bloco com norma <= delta degrada o piso em <= delta (Weyl); nunca declarar zero",
+  "x_limite_regime_geometrico_B1": "795/1"
+ },
+ "A5_paridade_banda": {
+  "amostras_simbolo_por_painel": 288,
+  "bandas": 7,
+  "blocos_por_painel_por_paridade": {
+   "B": "612x50",
+   "D": "50x50"
+  },
+  "fator_paridade_nucleo": "(-1)^p no termo (j_s k_t + k_s j_t)/(t+s)",
+  "larguras_bandas": [
+   "500/1",
+   "500/1",
+   "1000/1",
+   "1000/1",
+   "1000/1",
+   "250/1",
+   "250/1"
+  ],
+  "paridades": 2,
+  "teorema": "T7.4: o nucleo K_Q e diagonal em paridade; os lotes trabalham as duas paridades em passos independentes"
+ },
+ "flags": {
+  "RH_certified": false,
+  "crossing_certified": false,
+  "head650_release": false
+ },
+ "schema": "NUMERIA.P93V129.ALTERNATIVAS_MONTAGEM.1"
+}
