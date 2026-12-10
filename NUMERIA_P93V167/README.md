@@ -1,0 +1,13 @@
+# NUMERIA P93–V167 — Band 3 complete
+
+All 24 groups for panels 190–197 (1152 GL144 nodes, both parities) over [2000,2128] computed at 768 fractional bits using unchanged V143 direct assembler. Five time-limited calls preserved completed checkpoints, final batch completed. Batch guard now checks log existence before grep. V166 manifest 30/30 and V143 sources 13/13 verified. Exact lattice interval addition in diag(R,I) coordinates C=R^T B. Normal/-O consolidation byte identical for all three files, eight tests passed each mode.
+
+New max widths C even/odd 2.458006988157748e-122 / 1.6364928878557921e-124; D 2.0105961933766768e-134 / 2.0130825443357672e-134. Accumulated C 6.775700770887966e-79 / 4.701659613659123e-81; D 1.8615156722785684e-133 / 1.8630856697072346e-133. Widths are not total certification errors.
+
+169 assembled, 95 analytic and 6 localized conditional omissions, 79 pending (11376 nodes), 270/349 treated. All 159 panels 190–348 (bands 3–6, [2000,4500]) assembled. Pending bands 1 and 2: 17 and 62. Next panel 189. Omission debit <1e-8 unchanged; beta bridge separate. Final edge/pole/reserve/scalar, candidate comparison, independent integrand replay and Schur gate pending. head650_release=false; RH_certified=false. No new CI or main changes.
+
+Prior ledger 3f13135216af30e857cfa0445f87ad884d7a4dab324098b27497cc6832a6f472; prior sum aedbfc91967c7390aedcd67bb59b32f2874b9ae70b233c9635be185a0d8c050b. New ledger 3fcadfeb68032e1c43c72605a6b705a9776274d986e4564c8cd4309cf0d4a78a; sum 5ed3a258b159c7813b7f1faf0c87b3638951baa560dee28ecdaacddbef17e097; incremental contribution b5d80a4a4eaa2e5ac2bfb112879d50e76254acb96f6ad939fa58c49c7c4ed9c1.
+
+Principal ZIP NUMERIA_P93V167_BANDA3_COMPLETA.zip SHA256 a17b8a4388d023d1ab9099be38231414ac568af97787c4aa1e258211ab690492, 23998972 bytes, 39 manifest entries. Checkpoint volumes 190–192 SHA256 09b99f9beb2f56f3077622ab71acdd8cb852022705a3ada0e98a02ea7b99e750; 193–195 SHA256 bee763a2606f2b543e121907839adb51a239de411edb7dfaff56f97fe78073b1; 196–197 SHA256 39ba9d9ff19dd3fad9cbbb7ecfee2f8302a627030cff3fde352f6e9a5392d94d. All four ZIP CRC and member SHA256 checks passed.
+
+Extract checkpoint volumes under V167; verify each volume manifest separately and preserve principal manifest. Historical V143 and earlier inputs plus V166 sum/ledger required. Run python consolidate167.py --out final and python -O consolidate167.py --out final-O, compare three files, and run test_v167.py in both modes. band3_partial-CD.json.gz contains only incremental V167 contribution; complete band coverage is in cumulative ledger. Hashes authenticate bytes rather than independent mathematical correctness. Full evidence local, report only published. No background execution.
