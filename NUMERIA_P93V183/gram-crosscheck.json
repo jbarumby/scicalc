@@ -1,0 +1,21 @@
+{
+  "arb_bits": 768,
+  "archive_artifact": 16018465470,
+  "archive_run": 47713210317,
+  "archive_source_commit": "f0be347e9bf33ce37e1e094308253d61df189557",
+  "checks": [
+    {
+      "contained_entries": 78,
+      "parity": 0,
+      "positive_pivots": 12
+    },
+    {
+      "contained_entries": 78,
+      "parity": 1,
+      "positive_pivots": 12
+    }
+  ],
+  "gram_sha256": "04ed6e3d3e7c5cc0d7b149da798657372130f13bf0ae9b2770ad03152e22e68a",
+  "v127_panel_sha256": "3ed46bca4b05caa5f3c9c728f4eab64da22d5fb0e3ce8dec0fca6b1b25920670",
+  "v182_matrix_binding_verified": false
+}

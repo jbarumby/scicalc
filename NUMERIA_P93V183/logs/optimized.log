@@ -1,0 +1,31 @@
+test_archived_J_and_provenance (test_assembly.AssemblyChecks.test_archived_J_and_provenance) ... ok
+test_authenticated_v97_loss_and_joint_geometry (test_assembly.AssemblyChecks.test_authenticated_v97_loss_and_joint_geometry) ... ok
+test_edge_is_conditional_and_charged_where_missing (test_assembly.AssemblyChecks.test_edge_is_conditional_and_charged_where_missing) ... ok
+test_metric_rank_reduction (test_assembly.AssemblyChecks.test_metric_rank_reduction) ... ok
+test_scalar_is_added_only_to_trailing_block (test_assembly.AssemblyChecks.test_scalar_is_added_only_to_trailing_block) ... ok
+test_manifest_byte_integrity (test_audit.EvidenceTests.test_manifest_byte_integrity) ... ok
+test_public_ledger (test_audit.EvidenceTests.test_public_ledger) ... ok
+test_reject_ambiguous_paths (test_audit.EvidenceTests.test_reject_ambiguous_paths) ... ok
+test_exact_beta_and_omission_accounting (test_beta.HistoricalBudgetTests.test_exact_beta_and_omission_accounting) ... ok
+test_localized_caps_count_once_and_require_every_node (test_beta.HistoricalBudgetTests.test_localized_caps_count_once_and_require_every_node) ... ok
+test_modified_historical_evidence_rejected (test_beta.HistoricalBudgetTests.test_modified_historical_evidence_rejected) ... ok
+test_overlap_is_not_equality (test_consolidate.ConsolidationTests.test_overlap_is_not_equality) ... ok
+test_rejects_context_or_dtype (test_consolidate.ConsolidationTests.test_rejects_context_or_dtype) ... ok
+test_rejects_duplicate_panel (test_consolidate.ConsolidationTests.test_rejects_duplicate_panel) ... ok
+test_rejects_single_altered_bit (test_consolidate.ConsolidationTests.test_rejects_single_altered_bit) ... ok
+test_signed_big_integer_endpoints (test_consolidate.ConsolidationTests.test_signed_big_integer_endpoints) ... ok
+test_cross_is_primed_exactly_once_for_nondiagonal_R (test_schur.ShiftedSchurTests.test_cross_is_primed_exactly_once_for_nondiagonal_R) ... ok
+test_directed_cholesky_for_non_diagonally_dominant_block (test_schur.ShiftedSchurTests.test_directed_cholesky_for_non_diagonally_dominant_block) ... ok
+test_exact_historical_threshold_and_clipped_multiplier (test_schur.ShiftedSchurTests.test_exact_historical_threshold_and_clipped_multiplier) ... ok
+test_fixed_dyadic_residual_plus_debit (test_schur.ShiftedSchurTests.test_fixed_dyadic_residual_plus_debit) ... ok
+test_invalid_debit_or_inexact_Y_is_rejected (test_schur.ShiftedSchurTests.test_invalid_debit_or_inexact_Y_is_rejected) ... ok
+test_lattice_decoder_orders_endpoints (test_schur.ShiftedSchurTests.test_lattice_decoder_orders_endpoints) ... ok
+test_lattice_input_retains_width_and_enforces_precision_ceiling (test_schur.ShiftedSchurTests.test_lattice_input_retains_width_and_enforces_precision_ceiling) ... ok
+test_metric_cross_shift_is_not_omitted (test_schur.ShiftedSchurTests.test_metric_cross_shift_is_not_omitted) ... ok
+test_reference_difference_uses_already_primed_coordinates (test_schur.ShiftedSchurTests.test_reference_difference_uses_already_primed_coordinates) ... ok
+test_singular_exact_R_is_rejected (test_schur.ShiftedSchurTests.test_singular_exact_R_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.399s
+
+OK
