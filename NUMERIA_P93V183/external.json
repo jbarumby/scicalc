@@ -1,0 +1,126 @@
+[
+  {
+    "id": "v182-principal",
+    "file": "NUMERIA_P93V182_MONTAGEM_DISCRETA_COMPLETA.zip",
+    "sha256": "a1014e7a55be84050e3ebe2519d4bc2a64d13beb729f04ad078f65624553a1c3",
+    "zip": true,
+    "bytes": 24041102,
+    "manifest_count": 30
+  },
+  {
+    "id": "v182-checkpoints-110-112",
+    "file": null,
+    "sha256": "da48ec34930be71c0217fba0fe11f792a87ebf67a6b8547c1d33c8e112476b43",
+    "zip": true
+  },
+  {
+    "id": "v182-checkpoints-113-114",
+    "file": null,
+    "sha256": "d6ac51443239b1d20b1f44cf3f15e68050104bdd60a872c1b845545d9cd42c88",
+    "zip": true
+  },
+  {
+    "id": "v182-ledger",
+    "file": "final/ledger.json",
+    "sha256": "148b35ac6d1dccdec11be264ff794723b957f6d9c783d67aa9014ac42d57050d"
+  },
+  {
+    "id": "v182-sum",
+    "file": "final/sum-CD.json.gz",
+    "sha256": "9195df2f6f447111cb6a128a98a89b8e60833c2b30d64ac137a4056c8bf36f3e"
+  },
+  {
+    "id": "v182-increment",
+    "file": "final/band1_partial-CD.json.gz",
+    "sha256": "e3a3eabe3087973894a4f6cf58feb92ab50154436e210d84af505c25e772095e"
+  },
+  {
+    "id": "v181-principal",
+    "file": "NUMERIA_P93V181_BANDA1_PARCIAL.zip",
+    "sha256": "f668861ed876abd3c18b17da689dd920a86f5907a684b3873f41f6fb71a466fd",
+    "zip": true,
+    "bytes": 24064743,
+    "manifest_count": 36
+  },
+  {
+    "id": "v181-ledger",
+    "file": "V181/final/ledger.json",
+    "sha256": "9cb8bd31dd887b1b2ebc10cf6051b93dd449d63bfb05510f33cd26d1e026b756"
+  },
+  {
+    "id": "v181-sum",
+    "file": "V181/final/sum-CD.json.gz",
+    "sha256": "c7366c8b9c6faab710cdf55b26ff974e02e4b71b8a40778d07a08d6e15418a71"
+  },
+  {
+    "id": "v143-principal",
+    "file": "NUMERIA_P93V143_PAINEIS_FINAIS.zip",
+    "sha256": "a693b5601f2bf46116b94a1866c6f3e8874a4e47093003e6a7ae34b7799c8f08",
+    "zip": true,
+    "manifest_count": 64
+  },
+  {
+    "id": "v143-direct-kernel",
+    "file": "V143/direct.py",
+    "sha256": "b43aa1b4dd11b2fec39a72c54858ca4457b1261b22778463d305799965aa5a47"
+  },
+  {
+    "id": "v141-omissions",
+    "file": "NUMERIA_P93V141_OMISSAO_LOCALIZADA.zip",
+    "sha256": "daaf0d5df9ef7508a24f5fa5932545b4056cd9b0d2ea31c451eaa5aa7687e5b2",
+    "zip": true,
+    "manifest_count": 82
+  },
+  {
+    "id": "v140-localized-103",
+    "file": "V140/localized103.json",
+    "sha256": "3266d71e1c547306b065523b7e6af2887f2573b45ecb7083a3f22686aeff737e"
+  },
+  {
+    "id": "v135-analytic-omissions",
+    "file": "NUMERIA_P93V135_CAuda_RICCATI.zip",
+    "sha256": "10878451e89cc2fc0592d3e4485692166d16b41d7a1b2087399e162ffc20d4ef",
+    "zip": true,
+    "manifest_count": 14
+  },
+  {
+    "id": "v130-beta-bridge",
+    "file": "V130audit/bridge.json",
+    "sha256": "4f1320a3e1d06fe0951ea567a74f63b4d7b4c2e6333c2bcfffe3b82f0f68c01c"
+  },
+  {
+    "id": "v124-raw-symbol",
+    "file": null,
+    "sha256": "e5cbe8683f567a17323869d5b0bee1242637e96c810ea2fc454b1a5adca0e453"
+  },
+  {
+    "id": "v123-gl144",
+    "file": "V123/gl144.json",
+    "sha256": "492462a3d23b48aa0383b8cbdebe26de2a1eb482b15f738b81c8aaf18be18fd5"
+  },
+  {
+    "id": "v122-head-replay",
+    "file": "V122/head-replay.json",
+    "sha256": "952a09ab8f349cdf3eabb712b2551c6fbd20d92f52dfa18e101052d92123ece3"
+  },
+  {
+    "id": "v120-joint-floor",
+    "file": "V120/joint-floor.json",
+    "sha256": "e68ce85d5b376ccc8d03a250ab67fa8af6bbe8161a2c58ce0ba10bb2d0bab33c"
+  },
+  {
+    "id": "v117-loc-budget",
+    "file": "V117/budget.json",
+    "sha256": "0b9e747ba9515a33f24fafd345b65ff6e70e8aa748aaad1e4a14a9cc51f4d868"
+  },
+  {
+    "id": "v116-geometry",
+    "file": "V116/geometry.json",
+    "sha256": "d06551f9852ace7d664244549e08bab5af972821559c7993282f4a7685234c03"
+  },
+  {
+    "id": "v108-dyadic-r",
+    "file": "v108-reusable-congruence.json.gz",
+    "sha256": "b41e9bb20100581d139b8205abb033bb32545bc7cd29e5ac6df976aee6ff10ed"
+  }
+]

@@ -1,0 +1,76 @@
+name: NUMERIA P93 V183 evidence audit
+
+on:
+  push:
+    branches: [numeria-p93v183-consolidation-schur]
+    paths:
+      - 'NUMERIA_P93V183/**'
+      - '.github/workflows/p93v183-audit.yml'
+  pull_request:
+    paths:
+      - 'NUMERIA_P93V183/**'
+      - '.github/workflows/p93v183-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /NUMERIA_P93V1[2-8][0-9]/**
+            /NUMERIA_P93V183/**
+            /.github/workflows/p93v183-audit.yml
+      - uses: actions/checkout@v4
+        with:
+          ref: f0be347e9bf33ce37e1e094308253d61df189557
+          path: historical-v97
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /NUMERIA_P93V*/*.py
+            /NUMERIA_P93V87/moment_budget.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned Arb binding
+        run: python -m pip install 'python-flint==0.9.0' 'numpy==2.3.5' 'scipy==1.17.0'
+      - name: Verify manifests and reproduce public calculations
+        env:
+          PYTHONPATH: ./historical-v97
+        run: |
+          set -o pipefail
+          sha256sum -c NUMERIA_P93V183/SHA256SUMS
+          sha256sum -c NUMERIA_P93V183/SOURCE_SHA256SUMS
+          python -m unittest discover -s NUMERIA_P93V183 -p 'test_*.py' -v 2>&1 | tee "$RUNNER_TEMP/v183-normal.log"
+          python -O -m unittest discover -s NUMERIA_P93V183 -p 'test_*.py' -v 2>&1 | tee "$RUNNER_TEMP/v183-optimized.log"
+          python -m NUMERIA_P93V183.audit --output "$RUNNER_TEMP/audit.json"
+          python -O -m NUMERIA_P93V183.audit --output "$RUNNER_TEMP/audit-O.json"
+          cmp NUMERIA_P93V183/audit.json "$RUNNER_TEMP/audit.json"
+          cmp "$RUNNER_TEMP/audit.json" "$RUNNER_TEMP/audit-O.json"
+          python -m NUMERIA_P93V183.replay --historical-v97 --output "$RUNNER_TEMP/replay.json"
+          python -O -m NUMERIA_P93V183.replay --historical-v97 --output "$RUNNER_TEMP/replay-O.json"
+          cmp NUMERIA_P93V183/replay.json "$RUNNER_TEMP/replay.json"
+          cmp "$RUNNER_TEMP/replay.json" "$RUNNER_TEMP/replay-O.json"
+          python NUMERIA_P93V130/verify_v130_rational.py --beta-json NUMERIA_P93V129/evidence/beta-mpfr-crosscheck.json --output "$RUNNER_TEMP/v130.json" > /dev/null
+          python -O NUMERIA_P93V130/verify_v130_rational.py --beta-json NUMERIA_P93V129/evidence/beta-mpfr-crosscheck.json --output "$RUNNER_TEMP/v130-O.json" > /dev/null
+          cmp NUMERIA_P93V130/v130-rational-results.json "$RUNNER_TEMP/v130.json"
+          cmp "$RUNNER_TEMP/v130.json" "$RUNNER_TEMP/v130-O.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: numeria-v183-public-replay
+          path: |
+            ${{ runner.temp }}/v183-*.log
+            ${{ runner.temp }}/audit*.json
+            ${{ runner.temp }}/replay*.json
+          if-no-files-found: warn
