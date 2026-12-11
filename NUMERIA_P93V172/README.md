@@ -1,0 +1,13 @@
+# NUMERIA P93–V172 — Band 2 panels 165–169
+
+All 15 groups (720 GL144 nodes, both parities) over [1600,1680] assembled with unchanged V143 direct kernel at 768 fractional bits. V171 archive matched published SHA256; manifest 31/31, V132 manifest 16/16 and V143 source list 13/13 verified. Missing historical files in V143, V139, V142, V132 and V133 restored from archived ZIPs. Initial import failed before numerical execution because V133 dependencies were absent; restored them. First batch timed out after eight groups; retry completed seven. Consolidation interrupted once and rerun. Exact lattice addition in diag(R,I) coordinates C=R^T B. Three output files byte-identical in normal and -O; eight tests passed each mode.
+
+New max widths C even/odd 1.7946460890393347e-122 / 1.194494081109677e-124; D 2.0758395214981689e-134 / 2.0775805629954723e-134. Total C 6.775700770887966e-79 / 4.701659613659123e-81; D 2.7269518138889678e-133 / 2.729162133933718e-133. Widths are not total certification errors.
+
+194 assembled, 95 analytic and 6 localized conditional omissions, 54 pending (7776 nodes), 295/349 treated. Band 2 pending 127–164 except 150 (37); band 1 pending 110–126 (17). Bands 3–6 complete. Next panel 164. Omission debit <1e-8 unchanged; beta bridge separate. Final edge/pole/reserve/scalar, candidate comparison, independent integrand replay and Schur gate pending. head650_release=false; RH_certified=false. No new CI or main changes.
+
+Prior ledger 0081aec9ac2177e48e31038ffc6650311e6288d9691ba87d5e5cce204023bcf0; prior sum b99b4087bb05acef35368e9d577f9a49d43bc8d58d4ca72a75d812d7e972bbce. New ledger 1391474640824b88893b958dcc2dbe35bca8afada2f12106839fbe308e03f924; sum 46b2febc339f5a5d8028e5834eecfd0a40dd79848398a06536ca647744c401ff; incremental contribution deb81be5f806576fa84ae56708692ac0ac4c9697c23789f8658f3b0369ba6c4c.
+
+Principal ZIP NUMERIA_P93V172_BANDA2_PARCIAL.zip SHA256 1d7489627c08569556bd0b7ee4af3eedd0183470928be955004d2ca426377a78, 23987626 bytes, 31 manifest entries. Checkpoints 165–167 SHA256 ecaa85293785003a54e98ed420d7f1dfbe5f2fe42f1b32af12466c8eead6feb7; 168–169 SHA256 5c4598d5a259cc0154558c536b460919af031104a6c7ba3dbbe6f81d1d70feba. All three ZIP CRC and member SHA256 checks passed.
+
+Extract both checkpoint volumes under V172; verify individual manifests separately and preserve principal manifest. Historical V143 and earlier inputs plus V171 sum/ledger required. Run python consolidate172.py --out final and python -O consolidate172.py --out final-O; compare three files and run test_v172.py in both modes. Hashes authenticate bytes, not independent mathematical correctness. Full evidence local; only report published. No background execution.
