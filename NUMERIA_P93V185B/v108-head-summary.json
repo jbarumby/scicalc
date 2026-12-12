@@ -1,0 +1,62 @@
+{
+  "GL_debit_reapplied": false,
+  "artifact_bytes": 41993306,
+  "factor_artifact_sha256": "b41e9bb20100581d139b8205abb033bb32545bc7cd29e5ac6df976aee6ff10ed",
+  "gate_source_sha256": "82c6539f964ea313f3effa9feb4b25d3dfc79316cc08b6ae4568072a8f2a906d",
+  "head_scope": "archived 600+12 head_lower_intervals, already includes the unique V97 ordinary GL debit",
+  "parities": [
+    {
+      "absolute_eigenvalue_floor_lower_dyadic": [
+        "1159788966371798625836480552900296133716217877633961114197389509018479821648336123288690662727911693260478983331421845354350214510590725499118893512408974863854414060685666150635325309293417628691536411609567342013187111131639847641",
+        -1140
+      ],
+      "baseline_cache_strategy": "store exact R and certified Gershgorin floor; compute R^T A R Q by associative products for each rank-r RHS, O(n^2 r), not O(n^3) factorization",
+      "baseline_transformed_gershgorin_floor_lower_dyadic": [
+        "1552518092300708935148979488462502555256886017116696611139052037856526938918207319521555461739469616965329856218337181547890745022200693894025133299495052468156221663328021438974765064534650722739559825844822495235604854716659888355",
+        -768
+      ],
+      "dimension": 612,
+      "factor_generated_once_for_future_low_rank_updates": true,
+      "factor_reused_from_v108": false,
+      "factor_storage": "flat row-major upper triangle i<=j; exact dyadic pairs; lower triangle is exactly zero",
+      "parity": 0,
+      "precision_bits": 768,
+      "row_margin_lower_dyadic": [
+        "48516190384397154223405609014453204851777688034896769098095376183016466840764928881290445072172056730223970930743697217112629193856617717989188966646866886372221949437659760281880388804740281458291120307668412737826774941700930467",
+        -763
+      ],
+      "upper_triangular_factor_entries": 187578
+    },
+    {
+      "absolute_eigenvalue_floor_lower_dyadic": [
+        "1082679958447873203235076669401880149420041408168923449575819622861857774081270724669137117367582489288621855423946856864163530241071177125029988839880488927082276083223383832999045633983018198717073425805949574265998528778126122941",
+        -1125
+      ],
+      "baseline_cache_strategy": "store exact R and certified Gershgorin floor; compute R^T A R Q by associative products for each rank-r RHS, O(n^2 r), not O(n^3) factorization",
+      "baseline_transformed_gershgorin_floor_lower_dyadic": [
+        "1552518092300708935148979488462502555256886017116696611139052038026050099110269414831378211646796419790641867402242964105397560221563061652312432384380353134710128977856281961858482040390867836197634365746747737054957638798450159443",
+        -768
+      ],
+      "dimension": 612,
+      "factor_generated_once_for_future_low_rank_updates": true,
+      "factor_reused_from_v108": false,
+      "factor_storage": "flat row-major upper triangle i<=j; exact dyadic pairs; lower triangle is exactly zero",
+      "parity": 1,
+      "precision_bits": 768,
+      "row_margin_lower_dyadic": [
+        "194064761537588616893622436057812819407110752139587076392381504753256262388783663760359844871282072421071446114883761646606510855436224773373581663512358523140546589151665941615681651502121969284420258849317283590297491535695912539",
+        -765
+      ],
+      "upper_triangular_factor_entries": 187578
+    }
+  ],
+  "precision_bits": 768,
+  "quadrature_recomputed": false,
+  "schema": "NUMERIA.P93V112.V108_REUSABLE_CONGRUENCE.1",
+  "source_commit": "f0be347e9bf33ce37e1e094308253d61df189557",
+  "source_joint_sha256": "79305a3f26ce86e22ea7debce0942b078908d32819b4b0d6a875dd914bdc9ec4",
+  "source_ordinary_sha256": "da0a3cb31df83652f385f457b1d1b87dab83211b2bd1ec206da152b01f011de5",
+  "source_prepared_sha256": "1f29c3325414be649e88c8eec36b45cab442a7b1a3124b9163827d99af1e4f82",
+  "source_run": 47713210317,
+  "verification": "R is exact dyadic upper triangular; Arb verifies strict diagonal dominance of R^T H R and a positive absolute floor"
+}
