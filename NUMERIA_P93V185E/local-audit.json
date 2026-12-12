@@ -1,0 +1,49 @@
+{
+  "schema": "NUMERIA.P93V185E.LOCAL_AUDIT.1",
+  "scope": "reexecutado localmente com originais; sem replay integral Arb",
+  "historical_additions_replayed": true,
+  "historical_links_count": 40,
+  "historical_integer_endpoints_checked": 5296000,
+  "checkpoint_payloads_replayed": false,
+  "checkpoint_scope": {
+    "V143": 48,
+    "V182": 15
+  },
+  "V142_exact_entries": 66200,
+  "head_archived_congruence_replayed": true,
+  "R_rounding_error_exact": "0",
+  "GL144_source_binding": true,
+  "local_bessel_pilot": {
+    "panels": [
+      109,
+      110,
+      114,
+      150,
+      332,
+      333,
+      348
+    ],
+    "nodes": 14,
+    "values": 112,
+    "contained": 112,
+    "internal_bits": 8192,
+    "backend": "MPFR directed + finite spherical Hankel polynomial"
+  },
+  "independent_enriched_integrand_replayed": false,
+  "analytic_budget_certified": false,
+  "head_identity_certified": false,
+  "finite_matrix_even_certified": false,
+  "finite_matrix_odd_certified": false,
+  "head650_release": false,
+  "crossing_certified": false,
+  "RH_certified": false,
+  "blockers": [
+    "python-flint==0.9.0 unavailable in local runtime",
+    "raw B from Codex not located locally",
+    "full historical integrand replay and analytic hypotheses not established"
+  ],
+  "conditional_physical_floors_approx": [
+    "3.7827012713866054e-113",
+    "1.1663703411935874e-108"
+  ]
+}
