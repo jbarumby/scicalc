@@ -1,0 +1,3069 @@
+{
+  "baseline_commit": "fff43054783cadbe2b45eeb1b97caea8d4568a3a",
+  "expected_rule_sha256": "492462a3d23b48aa0383b8cbdebe26de2a1eb482b15f738b81c8aaf18be18fd5",
+  "flags": {
+    "GL144_source_binding": false,
+    "RH_certified": false,
+    "analytic_budget_certified": false,
+    "checkpoint_payloads_replayed": false,
+    "crossing_certified": false,
+    "finite_matrix_even_certified": false,
+    "finite_matrix_odd_certified": false,
+    "head650_release": false,
+    "head_identity_certified": false,
+    "historical_additions_replayed": false,
+    "independent_enriched_integrand_replayed": false
+  },
+  "historical_public_sum_links": 39,
+  "methodology_sha256": "3bd42c7ad3e3f86e0f02783a79639639e95fac3fa80bdfda001f3b26cc8ec1ea",
+  "panels": [
+    {
+      "band": 0,
+      "checkpoint": null,
+      "historical_stage": 142,
+      "interval": [
+        "480",
+        "496"
+      ],
+      "panel": 93,
+      "phase": "V142_initial",
+      "source_status": "pending"
+    },
+    {
+      "band": 0,
+      "checkpoint": null,
+      "historical_stage": 142,
+      "interval": [
+        "496",
+        "500"
+      ],
+      "panel": 94,
+      "phase": "V142_initial",
+      "source_status": "pending"
+    },
+    {
+      "band": 1,
+      "checkpoint": null,
+      "historical_stage": 142,
+      "interval": [
+        "500",
+        "512"
+      ],
+      "panel": 95,
+      "phase": "V142_initial",
+      "source_status": "pending"
+    },
+    {
+      "band": 1,
+      "checkpoint": null,
+      "historical_stage": 142,
+      "interval": [
+        "544",
+        "560"
+      ],
+      "panel": 98,
+      "phase": "V142_initial",
+      "source_status": "pending"
+    },
+    {
+      "band": 1,
+      "checkpoint": null,
+      "historical_stage": 142,
+      "interval": [
+        "560",
+        "576"
+      ],
+      "panel": 99,
+      "phase": "V142_initial",
+      "source_status": "pending"
+    },
+    {
+      "band": 1,
+      "checkpoint": null,
+      "historical_stage": 142,
+      "interval": [
+        "576",
+        "592"
+      ],
+      "panel": 100,
+      "phase": "V142_initial",
+      "source_status": "pending"
+    },
+    {
+      "band": 1,
+      "checkpoint": null,
+      "historical_stage": 142,
+      "interval": [
+        "592",
+        "608"
+      ],
+      "panel": 101,
+      "phase": "V142_initial",
+      "source_status": "pending"
+    },
+    {
+      "band": 1,
+      "checkpoint": null,
+      "historical_stage": 142,
+      "interval": [
+        "608",
+        "624"
+      ],
+      "panel": 102,
+      "phase": "V142_initial",
+      "source_status": "pending"
+    },
+    {
+      "band": 1,
+      "checkpoint": null,
+      "historical_stage": 142,
+      "interval": [
+        "720",
+        "736"
+      ],
+      "panel": 109,
+      "phase": "V142_initial",
+      "source_status": "pending"
+    },
+    {
+      "band": 1,
+      "checkpoint": null,
+      "historical_stage": 182,
+      "interval": [
+        "736",
+        "752"
+      ],
+      "panel": 110,
+      "phase": "grouped",
+      "source_status": "reported_compared_V185"
+    },
+    {
+      "band": 1,
+      "checkpoint": null,
+      "historical_stage": 182,
+      "interval": [
+        "752",
+        "768"
+      ],
+      "panel": 111,
+      "phase": "grouped",
+      "source_status": "reported_compared_V185"
+    },
+    {
+      "band": 1,
+      "checkpoint": null,
+      "historical_stage": 182,
+      "interval": [
+        "768",
+        "784"
+      ],
+      "panel": 112,
+      "phase": "grouped",
+      "source_status": "reported_compared_V185"
+    },
+    {
+      "band": 1,
+      "checkpoint": null,
+      "historical_stage": 182,
+      "interval": [
+        "784",
+        "800"
+      ],
+      "panel": 113,
+      "phase": "grouped",
+      "source_status": "reported_compared_V185"
+    },
+    {
+      "band": 1,
+      "checkpoint": null,
+      "historical_stage": 182,
+      "interval": [
+        "800",
+        "816"
+      ],
+      "panel": 114,
+      "phase": "grouped",
+      "source_status": "reported_compared_V185"
+    },
+    {
+      "band": 1,
+      "checkpoint": null,
+      "historical_stage": 181,
+      "interval": [
+        "816",
+        "832"
+      ],
+      "panel": 115,
+      "phase": "grouped",
+      "source_status": "reported_compared_V185"
+    },
+    {
+      "band": 1,
+      "checkpoint": null,
+      "historical_stage": 181,
+      "interval": [
+        "832",
+        "848"
+      ],
+      "panel": 116,
+      "phase": "grouped",
+      "source_status": "reported_compared_V185"
+    },
+    {
+      "band": 1,
+      "checkpoint": null,
+      "historical_stage": 181,
+      "interval": [
+        "848",
+        "864"
+      ],
+      "panel": 117,
+      "phase": "grouped",
+      "source_status": "reported_compared_V185"
+    },
+    {
+      "band": 1,
+      "checkpoint": null,
+      "historical_stage": 181,
+      "interval": [
+        "864",
+        "880"
+      ],
+      "panel": 118,
+      "phase": "grouped",
+      "source_status": "reported_compared_V185"
+    },
+    {
+      "band": 1,
+      "checkpoint": null,
+      "historical_stage": 181,
+      "interval": [
+        "880",
+        "896"
+      ],
+      "panel": 119,
+      "phase": "grouped",
+      "source_status": "reported_compared_V185"
+    },
+    {
+      "band": 1,
+      "checkpoint": null,
+      "historical_stage": 181,
+      "interval": [
+        "896",
+        "912"
+      ],
+      "panel": 120,
+      "phase": "grouped",
+      "source_status": "reported_compared_V185"
+    },
+    {
+      "band": 1,
+      "checkpoint": null,
+      "historical_stage": 181,
+      "interval": [
+        "912",
+        "928"
+      ],
+      "panel": 121,
+      "phase": "grouped",
+      "source_status": "reported_compared_V185"
+    },
+    {
+      "band": 1,
+      "checkpoint": null,
+      "historical_stage": 180,
+      "interval": [
+        "928",
+        "944"
+      ],
+      "panel": 122,
+      "phase": "grouped",
+      "source_status": "reported_compared_V185"
+    },
+    {
+      "band": 1,
+      "checkpoint": null,
+      "historical_stage": 180,
+      "interval": [
+        "944",
+        "960"
+      ],
+      "panel": 123,
+      "phase": "grouped",
+      "source_status": "reported_compared_V185"
+    },
+    {
+      "band": 1,
+      "checkpoint": null,
+      "historical_stage": 180,
+      "interval": [
+        "960",
+        "976"
+      ],
+      "panel": 124,
+      "phase": "grouped",
+      "source_status": "reported_compared_V185"
+    },
+    {
+      "band": 1,
+      "checkpoint": null,
+      "historical_stage": 180,
+      "interval": [
+        "976",
+        "992"
+      ],
+      "panel": 125,
+      "phase": "grouped",
+      "source_status": "reported_compared_V185"
+    },
+    {
+      "band": 1,
+      "checkpoint": null,
+      "historical_stage": 180,
+      "interval": [
+        "992",
+        "1000"
+      ],
+      "panel": 126,
+      "phase": "grouped",
+      "source_status": "reported_compared_V185"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 179,
+      "interval": [
+        "1000",
+        "1008"
+      ],
+      "panel": 127,
+      "phase": "grouped",
+      "source_status": "reported_compared_V185"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 179,
+      "interval": [
+        "1008",
+        "1024"
+      ],
+      "panel": 128,
+      "phase": "grouped",
+      "source_status": "reported_compared_V185"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 179,
+      "interval": [
+        "1024",
+        "1040"
+      ],
+      "panel": 129,
+      "phase": "grouped",
+      "source_status": "reported_compared_V185"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 179,
+      "interval": [
+        "1040",
+        "1056"
+      ],
+      "panel": 130,
+      "phase": "grouped",
+      "source_status": "reported_compared_V185"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 179,
+      "interval": [
+        "1056",
+        "1072"
+      ],
+      "panel": 131,
+      "phase": "grouped",
+      "source_status": "reported_compared_V185"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 179,
+      "interval": [
+        "1072",
+        "1088"
+      ],
+      "panel": 132,
+      "phase": "grouped",
+      "source_status": "reported_compared_V185"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 179,
+      "interval": [
+        "1088",
+        "1104"
+      ],
+      "panel": 133,
+      "phase": "grouped",
+      "source_status": "reported_compared_V185"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 178,
+      "interval": [
+        "1104",
+        "1120"
+      ],
+      "panel": 134,
+      "phase": "grouped",
+      "source_status": "reported_compared_V185"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 178,
+      "interval": [
+        "1120",
+        "1136"
+      ],
+      "panel": 135,
+      "phase": "grouped",
+      "source_status": "reported_compared_V185"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 178,
+      "interval": [
+        "1136",
+        "1152"
+      ],
+      "panel": 136,
+      "phase": "grouped",
+      "source_status": "reported_compared_V185"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 178,
+      "interval": [
+        "1152",
+        "1168"
+      ],
+      "panel": 137,
+      "phase": "grouped",
+      "source_status": "reported_compared_V185"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 178,
+      "interval": [
+        "1168",
+        "1184"
+      ],
+      "panel": 138,
+      "phase": "grouped",
+      "source_status": "reported_compared_V185"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 177,
+      "interval": [
+        "1184",
+        "1200"
+      ],
+      "panel": 139,
+      "phase": "grouped",
+      "source_status": "V185M_CI_raw_B_D_awaiting_comparison"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 177,
+      "interval": [
+        "1200",
+        "1216"
+      ],
+      "panel": 140,
+      "phase": "grouped",
+      "source_status": "V185M_CI_raw_B_D_awaiting_comparison"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 177,
+      "interval": [
+        "1216",
+        "1232"
+      ],
+      "panel": 141,
+      "phase": "grouped",
+      "source_status": "V185M_CI_raw_B_D_awaiting_comparison"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 177,
+      "interval": [
+        "1232",
+        "1248"
+      ],
+      "panel": 142,
+      "phase": "grouped",
+      "source_status": "V185M_CI_raw_B_D_awaiting_comparison"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 177,
+      "interval": [
+        "1248",
+        "1264"
+      ],
+      "panel": 143,
+      "phase": "grouped",
+      "source_status": "V185M_CI_raw_B_D_awaiting_comparison"
+    },
+    {
+      "band": 2,
+      "checkpoint": {
+        "backend": "cylindrical",
+        "bytes": 7080650,
+        "evaluator_revision": "V186-shared-reciprocal-64-blocked-Arb-1",
+        "nodes": 144,
+        "original_C_D_comparison": false,
+        "rule_verified_by_runner": true,
+        "sha256": "ab4687d0c35fd615fcbfc387e6e103f64151d524ed955a7509f92565a544cdd3"
+      },
+      "historical_stage": 176,
+      "interval": [
+        "1264",
+        "1280"
+      ],
+      "panel": 144,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 2,
+      "checkpoint": {
+        "backend": "cylindrical",
+        "bytes": 7080231,
+        "evaluator_revision": "V186-shared-reciprocal-64-blocked-Arb-1",
+        "nodes": 144,
+        "original_C_D_comparison": false,
+        "rule_verified_by_runner": true,
+        "sha256": "7ba7a287c779ffec350fc65a45b5bfdb0b3e4e0535b2524626775180b582efaa"
+      },
+      "historical_stage": 176,
+      "interval": [
+        "1280",
+        "1296"
+      ],
+      "panel": 145,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 176,
+      "interval": [
+        "1296",
+        "1312"
+      ],
+      "panel": 146,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 176,
+      "interval": [
+        "1312",
+        "1328"
+      ],
+      "panel": 147,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 176,
+      "interval": [
+        "1328",
+        "1344"
+      ],
+      "panel": 148,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 175,
+      "interval": [
+        "1344",
+        "1360"
+      ],
+      "panel": 149,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 142,
+      "interval": [
+        "1360",
+        "1376"
+      ],
+      "panel": 150,
+      "phase": "V142_initial",
+      "source_status": "pending"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 175,
+      "interval": [
+        "1376",
+        "1392"
+      ],
+      "panel": 151,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 175,
+      "interval": [
+        "1392",
+        "1408"
+      ],
+      "panel": 152,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 175,
+      "interval": [
+        "1408",
+        "1424"
+      ],
+      "panel": 153,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 175,
+      "interval": [
+        "1424",
+        "1440"
+      ],
+      "panel": 154,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 174,
+      "interval": [
+        "1440",
+        "1456"
+      ],
+      "panel": 155,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 174,
+      "interval": [
+        "1456",
+        "1472"
+      ],
+      "panel": 156,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 174,
+      "interval": [
+        "1472",
+        "1488"
+      ],
+      "panel": 157,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 174,
+      "interval": [
+        "1488",
+        "1504"
+      ],
+      "panel": 158,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 174,
+      "interval": [
+        "1504",
+        "1520"
+      ],
+      "panel": 159,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 173,
+      "interval": [
+        "1520",
+        "1536"
+      ],
+      "panel": 160,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 173,
+      "interval": [
+        "1536",
+        "1552"
+      ],
+      "panel": 161,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 173,
+      "interval": [
+        "1552",
+        "1568"
+      ],
+      "panel": 162,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 173,
+      "interval": [
+        "1568",
+        "1584"
+      ],
+      "panel": 163,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 173,
+      "interval": [
+        "1584",
+        "1600"
+      ],
+      "panel": 164,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 172,
+      "interval": [
+        "1600",
+        "1616"
+      ],
+      "panel": 165,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 172,
+      "interval": [
+        "1616",
+        "1632"
+      ],
+      "panel": 166,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 172,
+      "interval": [
+        "1632",
+        "1648"
+      ],
+      "panel": 167,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 172,
+      "interval": [
+        "1648",
+        "1664"
+      ],
+      "panel": 168,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 172,
+      "interval": [
+        "1664",
+        "1680"
+      ],
+      "panel": 169,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 171,
+      "interval": [
+        "1680",
+        "1696"
+      ],
+      "panel": 170,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 171,
+      "interval": [
+        "1696",
+        "1712"
+      ],
+      "panel": 171,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 171,
+      "interval": [
+        "1712",
+        "1728"
+      ],
+      "panel": 172,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 171,
+      "interval": [
+        "1728",
+        "1744"
+      ],
+      "panel": 173,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 171,
+      "interval": [
+        "1744",
+        "1760"
+      ],
+      "panel": 174,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 170,
+      "interval": [
+        "1760",
+        "1776"
+      ],
+      "panel": 175,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 170,
+      "interval": [
+        "1776",
+        "1792"
+      ],
+      "panel": 176,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 170,
+      "interval": [
+        "1792",
+        "1808"
+      ],
+      "panel": 177,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 170,
+      "interval": [
+        "1808",
+        "1824"
+      ],
+      "panel": 178,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 170,
+      "interval": [
+        "1824",
+        "1840"
+      ],
+      "panel": 179,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 169,
+      "interval": [
+        "1840",
+        "1856"
+      ],
+      "panel": 180,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 169,
+      "interval": [
+        "1856",
+        "1872"
+      ],
+      "panel": 181,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 169,
+      "interval": [
+        "1872",
+        "1888"
+      ],
+      "panel": 182,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 169,
+      "interval": [
+        "1888",
+        "1904"
+      ],
+      "panel": 183,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 169,
+      "interval": [
+        "1904",
+        "1920"
+      ],
+      "panel": 184,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 168,
+      "interval": [
+        "1920",
+        "1936"
+      ],
+      "panel": 185,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 168,
+      "interval": [
+        "1936",
+        "1952"
+      ],
+      "panel": 186,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 168,
+      "interval": [
+        "1952",
+        "1968"
+      ],
+      "panel": 187,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 168,
+      "interval": [
+        "1968",
+        "1984"
+      ],
+      "panel": 188,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 2,
+      "checkpoint": null,
+      "historical_stage": 168,
+      "interval": [
+        "1984",
+        "2000"
+      ],
+      "panel": 189,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 167,
+      "interval": [
+        "2000",
+        "2016"
+      ],
+      "panel": 190,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 167,
+      "interval": [
+        "2016",
+        "2032"
+      ],
+      "panel": 191,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 167,
+      "interval": [
+        "2032",
+        "2048"
+      ],
+      "panel": 192,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 167,
+      "interval": [
+        "2048",
+        "2064"
+      ],
+      "panel": 193,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 167,
+      "interval": [
+        "2064",
+        "2080"
+      ],
+      "panel": 194,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 167,
+      "interval": [
+        "2080",
+        "2096"
+      ],
+      "panel": 195,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 167,
+      "interval": [
+        "2096",
+        "2112"
+      ],
+      "panel": 196,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 167,
+      "interval": [
+        "2112",
+        "2128"
+      ],
+      "panel": 197,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 166,
+      "interval": [
+        "2128",
+        "2144"
+      ],
+      "panel": 198,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 166,
+      "interval": [
+        "2144",
+        "2160"
+      ],
+      "panel": 199,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 166,
+      "interval": [
+        "2160",
+        "2176"
+      ],
+      "panel": 200,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 166,
+      "interval": [
+        "2176",
+        "2192"
+      ],
+      "panel": 201,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 166,
+      "interval": [
+        "2192",
+        "2208"
+      ],
+      "panel": 202,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 165,
+      "interval": [
+        "2208",
+        "2224"
+      ],
+      "panel": 203,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 165,
+      "interval": [
+        "2224",
+        "2240"
+      ],
+      "panel": 204,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 165,
+      "interval": [
+        "2240",
+        "2256"
+      ],
+      "panel": 205,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 165,
+      "interval": [
+        "2256",
+        "2272"
+      ],
+      "panel": 206,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 165,
+      "interval": [
+        "2272",
+        "2288"
+      ],
+      "panel": 207,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 164,
+      "interval": [
+        "2288",
+        "2304"
+      ],
+      "panel": 208,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 164,
+      "interval": [
+        "2304",
+        "2320"
+      ],
+      "panel": 209,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 164,
+      "interval": [
+        "2320",
+        "2336"
+      ],
+      "panel": 210,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 164,
+      "interval": [
+        "2336",
+        "2352"
+      ],
+      "panel": 211,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 164,
+      "interval": [
+        "2352",
+        "2368"
+      ],
+      "panel": 212,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 163,
+      "interval": [
+        "2368",
+        "2384"
+      ],
+      "panel": 213,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 163,
+      "interval": [
+        "2384",
+        "2400"
+      ],
+      "panel": 214,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 163,
+      "interval": [
+        "2400",
+        "2416"
+      ],
+      "panel": 215,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 163,
+      "interval": [
+        "2416",
+        "2432"
+      ],
+      "panel": 216,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 163,
+      "interval": [
+        "2432",
+        "2448"
+      ],
+      "panel": 217,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 162,
+      "interval": [
+        "2448",
+        "2464"
+      ],
+      "panel": 218,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 162,
+      "interval": [
+        "2464",
+        "2480"
+      ],
+      "panel": 219,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 162,
+      "interval": [
+        "2480",
+        "2496"
+      ],
+      "panel": 220,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 162,
+      "interval": [
+        "2496",
+        "2512"
+      ],
+      "panel": 221,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 162,
+      "interval": [
+        "2512",
+        "2528"
+      ],
+      "panel": 222,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 161,
+      "interval": [
+        "2528",
+        "2544"
+      ],
+      "panel": 223,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 161,
+      "interval": [
+        "2544",
+        "2560"
+      ],
+      "panel": 224,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 161,
+      "interval": [
+        "2560",
+        "2576"
+      ],
+      "panel": 225,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 161,
+      "interval": [
+        "2576",
+        "2592"
+      ],
+      "panel": 226,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 161,
+      "interval": [
+        "2592",
+        "2608"
+      ],
+      "panel": 227,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 160,
+      "interval": [
+        "2608",
+        "2624"
+      ],
+      "panel": 228,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 160,
+      "interval": [
+        "2624",
+        "2640"
+      ],
+      "panel": 229,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 160,
+      "interval": [
+        "2640",
+        "2656"
+      ],
+      "panel": 230,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 160,
+      "interval": [
+        "2656",
+        "2672"
+      ],
+      "panel": 231,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 160,
+      "interval": [
+        "2672",
+        "2688"
+      ],
+      "panel": 232,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 159,
+      "interval": [
+        "2688",
+        "2704"
+      ],
+      "panel": 233,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 159,
+      "interval": [
+        "2704",
+        "2720"
+      ],
+      "panel": 234,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 159,
+      "interval": [
+        "2720",
+        "2736"
+      ],
+      "panel": 235,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 159,
+      "interval": [
+        "2736",
+        "2752"
+      ],
+      "panel": 236,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 159,
+      "interval": [
+        "2752",
+        "2768"
+      ],
+      "panel": 237,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 158,
+      "interval": [
+        "2768",
+        "2784"
+      ],
+      "panel": 238,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 158,
+      "interval": [
+        "2784",
+        "2800"
+      ],
+      "panel": 239,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 158,
+      "interval": [
+        "2800",
+        "2816"
+      ],
+      "panel": 240,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 158,
+      "interval": [
+        "2816",
+        "2832"
+      ],
+      "panel": 241,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 158,
+      "interval": [
+        "2832",
+        "2848"
+      ],
+      "panel": 242,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 157,
+      "interval": [
+        "2848",
+        "2864"
+      ],
+      "panel": 243,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 157,
+      "interval": [
+        "2864",
+        "2880"
+      ],
+      "panel": 244,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 157,
+      "interval": [
+        "2880",
+        "2896"
+      ],
+      "panel": 245,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 157,
+      "interval": [
+        "2896",
+        "2912"
+      ],
+      "panel": 246,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 157,
+      "interval": [
+        "2912",
+        "2928"
+      ],
+      "panel": 247,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 156,
+      "interval": [
+        "2928",
+        "2944"
+      ],
+      "panel": 248,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 156,
+      "interval": [
+        "2944",
+        "2960"
+      ],
+      "panel": 249,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 156,
+      "interval": [
+        "2960",
+        "2976"
+      ],
+      "panel": 250,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 156,
+      "interval": [
+        "2976",
+        "2992"
+      ],
+      "panel": 251,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 3,
+      "checkpoint": null,
+      "historical_stage": 156,
+      "interval": [
+        "2992",
+        "3000"
+      ],
+      "panel": 252,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 155,
+      "interval": [
+        "3000",
+        "3008"
+      ],
+      "panel": 253,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 155,
+      "interval": [
+        "3008",
+        "3024"
+      ],
+      "panel": 254,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 155,
+      "interval": [
+        "3024",
+        "3040"
+      ],
+      "panel": 255,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 155,
+      "interval": [
+        "3040",
+        "3056"
+      ],
+      "panel": 256,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 155,
+      "interval": [
+        "3056",
+        "3072"
+      ],
+      "panel": 257,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 155,
+      "interval": [
+        "3072",
+        "3088"
+      ],
+      "panel": 258,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 155,
+      "interval": [
+        "3088",
+        "3104"
+      ],
+      "panel": 259,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 155,
+      "interval": [
+        "3104",
+        "3120"
+      ],
+      "panel": 260,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 155,
+      "interval": [
+        "3120",
+        "3136"
+      ],
+      "panel": 261,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 154,
+      "interval": [
+        "3136",
+        "3152"
+      ],
+      "panel": 262,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 154,
+      "interval": [
+        "3152",
+        "3168"
+      ],
+      "panel": 263,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 154,
+      "interval": [
+        "3168",
+        "3184"
+      ],
+      "panel": 264,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 154,
+      "interval": [
+        "3184",
+        "3200"
+      ],
+      "panel": 265,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 154,
+      "interval": [
+        "3200",
+        "3216"
+      ],
+      "panel": 266,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 153,
+      "interval": [
+        "3216",
+        "3232"
+      ],
+      "panel": 267,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 153,
+      "interval": [
+        "3232",
+        "3248"
+      ],
+      "panel": 268,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 153,
+      "interval": [
+        "3248",
+        "3264"
+      ],
+      "panel": 269,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 153,
+      "interval": [
+        "3264",
+        "3280"
+      ],
+      "panel": 270,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 153,
+      "interval": [
+        "3280",
+        "3296"
+      ],
+      "panel": 271,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 152,
+      "interval": [
+        "3296",
+        "3312"
+      ],
+      "panel": 272,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 152,
+      "interval": [
+        "3312",
+        "3328"
+      ],
+      "panel": 273,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 152,
+      "interval": [
+        "3328",
+        "3344"
+      ],
+      "panel": 274,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 152,
+      "interval": [
+        "3344",
+        "3360"
+      ],
+      "panel": 275,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 152,
+      "interval": [
+        "3360",
+        "3376"
+      ],
+      "panel": 276,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 151,
+      "interval": [
+        "3376",
+        "3392"
+      ],
+      "panel": 277,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 151,
+      "interval": [
+        "3392",
+        "3408"
+      ],
+      "panel": 278,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 151,
+      "interval": [
+        "3408",
+        "3424"
+      ],
+      "panel": 279,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 151,
+      "interval": [
+        "3424",
+        "3440"
+      ],
+      "panel": 280,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 151,
+      "interval": [
+        "3440",
+        "3456"
+      ],
+      "panel": 281,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 150,
+      "interval": [
+        "3456",
+        "3472"
+      ],
+      "panel": 282,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 150,
+      "interval": [
+        "3472",
+        "3488"
+      ],
+      "panel": 283,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 150,
+      "interval": [
+        "3488",
+        "3504"
+      ],
+      "panel": 284,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 150,
+      "interval": [
+        "3504",
+        "3520"
+      ],
+      "panel": 285,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 150,
+      "interval": [
+        "3520",
+        "3536"
+      ],
+      "panel": 286,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 149,
+      "interval": [
+        "3536",
+        "3552"
+      ],
+      "panel": 287,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 149,
+      "interval": [
+        "3552",
+        "3568"
+      ],
+      "panel": 288,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 149,
+      "interval": [
+        "3568",
+        "3584"
+      ],
+      "panel": 289,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 149,
+      "interval": [
+        "3584",
+        "3600"
+      ],
+      "panel": 290,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 149,
+      "interval": [
+        "3600",
+        "3616"
+      ],
+      "panel": 291,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 148,
+      "interval": [
+        "3616",
+        "3632"
+      ],
+      "panel": 292,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 148,
+      "interval": [
+        "3632",
+        "3648"
+      ],
+      "panel": 293,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 148,
+      "interval": [
+        "3648",
+        "3664"
+      ],
+      "panel": 294,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 148,
+      "interval": [
+        "3664",
+        "3680"
+      ],
+      "panel": 295,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 148,
+      "interval": [
+        "3680",
+        "3696"
+      ],
+      "panel": 296,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 147,
+      "interval": [
+        "3696",
+        "3712"
+      ],
+      "panel": 297,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 147,
+      "interval": [
+        "3712",
+        "3728"
+      ],
+      "panel": 298,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 147,
+      "interval": [
+        "3728",
+        "3744"
+      ],
+      "panel": 299,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 147,
+      "interval": [
+        "3744",
+        "3760"
+      ],
+      "panel": 300,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 147,
+      "interval": [
+        "3760",
+        "3776"
+      ],
+      "panel": 301,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 146,
+      "interval": [
+        "3776",
+        "3792"
+      ],
+      "panel": 302,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 146,
+      "interval": [
+        "3792",
+        "3808"
+      ],
+      "panel": 303,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 146,
+      "interval": [
+        "3808",
+        "3824"
+      ],
+      "panel": 304,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 146,
+      "interval": [
+        "3824",
+        "3840"
+      ],
+      "panel": 305,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 146,
+      "interval": [
+        "3840",
+        "3856"
+      ],
+      "panel": 306,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 145,
+      "interval": [
+        "3856",
+        "3872"
+      ],
+      "panel": 307,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 145,
+      "interval": [
+        "3872",
+        "3888"
+      ],
+      "panel": 308,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 145,
+      "interval": [
+        "3888",
+        "3904"
+      ],
+      "panel": 309,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 145,
+      "interval": [
+        "3904",
+        "3920"
+      ],
+      "panel": 310,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 145,
+      "interval": [
+        "3920",
+        "3936"
+      ],
+      "panel": 311,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 145,
+      "interval": [
+        "3936",
+        "3952"
+      ],
+      "panel": 312,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 145,
+      "interval": [
+        "3952",
+        "3968"
+      ],
+      "panel": 313,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 145,
+      "interval": [
+        "3968",
+        "3984"
+      ],
+      "panel": 314,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 4,
+      "checkpoint": null,
+      "historical_stage": 145,
+      "interval": [
+        "3984",
+        "4000"
+      ],
+      "panel": 315,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 5,
+      "checkpoint": null,
+      "historical_stage": 144,
+      "interval": [
+        "4000",
+        "4016"
+      ],
+      "panel": 316,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 5,
+      "checkpoint": null,
+      "historical_stage": 144,
+      "interval": [
+        "4016",
+        "4032"
+      ],
+      "panel": 317,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 5,
+      "checkpoint": null,
+      "historical_stage": 144,
+      "interval": [
+        "4032",
+        "4048"
+      ],
+      "panel": 318,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 5,
+      "checkpoint": null,
+      "historical_stage": 144,
+      "interval": [
+        "4048",
+        "4064"
+      ],
+      "panel": 319,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 5,
+      "checkpoint": null,
+      "historical_stage": 144,
+      "interval": [
+        "4064",
+        "4080"
+      ],
+      "panel": 320,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 5,
+      "checkpoint": null,
+      "historical_stage": 144,
+      "interval": [
+        "4080",
+        "4096"
+      ],
+      "panel": 321,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 5,
+      "checkpoint": null,
+      "historical_stage": 144,
+      "interval": [
+        "4096",
+        "4112"
+      ],
+      "panel": 322,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 5,
+      "checkpoint": null,
+      "historical_stage": 144,
+      "interval": [
+        "4112",
+        "4128"
+      ],
+      "panel": 323,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 5,
+      "checkpoint": null,
+      "historical_stage": 144,
+      "interval": [
+        "4128",
+        "4144"
+      ],
+      "panel": 324,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 5,
+      "checkpoint": null,
+      "historical_stage": 144,
+      "interval": [
+        "4144",
+        "4160"
+      ],
+      "panel": 325,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 5,
+      "checkpoint": null,
+      "historical_stage": 144,
+      "interval": [
+        "4160",
+        "4176"
+      ],
+      "panel": 326,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 5,
+      "checkpoint": null,
+      "historical_stage": 144,
+      "interval": [
+        "4176",
+        "4192"
+      ],
+      "panel": 327,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 5,
+      "checkpoint": null,
+      "historical_stage": 144,
+      "interval": [
+        "4192",
+        "4208"
+      ],
+      "panel": 328,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 5,
+      "checkpoint": null,
+      "historical_stage": 144,
+      "interval": [
+        "4208",
+        "4224"
+      ],
+      "panel": 329,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 5,
+      "checkpoint": null,
+      "historical_stage": 144,
+      "interval": [
+        "4224",
+        "4240"
+      ],
+      "panel": 330,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 5,
+      "checkpoint": null,
+      "historical_stage": 144,
+      "interval": [
+        "4240",
+        "4250"
+      ],
+      "panel": 331,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 6,
+      "checkpoint": null,
+      "historical_stage": 142,
+      "interval": [
+        "4250",
+        "4256"
+      ],
+      "panel": 332,
+      "phase": "V142_initial",
+      "source_status": "pending"
+    },
+    {
+      "band": 6,
+      "checkpoint": null,
+      "historical_stage": 143,
+      "interval": [
+        "4256",
+        "4272"
+      ],
+      "panel": 333,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 6,
+      "checkpoint": null,
+      "historical_stage": 143,
+      "interval": [
+        "4272",
+        "4288"
+      ],
+      "panel": 334,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 6,
+      "checkpoint": null,
+      "historical_stage": 143,
+      "interval": [
+        "4288",
+        "4304"
+      ],
+      "panel": 335,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 6,
+      "checkpoint": null,
+      "historical_stage": 143,
+      "interval": [
+        "4304",
+        "4320"
+      ],
+      "panel": 336,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 6,
+      "checkpoint": null,
+      "historical_stage": 143,
+      "interval": [
+        "4320",
+        "4336"
+      ],
+      "panel": 337,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 6,
+      "checkpoint": null,
+      "historical_stage": 143,
+      "interval": [
+        "4336",
+        "4352"
+      ],
+      "panel": 338,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 6,
+      "checkpoint": null,
+      "historical_stage": 143,
+      "interval": [
+        "4352",
+        "4368"
+      ],
+      "panel": 339,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 6,
+      "checkpoint": null,
+      "historical_stage": 143,
+      "interval": [
+        "4368",
+        "4384"
+      ],
+      "panel": 340,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 6,
+      "checkpoint": null,
+      "historical_stage": 143,
+      "interval": [
+        "4384",
+        "4400"
+      ],
+      "panel": 341,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 6,
+      "checkpoint": null,
+      "historical_stage": 143,
+      "interval": [
+        "4400",
+        "4416"
+      ],
+      "panel": 342,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 6,
+      "checkpoint": null,
+      "historical_stage": 143,
+      "interval": [
+        "4416",
+        "4432"
+      ],
+      "panel": 343,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 6,
+      "checkpoint": null,
+      "historical_stage": 143,
+      "interval": [
+        "4432",
+        "4448"
+      ],
+      "panel": 344,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 6,
+      "checkpoint": null,
+      "historical_stage": 143,
+      "interval": [
+        "4448",
+        "4464"
+      ],
+      "panel": 345,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 6,
+      "checkpoint": null,
+      "historical_stage": 143,
+      "interval": [
+        "4464",
+        "4480"
+      ],
+      "panel": 346,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 6,
+      "checkpoint": null,
+      "historical_stage": 143,
+      "interval": [
+        "4480",
+        "4496"
+      ],
+      "panel": 347,
+      "phase": "grouped",
+      "source_status": "pending"
+    },
+    {
+      "band": 6,
+      "checkpoint": null,
+      "historical_stage": 143,
+      "interval": [
+        "4496",
+        "4500"
+      ],
+      "panel": 348,
+      "phase": "grouped",
+      "source_status": "pending"
+    }
+  ],
+  "pending_unassigned_panels": 212,
+  "prior_raw_B_D_run": {
+    "commit": "8834958681a3b2769c0e7f650b65e7fbe24c2c2a",
+    "conclusion": "success",
+    "panels": [
+      {
+        "artifact_id": 16637542433,
+        "bytes": 10002733,
+        "panel": 139,
+        "transport_sha256": "1cf3e7dd1959cd96f7630d46e57e24492b8a2cabd0a3542e16a32e80899e6037"
+      },
+      {
+        "artifact_id": 16636394811,
+        "bytes": 10002045,
+        "panel": 140,
+        "transport_sha256": "96c45e300f45d20be5cc1cb6cd71b28745bf57b1462b113ef377b91bf4a8304a"
+      },
+      {
+        "artifact_id": 16637735591,
+        "bytes": 10004429,
+        "panel": 141,
+        "transport_sha256": "3d8523382d93dffc2b8fbb0684dc351586eccbde2365917c609b2aeb74592fba"
+      },
+      {
+        "artifact_id": 16637472925,
+        "bytes": 10002144,
+        "panel": 142,
+        "transport_sha256": "00591cdae9388b4e60e862cc97ef5eaee759eceb4d141019feb23879fadc10e4"
+      },
+      {
+        "artifact_id": 16637792159,
+        "bytes": 10004453,
+        "panel": 143,
+        "transport_sha256": "51d135048999b3a5d6f7a4bf67254fadfc73160e5943002e9935e2d9c4da566d"
+      }
+    ],
+    "run": 49022361997,
+    "scope": "official Actions artifact metadata; C/D comparison and transport-byte verification pending"
+  },
+  "reference_report_sha256": {
+    "V185H": "8682fa45e5377271b2a13b02da2ae2b24e9bf08e7d991f318e80fa49c43f4a44",
+    "V185I": "e6d7478b5b37245bcbf83b9b7aa0d4a2496960652ef8708cbf2be5c4ae3c07c7",
+    "V185K": "c6a14a8c9bad3fad79b67b6500403a3f421eabf11fa96bf1837948d27a566bc9",
+    "V185L": "f480cc38a68de3490042f6a0dc7556ead6720eb07b7cd09e781a0863dc7316a4",
+    "V185M": "c28e564d4e209fd3cdbe92b141d24a4406bae956ca2ce8c093dcd7584cb596c4"
+  },
+  "schema": "NUMERIA.P93V186.PANELS.1",
+  "v185_reported_history": {
+    "compared_GL_nodes": 4176,
+    "compared_panels": 29,
+    "historical_additions": 40,
+    "replayed_group_payloads": 150
+  },
+  "v186_new_C_D_comparisons": 0,
+  "v186_new_raw_B_D_GL_nodes": 288,
+  "v186_new_raw_B_D_panels": 2
+}

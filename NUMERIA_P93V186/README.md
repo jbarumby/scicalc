@@ -1,10 +1,10 @@
 # NUMERIA P93–V186 — Replay automatizado
 
-A V186 parte de **fff43054783cadbe2b45eeb1b97caea8d4568a3a**, ponta publicada da V185-M. O [CI V185-M](https://github.com/jbarumby/scicalc/actions/runs/49022361997) terminou com cinco artefatos B/D para 139–143. A [referência do CI](v185m-ci.json) guarda os IDs e os hashes de transporte publicados. Esses painéis aguardam cotejo com o C/D original e ficam fora do plano de novas avaliações.
+A V186 parte de **fff43054783cadbe2b45eeb1b97caea8d4568a3a**, ponta publicada da V185-M. O CI V185-M terminou com cinco artefatos B/D para 139–143. A auditoria autenticou os cinco ZIPs, os hashes internos de checkpoints e os 331.000 recintos brutos. Esses painéis aguardam cotejo com o C/D original e ficam fora do plano de novas avaliações. [CI V185-M](https://github.com/jbarumby/scicalc/actions/runs/49022361997) · [Auditoria dos artefatos](v185m-byte-audit.json)
 
 O [ledger de painéis](panels.json) separa os 29 cotejos herdados, os cinco resultados B/D da V185-M e os 214 painéis inicialmente elegíveis. Os 11 painéis iniciais V142 formam lotes próprios. O [índice de grupos](historical-groups.json) cobre 711 grupos em 89 volumes. Os 150 replays anteriores ficam registrados como resultados históricos reportados. Os 561 restantes dependem dos volumes originais.
 
-O runner utiliza a mesma preparação da base para todos os painéis faltantes no lote, com momentos de recíprocos e matrizes Arb em bloco. A regra GL144 é reconstruída com a vinculação canônica da V185-G. O modo cilíndrico produz cotas dirigidas e verifica cada grau avaliado por uma segunda recorrência. A primeira execução acrescentou o painel 144 e deixou 213 painéis elegíveis. [Ledger atualizado](local-first-batch.json) · [Runner](RUNNER.md) · [Prova e escopo](PROOF.md)
+O runner utiliza a mesma preparação da base para todos os painéis faltantes no lote, com momentos de recíprocos e matrizes Arb em bloco. A regra GL144 é reconstruída com a vinculação canônica da V185-G. O modo cilíndrico produz cotas dirigidas e verifica cada grau avaliado por uma segunda recorrência. As execuções local e remota acrescentaram os painéis 144 e 145, respectivamente. O ledger do lote remoto coincide com o consolidado e com o recálculo local das verificações de admissão. Restam 212 painéis elegíveis para a avaliação cilíndrica. [CI V186](https://github.com/jbarumby/scicalc/actions/runs/49024113301) · [Ledger consolidado](first-ci-ledger.json) · [Runner](RUNNER.md) · [Prova e escopo](PROOF.md)
 
 ## Planejar e retomar
 
