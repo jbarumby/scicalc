@@ -18,6 +18,8 @@ def receipt(panels, center):
 class TransitionTests(unittest.TestCase):
     def test_negative_fraction_rounds_outward(self):
         self.assertEqual(outward(-1, -1, 1 << 800), (-1, 0))
+        with self.assertRaisesRegex(ValueError, "endpoint scaling"):
+            outward(-1, -1, 7.0)
 
     def test_signed_hull_equals_exhaustive_vertices(self):
         for coefficients in product((-3, 0, 4), repeat=4):
@@ -35,6 +37,8 @@ class TransitionTests(unittest.TestCase):
         rows = [(receipt([i], i), receipt(list(range(i+1)), i*(i+1)//2))
                 for i in range(1, 41)]
         self.assertEqual(verify_additions(receipt([0], 0), rows)[1], set(range(41)))
+        with self.assertRaisesRegex(ValueError, "wrong panels"):
+            verify_additions(receipt([0], 0), rows, expected_panel_sets=[{2}])
         new, _ = rows[-1]
         rows[-1] = new, receipt(list(range(41)), 821)
         with self.assertRaisesRegex(ValueError, "cumulative endpoints"):

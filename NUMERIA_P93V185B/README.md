@@ -22,3 +22,22 @@ Os testes de integrando usam seis nós reconstruídos dos painéis 109 e 333. Co
 - Recintos V118/V122 para vincular o mesmo fator e a mesma cabeça ao Schur nas duas paridades.
 
 A cota GL144 histórica já faz parte do orçamento da V97. Ela só deve ser vinculada à montagem após autenticar a mesma regra e normalização. O piso nas coordenadas precondicionadas é diferente do piso na métrica física $\operatorname{diag}(R^\mathsf{T}R,G)$. A auditoria não promove indicadores de certificação.
+
+## Resultados executados
+
+O GitHub Actions validou o envelope em 349 painéis e 120 produtos crus em seis nós reconstruídos a 768 bits. Quatro testes passaram em cada modo de Python, incluindo as 40 adições de controle e a rejeição de um extremo adulterado. Os JSONs normal e otimizado coincidem, SHA-256 `9f3b6a785fc49cda95ef2e31ce22e4b6c6dcb4597f480aafbc3b664a354ef273`. O JSON registra os 40 hashes publicados dos incrementos e os painéis associados. [Resultado](results.json) · [CI](https://github.com/jbarumby/scicalc/actions/runs/48923854240)
+
+Os vínculos entre os hashes de acumulados conferem em 39 elos publicados. O relatório da V143 registra a conferência do arquivo V142 e o da V184 registra a conferência dos 40 elos de bytes em outra execução. As 40 somas de extremos originais continuam por reproduzir.
+
+## Primeiros arquivos a recuperar
+
+| Origem | Arquivo | SHA-256 publicado |
+| --- | --- | --- |
+| V141 | Soma B/D anterior à transição | `bdb1445f786564d5de835b042184c037969b2d9c91632fb1cecaf1dadb31b8c0` |
+| V142 | `NUMERIA_P93V142_CONGRUENCIA_DIRETA.zip` | `fbd0e9ec48cf008c7d14090414b5670615af23499441af8681b9c63c08d5a0c8` |
+| V142 | `final/sum-CD.json.gz` | `268797b59cec1405daa69692cee6a15136705ca23b7adffad18abd705add90ee` |
+| V142 | `final/panel109.json.gz` | `a7cc7e4345b4e41a4f0a9cd3ae4e6e00874ede0596d2cca0973db33275e3c691` |
+| V108/V140 | `v108-reusable-congruence.json.gz` | `b41e9bb20100581d139b8205abb033bb32545bc7cd29e5ac6df976aee6ff10ed` |
+| V123 | `gl144.json` | `492462a3d23b48aa0383b8cbdebe26de2a1eb482b15f738b81c8aaf18be18fd5` |
+
+O replay histórico precisa checar os conjuntos exatos de nós e painéis. O incremento V175 pula o painel 150, já no acumulado inicial. Na migração V142, verifique a inclusão do recinto direto antes da soma, pois métodos conservadores distintos podem devolver extremos diferentes. Da V143 em diante, some os extremos exportados sem reaplicar a congruência.

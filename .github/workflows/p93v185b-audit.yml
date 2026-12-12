@@ -51,6 +51,7 @@ jobs:
           python -m NUMERIA_P93V185B.gl_audit --output "$RUNNER_TEMP/v185b.json"
           python -O -m NUMERIA_P93V185B.gl_audit --output "$RUNNER_TEMP/v185b-O.json"
           cmp "$RUNNER_TEMP/v185b.json" "$RUNNER_TEMP/v185b-O.json"
+          cmp NUMERIA_P93V185B/results.json "$RUNNER_TEMP/v185b.json"
           cat "$RUNNER_TEMP/v185b.json"
           sha256sum "$RUNNER_TEMP"/v185b*.json
       - uses: actions/upload-artifact@v4

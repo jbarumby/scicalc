@@ -6,7 +6,7 @@ SOURCE_SCALE = 1 << 800
 
 
 def outward(lower, upper, denominator):
-    if not 0 < denominator or lower > upper:
+    if any(type(value) is not int for value in (lower, upper, denominator)) or denominator <= 0 or lower > upper:
         raise ValueError("invalid endpoint scaling")
     return lower // denominator, -((-upper) // denominator)
 
@@ -29,7 +29,7 @@ def require_encloses(stored, actual):
         raise ValueError("stored interval excludes the recomputed enclosure")
 
 
-def verify_additions(anchor, rows, expected_links=40):
+def verify_additions(anchor, rows, expected_links=40, *, expected_panel_sets=None):
     """Check supplied normalized receipts after independent source admission.
 
     The caller authenticates original bytes and audits the lossless adapter.
@@ -41,16 +41,20 @@ def verify_additions(anchor, rows, expected_links=40):
     for increment, current in rows:
         if not increment[1]:
             raise ValueError("empty historical increment")
+        if expected_panel_sets is not None and (count >= len(expected_panel_sets)
+                                                or increment[1] != expected_panel_sets[count]):
+            raise ValueError("wrong panels for this historical increment")
         check_consolidation(previous, increment, current)
         previous = current
         count += 1
-    if count != expected_links:
+    if count != expected_links or (expected_panel_sets is not None and count != len(expected_panel_sets)):
         raise ValueError("wrong number of cumulative additions")
     return previous
 
 
 # Panel ranges in the public V143–V182 reports. V175 skips panel 150,
 # already assembled before V142, so its bounding interval is not a batch.
+V142_PANELS = frozenset({93, 94, 95, 98, 99, 100, 101, 102, 109, 150, 332})
 PUBLISHED_RANGES = (
     (333, 348), (316, 331), (307, 315), (302, 306), (297, 301), (292, 296),
     (287, 291), (282, 286), (277, 281), (272, 276), (267, 271), (262, 266),
@@ -68,7 +72,7 @@ def check_report_coverage(root):
 
     from NUMERIA_P93V183.audit import reconstruct_partition
 
-    covered = {93, 94, 95, 98, 99, 100, 101, 102, 109, 150, 332}
+    covered = set(V142_PANELS)
     expected = set(reconstruct_partition()["assembled_reported"])
     pattern = re.compile(r"(?:incremental contribution|new contribution|partial band4|band5|last16-CD[.]json[.]gz)\s+([0-9a-f]{64})")
     pins = []
@@ -87,3 +91,10 @@ def check_report_coverage(root):
     if covered != expected:
         raise ValueError("coverage disagrees with V182 partition")
     return pins
+
+def verify_historical_additions(root, anchor, rows):
+    """Replay normalized original sums for the precise public panel groups."""
+    if anchor[1] != V142_PANELS:
+        raise ValueError("wrong V142 initial panel set")
+    panels = [set(record["panels"]) for record in check_report_coverage(root)]
+    return verify_additions(anchor, rows, expected_panel_sets=panels)
