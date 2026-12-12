@@ -4,6 +4,8 @@ Validação da transformação publicada na V142 e auditoria independente de par
 
 O ZIP principal V182 foi recebido depois da rodada pública. O acumulado V181 recuperado coincide com seu SHA-256 histórico, e o elo V181→V182 foi reproduzido byte a byte. [Auditoria do ZIP e Schur condicional](V182_IMPORT.md)
 
+A continuação refez o bloco D de ambos os setores para os painéis 110–114 e obteve pisos físicos condicionais mais fortes. [Recomposição independente e métrica física](V182_RECOMPUTATION.md)
+
 ## Coordenadas da V142
 
 Para $R$ na malha $Q=2^{800}$ e os recintos de respostas na malha $S=2^{768}$, escreva $a_i\in[l_i,u_i]/S$ e $R_{ij}=r_{ij}/Q$. Para a coordenada $j$, some exatamente $\min(r_{ij}l_i,r_{ij}u_i)$ e $\max(r_{ij}l_i,r_{ij}u_i)$ e divida por $Q$, com piso e teto matemáticos. Usar um raio máximo por coluna também é válido e pode alargar o recinto. A versão com extremos dispensa uma escolha de ponto médio na malha quando $l_i+u_i$ é ímpar.

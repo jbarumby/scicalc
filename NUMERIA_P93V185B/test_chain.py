@@ -3,6 +3,7 @@ from itertools import product
 
 from NUMERIA_P93V183.consolidate import read_receipt
 from NUMERIA_P93V185B.chain import outward, project_coordinate, require_encloses, verify_additions
+from NUMERIA_P93V185B.compare_cross import S, integer_cross, scaled_integer
 
 
 def receipt(panels, center):
@@ -43,3 +44,14 @@ class TransitionTests(unittest.TestCase):
         rows[-1] = new, receipt(list(range(41)), 821)
         with self.assertRaisesRegex(ValueError, "cumulative endpoints"):
             verify_additions(receipt([0], 0), rows)
+
+
+    def test_directed_integer_cross_and_off_lattice_factor(self):
+        factor = {"dimension": 2, "R_upper_triangular_exact_dyadic": [["1", 0], ["-2", 0], ["3", 0]]}
+        raw = [[[["-1", 0], ["2", 0]]], [[["1", 0], ["2", 0]]]]
+        self.assertEqual(integer_cross(factor, raw), [[(-S, 2*S)], [(-S, 8*S)]])
+        self.assertEqual(scaled_integer(("-1", -769), 768), -1)
+        self.assertEqual(scaled_integer(("-1", -769), 768, upper=True), 0)
+        factor["R_upper_triangular_exact_dyadic"][1] = ["-1", -801]
+        with self.assertRaisesRegex(ArithmeticError, "off historical lattice"):
+            integer_cross(factor, raw)
