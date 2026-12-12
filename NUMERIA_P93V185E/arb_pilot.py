@@ -38,16 +38,34 @@ def selection(s, limit):
     require(len(vals)==len(set(vals)) and all(0<=x<limit for x in vals),'invalid indices')
     return tuple(sorted(vals))
 
+# Evaluate at an exact midpoint: |j_n'(x)| <= 1/2 for real x by
+# the Legendre integral formula. High-precision evaluation must meet a
+# quantitative width gate; finiteness alone is not a validation.
+HISTORICAL_EVALUATOR=parent.evaluated_bessels
+CYL_STATS={'values':0,'precision_counts':{},'overlaps_historical':0}
 def cylindrical(x, only_source=False):
     require(x>0,'positive Bessel argument')
     first=2*parent.LO-1 if only_source else 0
-    pref=(arb.pi()/(2*x)).sqrt()
+    mid=x.mid()
+    err=arb(0,(x.rad()/2).upper())
+    historic,herr=HISTORICAL_EVALUATOR(x)
     result=[arb(0)]*first
     for n in range(first,2*parent.HI):
-        v=pref*x.bessel_j(arb(n)+arb(1)/2)
-        require(v.is_finite(),'nonfinite cylindrical Bessel at degree '+str(n))
+        for precision in (1536,3072,6144,8192):
+            with ctx.workprec(precision):
+                pref=(arb.pi()/(2*mid)).sqrt()
+                v=pref*mid.bessel_j(arb(n)+arb(1)/2)
+                good=(v.is_finite() and v.rad() < arb((1,-720)) and abs(v)<2)
+            if good:
+                break
+        require(good,'cylindrical precision gate failed at degree '+str(n))
+        require((v+err).overlaps(historic[n]+herr),'historical Bessel mismatch at '+str(n))
+        CYL_STATS['values']+=1
+        CYL_STATS['overlaps_historical']+=1
+        key=str(precision)
+        CYL_STATS['precision_counts'][key]=CYL_STATS['precision_counts'].get(key,0)+1
         result.append(v)
-    return result,arb(0)
+    return result,err
 
 def nodes_and_rule(rule_path):
     nodes=[arb.legendre_p_root(parent.ORDER,i,weight=True) for i in range(parent.ORDER)]
@@ -97,7 +115,7 @@ def run(prepared,out,panels,node_ids,backend,rule_path=None,original_r=None):
             for panel in panels:
                 left,right=grid[panel]
                 band=next(i for i,(lo,hi) in enumerate(zip(bands,bands[1:])) if lo<=left<right<=hi)
-                context={'panel':panel,'node_indices':list(node_ids),'backend':backend,'bits':BITS,
+                context={'panel':panel,'node_indices':list(node_ids),'backend':backend,'bits':BITS,'evaluator_revision':'V185F-midpoint-adaptive-1',
                          'gram_sha256':parent.GRAM_SHA,'source_nodes_sha256':parent.NODES_SHA,
                          'response_sha256':parent.J_SHA,'rule_source_compatible':rule_bound,
                          'factor_sha256':R_SHA if factor_rows is not None else None,
@@ -133,6 +151,8 @@ def run(prepared,out,panels,node_ids,backend,rule_path=None,original_r=None):
                         d=arb_mat(n,parent.HI-parent.LO,rows[p]).transpose()*scaled
                         b=arb_mat(n,parent.LO+parent.RANK,old_rows[p]).transpose()*scaled
                         require(all(x.is_finite() for x in list(b.entries())+list(d.entries())),'nonfinite matrix')
+                        if backend=='cylindrical':
+                            require(all(x.rad() < arb((1,-100)) for x in list(b.entries())+list(d.entries())), 'enriched matrix width gate failed')
                         B.append(matrix_bounds(b)); D.append(matrix_bounds(d))
                         if factor_rows is not None:
                             from NUMERIA_P93V185B.compare_cross import matrix
@@ -142,7 +162,7 @@ def run(prepared,out,panels,node_ids,backend,rule_path=None,original_r=None):
                     atomic(path,raw); atomic(pinpath,(digest(raw)+'\n').encode())
                 ledger.append({'panel':panel,'nodes':len(node_ids),'sha256':digest(raw),'full_panel':len(node_ids)==144})
                 report={'schema':'NUMERIA.P93V185E.PILOT.1','backend':backend,
-                        'bits':BITS,'basis_stats':stats,'ledger':ledger,'panels_complete':len(ledger),
+                        'bits':BITS,'basis_stats':stats,'cylindrical_value_stats':CYL_STATS,'ledger':ledger,'panels_complete':len(ledger),
                         'quadrature_nodes_evaluated':sum(x['nodes'] for x in ledger),
                         'historical_additions_replayed':False,'checkpoint_payloads_replayed':False,
                         'independent_enriched_integrand_replayed':False,
