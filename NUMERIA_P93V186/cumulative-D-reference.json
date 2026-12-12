@@ -1,0 +1,26 @@
+{
+  "GL_nodes": 35712,
+  "RH_certified": false,
+  "archived_v182_sum_sha256": "9195df2f6f447111cb6a128a98a89b8e60833c2b30d64ac137a4056c8bf36f3e",
+  "distinct_from_cylindrical_panel_comparison": true,
+  "head650_release": false,
+  "method": "prior-session spherical Arb and rational reciprocal moments; exact lattice replay here",
+  "panel_count": 248,
+  "parities": [
+    {
+      "contained_entries": 2500,
+      "max_DI_width_exact": "886868657/16598062275523971834049631454764644604049784928969747599982629318762611245651632585598828195788415177152791546445203156729580604301647101231547499336455854748244727213606038094741504",
+      "parity": 0
+    },
+    {
+      "contained_entries": 2500,
+      "max_DI_width_exact": "41241215/2074757784440496479256203931845580575506223116121218449997828664845326405706454073199853524473551897144098943305650394591197575537705887653943437417056981843530590901700754761842688",
+      "parity": 1
+    }
+  ],
+  "prior_worker_sha256s": [
+    "c3e581493efb69130c110037fff88d77bbb7feec1ac3b42d04f4e0f2ba569c04",
+    "18b3ba76826bca402fe25c4af236ccf74f594984632858f1ec5b0d2057ca81a7"
+  ],
+  "schema": "NUMERIA.P93V186.SPHERICAL_CUMULATIVE_D_CHECK.1"
+}

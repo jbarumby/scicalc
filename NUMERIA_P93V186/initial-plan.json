@@ -1,0 +1,230 @@
+{
+  "matrix": {
+    "include": [
+      {
+        "id": "grouped-144-148",
+        "panels": "144,145,146,147,148",
+        "phase": "grouped"
+      },
+      {
+        "id": "grouped-149-154",
+        "panels": "149,151,152,153,154",
+        "phase": "grouped"
+      },
+      {
+        "id": "grouped-155-159",
+        "panels": "155,156,157,158,159",
+        "phase": "grouped"
+      },
+      {
+        "id": "grouped-160-164",
+        "panels": "160,161,162,163,164",
+        "phase": "grouped"
+      },
+      {
+        "id": "grouped-165-169",
+        "panels": "165,166,167,168,169",
+        "phase": "grouped"
+      },
+      {
+        "id": "grouped-170-174",
+        "panels": "170,171,172,173,174",
+        "phase": "grouped"
+      },
+      {
+        "id": "grouped-175-179",
+        "panels": "175,176,177,178,179",
+        "phase": "grouped"
+      },
+      {
+        "id": "grouped-180-184",
+        "panels": "180,181,182,183,184",
+        "phase": "grouped"
+      },
+      {
+        "id": "grouped-185-189",
+        "panels": "185,186,187,188,189",
+        "phase": "grouped"
+      },
+      {
+        "id": "grouped-190-194",
+        "panels": "190,191,192,193,194",
+        "phase": "grouped"
+      },
+      {
+        "id": "grouped-195-199",
+        "panels": "195,196,197,198,199",
+        "phase": "grouped"
+      },
+      {
+        "id": "grouped-200-204",
+        "panels": "200,201,202,203,204",
+        "phase": "grouped"
+      },
+      {
+        "id": "grouped-205-209",
+        "panels": "205,206,207,208,209",
+        "phase": "grouped"
+      },
+      {
+        "id": "grouped-210-214",
+        "panels": "210,211,212,213,214",
+        "phase": "grouped"
+      },
+      {
+        "id": "grouped-215-219",
+        "panels": "215,216,217,218,219",
+        "phase": "grouped"
+      },
+      {
+        "id": "grouped-220-224",
+        "panels": "220,221,222,223,224",
+        "phase": "grouped"
+      },
+      {
+        "id": "grouped-225-229",
+        "panels": "225,226,227,228,229",
+        "phase": "grouped"
+      },
+      {
+        "id": "grouped-230-234",
+        "panels": "230,231,232,233,234",
+        "phase": "grouped"
+      },
+      {
+        "id": "grouped-235-239",
+        "panels": "235,236,237,238,239",
+        "phase": "grouped"
+      },
+      {
+        "id": "grouped-240-244",
+        "panels": "240,241,242,243,244",
+        "phase": "grouped"
+      },
+      {
+        "id": "grouped-245-249",
+        "panels": "245,246,247,248,249",
+        "phase": "grouped"
+      },
+      {
+        "id": "grouped-250-254",
+        "panels": "250,251,252,253,254",
+        "phase": "grouped"
+      },
+      {
+        "id": "grouped-255-259",
+        "panels": "255,256,257,258,259",
+        "phase": "grouped"
+      },
+      {
+        "id": "grouped-260-264",
+        "panels": "260,261,262,263,264",
+        "phase": "grouped"
+      },
+      {
+        "id": "grouped-265-269",
+        "panels": "265,266,267,268,269",
+        "phase": "grouped"
+      },
+      {
+        "id": "grouped-270-274",
+        "panels": "270,271,272,273,274",
+        "phase": "grouped"
+      },
+      {
+        "id": "grouped-275-279",
+        "panels": "275,276,277,278,279",
+        "phase": "grouped"
+      },
+      {
+        "id": "grouped-280-284",
+        "panels": "280,281,282,283,284",
+        "phase": "grouped"
+      },
+      {
+        "id": "grouped-285-289",
+        "panels": "285,286,287,288,289",
+        "phase": "grouped"
+      },
+      {
+        "id": "grouped-290-294",
+        "panels": "290,291,292,293,294",
+        "phase": "grouped"
+      },
+      {
+        "id": "grouped-295-299",
+        "panels": "295,296,297,298,299",
+        "phase": "grouped"
+      },
+      {
+        "id": "grouped-300-304",
+        "panels": "300,301,302,303,304",
+        "phase": "grouped"
+      },
+      {
+        "id": "grouped-305-309",
+        "panels": "305,306,307,308,309",
+        "phase": "grouped"
+      },
+      {
+        "id": "grouped-310-314",
+        "panels": "310,311,312,313,314",
+        "phase": "grouped"
+      },
+      {
+        "id": "grouped-315-319",
+        "panels": "315,316,317,318,319",
+        "phase": "grouped"
+      },
+      {
+        "id": "grouped-320-324",
+        "panels": "320,321,322,323,324",
+        "phase": "grouped"
+      },
+      {
+        "id": "grouped-325-329",
+        "panels": "325,326,327,328,329",
+        "phase": "grouped"
+      },
+      {
+        "id": "grouped-330-335",
+        "panels": "330,331,333,334,335",
+        "phase": "grouped"
+      },
+      {
+        "id": "grouped-336-340",
+        "panels": "336,337,338,339,340",
+        "phase": "grouped"
+      },
+      {
+        "id": "grouped-341-345",
+        "panels": "341,342,343,344,345",
+        "phase": "grouped"
+      },
+      {
+        "id": "grouped-346-348",
+        "panels": "346,347,348",
+        "phase": "grouped"
+      },
+      {
+        "id": "V142_initial-093-099",
+        "panels": "93,94,95,98,99",
+        "phase": "V142_initial"
+      },
+      {
+        "id": "V142_initial-100-150",
+        "panels": "100,101,102,109,150",
+        "phase": "V142_initial"
+      },
+      {
+        "id": "V142_initial-332-332",
+        "panels": "332",
+        "phase": "V142_initial"
+      }
+    ]
+  },
+  "methodology_sha256": "a7118aa6f97e9b3dcaff82efce3d45e673afc35ee6e97a50e92e5a0e6c3e58ac",
+  "pending_panels": 214,
+  "schema": "NUMERIA.P93V186.PLAN.1",
+  "total_batches": 44
+}

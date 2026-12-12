@@ -1,0 +1,38 @@
+{
+  "commit": "8834958681a3b2769c0e7f650b65e7fbe24c2c2a",
+  "conclusion": "success",
+  "panels": [
+    {
+      "artifact_id": 16637542433,
+      "bytes": 10002733,
+      "panel": 139,
+      "transport_sha256": "1cf3e7dd1959cd96f7630d46e57e24492b8a2cabd0a3542e16a32e80899e6037"
+    },
+    {
+      "artifact_id": 16636394811,
+      "bytes": 10002045,
+      "panel": 140,
+      "transport_sha256": "96c45e300f45d20be5cc1cb6cd71b28745bf57b1462b113ef377b91bf4a8304a"
+    },
+    {
+      "artifact_id": 16637735591,
+      "bytes": 10004429,
+      "panel": 141,
+      "transport_sha256": "3d8523382d93dffc2b8fbb0684dc351586eccbde2365917c609b2aeb74592fba"
+    },
+    {
+      "artifact_id": 16637472925,
+      "bytes": 10002144,
+      "panel": 142,
+      "transport_sha256": "00591cdae9388b4e60e862cc97ef5eaee759eceb4d141019feb23879fadc10e4"
+    },
+    {
+      "artifact_id": 16637792159,
+      "bytes": 10004453,
+      "panel": 143,
+      "transport_sha256": "51d135048999b3a5d6f7a4bf67254fadfc73160e5943002e9935e2d9c4da566d"
+    }
+  ],
+  "run": 49022361997,
+  "scope": "official Actions artifact metadata; C/D comparison and transport-byte verification pending"
+}
