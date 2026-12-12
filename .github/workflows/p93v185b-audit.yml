@@ -46,8 +46,9 @@ jobs:
           set -o pipefail
           test "$(git -C historical-v97 rev-parse HEAD)" = f0be347e9bf33ce37e1e094308253d61df189557
           sha256sum -c --quiet NUMERIA_P93V183/SOURCE_SHA256SUMS
-          python -m unittest NUMERIA_P93V185B.test_chain -v
-          python -O -m unittest NUMERIA_P93V185B.test_chain -v
+          sha256sum -c --quiet NUMERIA_P93V185B/V182_SHA256SUMS
+          python -m unittest NUMERIA_P93V185B.test_chain NUMERIA_P93V185B.test_replay_v182 -v
+          python -O -m unittest NUMERIA_P93V185B.test_chain NUMERIA_P93V185B.test_replay_v182 -v
           python -m NUMERIA_P93V185B.gl_audit --output "$RUNNER_TEMP/v185b.json"
           python -O -m NUMERIA_P93V185B.gl_audit --output "$RUNNER_TEMP/v185b-O.json"
           cmp "$RUNNER_TEMP/v185b.json" "$RUNNER_TEMP/v185b-O.json"

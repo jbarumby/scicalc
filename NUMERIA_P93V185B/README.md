@@ -1,6 +1,8 @@
 # NUMERIA P93–V185-B
 
-Validação da transformação publicada na V142 e auditoria independente de parcelas do integrando GL144. Esta branch parte do último commit acessível do PR #125, que contém o relatório da V184. A V185-A e os recintos originais não foram encontrados nas fontes consultadas. Os arquivos históricos foram preservados.
+Validação da transformação publicada na V142 e auditoria independente de parcelas do integrando GL144. Esta branch parte do último commit acessível do PR #125, que contém o relatório da V184. Na rodada pública inicial, a V185-A e os recintos originais estavam indisponíveis. Os arquivos históricos foram preservados.
+
+O ZIP principal V182 foi recebido depois da rodada pública. O acumulado V181 recuperado coincide com seu SHA-256 histórico, e o elo V181→V182 foi reproduzido byte a byte. [Auditoria do ZIP e Schur condicional](V182_IMPORT.md)
 
 ## Coordenadas da V142
 
