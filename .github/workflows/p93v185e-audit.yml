@@ -27,7 +27,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /NUMERIA_P93V*/*.py
-            /NUMERIA_P93V87/moment_budget.json
+            /NUMERIA_P93V87/**
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -75,7 +75,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /NUMERIA_P93V*/*.py
-            /NUMERIA_P93V87/moment_budget.json
+            /NUMERIA_P93V87/**
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
