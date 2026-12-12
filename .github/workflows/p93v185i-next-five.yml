@@ -1,0 +1,65 @@
+name: NUMERIA P93 V185I next five full panels
+on:
+  push:
+    branches: [numeria-p93v185i-next-five]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  enriched-full-panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        panel: [122, 123, 124, 125, 126]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /NUMERIA_P93V1[2-8][0-9]/**
+            /NUMERIA_P93V185B/**
+            /NUMERIA_P93V185E/**
+            /NUMERIA_P93V185G/**
+      - uses: actions/checkout@v4
+        with:
+          ref: f0be347e9bf33ce37e1e094308253d61df189557
+          path: historical-v97
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /NUMERIA_P93V*/*.py
+            /NUMERIA_P93V87/**
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'python-flint==0.9.0' 'numpy==2.3.5' 'scipy==1.17.0'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47713210317
+          name: prepared
+          path: prepared
+      - name: Authenticate and replay full panel
+        env:
+          PYTHONPATH: ./historical-v97
+          PANEL: ${{ matrix.panel }}
+        run: |
+          set -euo pipefail
+          test "$(git -C historical-v97 rev-parse HEAD)" = f0be347e9bf33ce37e1e094308253d61df189557
+          sha256sum -c --quiet NUMERIA_P93V183/SOURCE_SHA256SUMS
+          sha256sum -c --quiet NUMERIA_P93V185B/RECOMPUTATION_SHA256SUMS
+          echo '04ed6e3d3e7c5cc0d7b149da798657372130f13bf0ae9b2770ad03152e22e68a  prepared/refined-gram.json' | sha256sum -c -
+          echo '1733f156e8f2c684d1304e81fc59d3e852f02ccb6236603ae5059121504cdc9a  prepared/nodes.json' | sha256sum -c -
+          python -m compileall -q NUMERIA_P93V185G
+          python -O -u -m NUMERIA_P93V185G.full_panel --prepared prepared --out results --panel "$PANEL"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v185i-panel-${{ matrix.panel }}
+          path: results/
+          if-no-files-found: warn
