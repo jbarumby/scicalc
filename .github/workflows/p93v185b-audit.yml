@@ -1,0 +1,63 @@
+name: NUMERIA P93 V185B audit
+
+on:
+  push:
+    branches: [numeria-p93v185b-v142-audit]
+  pull_request:
+    paths:
+      - 'NUMERIA_P93V185B/**'
+      - '.github/workflows/p93v185b-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/p93v185b-audit.yml
+            /NUMERIA_P93V1[2-8][0-9]/**
+            /NUMERIA_P93V185B/**
+      - uses: actions/checkout@v4
+        with:
+          ref: f0be347e9bf33ce37e1e094308253d61df189557
+          path: historical-v97
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /NUMERIA_P93V*/*.py
+            /NUMERIA_P93V87/moment_budget.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'python-flint==0.9.0' 'numpy==2.3.5' 'scipy==1.17.0'
+      - name: Verify historical sources and run both Python modes
+        env:
+          PYTHONPATH: ./historical-v97
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -o pipefail
+          test "$(git -C historical-v97 rev-parse HEAD)" = f0be347e9bf33ce37e1e094308253d61df189557
+          sha256sum -c --quiet NUMERIA_P93V183/SOURCE_SHA256SUMS
+          sha256sum -c --quiet NUMERIA_P93V185B/V182_SHA256SUMS
+          python -m unittest NUMERIA_P93V185B.test_chain NUMERIA_P93V185B.test_replay_v182 -v
+          python -O -m unittest NUMERIA_P93V185B.test_chain NUMERIA_P93V185B.test_replay_v182 -v
+          python -m NUMERIA_P93V185B.gl_audit --output "$RUNNER_TEMP/v185b.json"
+          python -O -m NUMERIA_P93V185B.gl_audit --output "$RUNNER_TEMP/v185b-O.json"
+          cmp "$RUNNER_TEMP/v185b.json" "$RUNNER_TEMP/v185b-O.json"
+          cmp NUMERIA_P93V185B/results.json "$RUNNER_TEMP/v185b.json"
+          cat "$RUNNER_TEMP/v185b.json"
+          sha256sum "$RUNNER_TEMP"/v185b*.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: numeria-v185b-audit
+          path: ${{ runner.temp }}/v185b*.json
+          if-no-files-found: warn
