@@ -1,0 +1,268 @@
+name: NUMERIA P93 V186 automated panel replay
+
+on:
+  push:
+    branches: [numeria-p93v186-automated-replay]
+    paths:
+      - .github/workflows/p93v186-automated-replay.yml
+      - NUMERIA_P93V186/**
+  workflow_dispatch:
+    inputs:
+      batch_size:
+        description: Panels per job (1–5)
+        type: number
+        default: 5
+      limit_batches:
+        description: Maximum jobs for this run (0 schedules all eligible batches)
+        type: number
+        default: 2
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: numeria-p93v186-automated-replay
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    if: github.repository == 'jbarumby/scicalc' && github.ref == 'refs/heads/numeria-p93v186-automated-replay'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      matrix: ${{ steps.work.outputs.matrix }}
+      has_work: ${{ steps.work.outputs.has_work }}
+      input_artifact: ${{ steps.work.outputs.input_artifact }}
+      input_sha256: ${{ steps.work.outputs.input_sha256 }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: &current_sources |
+            /NUMERIA_P93V1[2-8][0-9]/**
+            /NUMERIA_P93V185*/**
+            /NUMERIA_P93V186/**
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'python-flint==0.9.0'
+      - name: Test scheduling in both Python modes
+        run: |
+          sha256sum -c --quiet NUMERIA_P93V186/SHA256SUMS
+          python -m unittest NUMERIA_P93V186.test_scheduler NUMERIA_P93V186.test_theta_search -v
+          python -O -m unittest NUMERIA_P93V186.test_scheduler NUMERIA_P93V186.test_theta_search -v
+      - name: Authenticate earlier workflow evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m NUMERIA_P93V186.actions_transport resume --out resume
+      - name: Prepare matrix from missing panels
+        id: work
+        env:
+          BATCH_SIZE: ${{ inputs.batch_size }}
+          LIMIT_BATCHES: ${{ inputs.limit_batches }}
+        run: |
+          set -euo pipefail
+          policy=$(python -m NUMERIA_P93V186.actions_transport policy)
+          read -r default_size default_limit <<< "$policy"
+          BATCH_SIZE=${BATCH_SIZE:-$default_size}
+          LIMIT_BATCHES=${LIMIT_BATCHES:-$default_limit}
+          test "$BATCH_SIZE" -ge 1 && test "$BATCH_SIZE" -le 5
+          test "$LIMIT_BATCHES" -ge 0 && test "$LIMIT_BATCHES" -le 248
+          mkdir -p resume/checkpoints plan
+          previous=()
+          if [ -f resume/previous.json ]; then
+            previous=(--previous resume/previous.json)
+          elif [ -f NUMERIA_P93V186/local-first-batch.json ]; then
+            git ls-files --error-unmatch NUMERIA_P93V186/local-first-batch.json >/dev/null
+            previous=(--previous NUMERIA_P93V186/local-first-batch.json)
+          fi
+          python -m NUMERIA_P93V186.scheduler collect --out plan/input.json \
+            --checkpoints resume/checkpoints "${previous[@]}"
+          python -m NUMERIA_P93V186.scheduler plan --out plan/matrix.json \
+            --previous plan/input.json --batch-size "$BATCH_SIZE" --limit-batches "$LIMIT_BATCHES"
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+
+          data = json.loads(Path("plan/matrix.json").read_bytes())
+          matrix = data["matrix"]
+          if len(matrix["include"]) > 256:
+              raise ValueError("matrix exceeds the GitHub Actions job limit")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print("matrix=" + json.dumps(matrix, separators=(",", ":")), file=out)
+              print("has_work=" + str(bool(matrix["include"])).lower(), file=out)
+              print("input_artifact=v186-plan-attempt-" + os.environ["GITHUB_RUN_ATTEMPT"], file=out)
+              print("input_sha256=" + hashlib.sha256(Path("plan/input.json").read_bytes()).hexdigest(), file=out)
+          print(f"{data['pending_panels']} pending panels, {len(matrix['include'])} scheduled batches")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.work.outputs.input_artifact }}
+          path: plan/
+          if-no-files-found: error
+
+  prepare:
+    needs: plan
+    if: needs.plan.outputs.has_work == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      artifact: ${{ steps.prepared.outputs.artifact }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: NUMERIA_P93V186
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Authenticate V97 artifact and selected members
+        id: prepared
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python -m NUMERIA_P93V186.actions_transport prepared --out prepared
+          echo "artifact=v186-prepared-attempt-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.prepared.outputs.artifact }}
+          path: prepared/
+          if-no-files-found: error
+
+  replay:
+    name: Replay ${{ matrix.id }}
+    needs: [plan, prepare]
+    if: needs.plan.outputs.has_work == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: *current_sources
+      - uses: actions/checkout@v4
+        with:
+          ref: f0be347e9bf33ce37e1e094308253d61df189557
+          path: historical-v97
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /NUMERIA_P93V*/*.py
+            /NUMERIA_P93V87/**
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'python-flint==0.9.0' 'numpy==2.3.5' 'scipy==1.17.0'
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.prepare.outputs.artifact }}
+          path: prepared
+      - name: Recover completed panels from earlier attempts of this job
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BATCH_ID: ${{ matrix.id }}
+          PANELS: ${{ matrix.panels }}
+        run: |
+          set -euo pipefail
+          python -m NUMERIA_P93V186.actions_transport batch --out results --id "$BATCH_ID" --panels "$PANELS"
+      - name: Authenticate inputs and replay scheduled GL144 panels
+        env:
+          PYTHONPATH: ./historical-v97
+          PANELS: ${{ matrix.panels }}
+        run: |
+          set -euo pipefail
+          test "$(git -C historical-v97 rev-parse HEAD)" = f0be347e9bf33ce37e1e094308253d61df189557
+          sha256sum -c --quiet NUMERIA_P93V183/SOURCE_SHA256SUMS
+          sha256sum -c --quiet NUMERIA_P93V185B/RECOMPUTATION_SHA256SUMS
+          python -m unittest NUMERIA_P93V186.test_run_batch -v
+          python -O -m unittest NUMERIA_P93V186.test_run_batch -v
+          timeout --signal=TERM --kill-after=60s 225m \
+            python -O -u -m NUMERIA_P93V186.run_batch --prepared prepared --out results --panels "$PANELS"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v186-batch-${{ matrix.id }}-attempt-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 90
+      - uses: actions/download-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: ${{ needs.plan.outputs.input_artifact }}
+          path: batch-plan
+      - name: Publish the ledger for this completed batch
+        if: ${{ !cancelled() }}
+        env:
+          INPUT_SHA256: ${{ needs.plan.outputs.input_sha256 }}
+        run: |
+          set -euo pipefail
+          echo "$INPUT_SHA256  batch-plan/input.json" | sha256sum -c -
+          mkdir -p results
+          python -m NUMERIA_P93V186.scheduler collect --out batch-state/ledger.json \
+            --checkpoints results --previous batch-plan/input.json --allow-incomplete
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: v186-receipt-${{ matrix.id }}-attempt-${{ github.run_attempt }}
+          path: batch-state/
+          if-no-files-found: error
+          retention-days: 90
+
+  consolidate:
+    needs: [plan, replay]
+    if: ${{ !cancelled() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: *current_sources
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'python-flint==0.9.0'
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.plan.outputs.input_artifact }}
+          path: plan
+      - name: Reauthenticate completed batch artifacts and extend rolling ledger
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_SHA256: ${{ needs.plan.outputs.input_sha256 }}
+        run: |
+          set -euo pipefail
+          echo "$INPUT_SHA256  plan/input.json" | sha256sum -c -
+          python -m NUMERIA_P93V186.actions_transport current --out checkpoints
+          python -m NUMERIA_P93V186.scheduler collect --out state/ledger.json \
+            --checkpoints checkpoints --previous plan/input.json
+          python -m NUMERIA_P93V186.scheduler plan --out state/remaining-plan.json --previous state/ledger.json
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+
+          record = json.loads(Path("state/ledger.json").read_bytes())
+          print("### V186 discrete replay")
+          print()
+          print(f"- Authenticated V186 raw B/D panels: {record['v186_new_raw_B_D_panels']}")
+          print(f"- Unassigned panels: {record['pending_unassigned_panels']}")
+          print("- Historical C/D comparison requires the archived blocks and factor R.")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v186-state-attempt-${{ github.run_attempt }}
+          path: state/
+          if-no-files-found: error
+          retention-days: 90

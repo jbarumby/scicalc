@@ -1,0 +1,97 @@
+{
+  "artifact_bytes": 7083069,
+  "artifact_id": 16638044183,
+  "artifact_sha256": "c30ad94b27192b9e62df4d315e906cd20220f68169244564412d82947ab6e8fe",
+  "batch_receipt_same_ledger_bytes": true,
+  "conclusion": "success",
+  "head_sha": "52692d21f66a8cf9ece2c7dea6e2b9ac40ebfd34",
+  "historical_C_D_compared": false,
+  "job_id": 150792655711,
+  "jobs": {
+    "consolidate": 150794610610,
+    "plan": 150792475087,
+    "prepare": 150792582108,
+    "replay_145": 150792655711
+  },
+  "ledger_sha256": "499d279dfca157a1e43034bede6af1a9533eb80f1569fe148cbc261843e24e0e",
+  "local_regression_tests_each_mode": 53,
+  "measurement": {
+    "GL_rule_archive_check": false,
+    "GL_rule_replay": {
+      "GL144_source_binding": true,
+      "canonical_rows_sha256": "18d1e6b90541d7bc70e545a41b4bf30ca89392024df8d01983264319f18795c8",
+      "canonical_schedule_sha256": "3e8b9fe980436e7e6be240c44f91d89cb0cdcbf8672ffcd0b98a94c475f06539",
+      "fresh_arb_nodes_matched": 144,
+      "fresh_arb_weights_matched": 144,
+      "max_moment_width_exact": "442886575086948426773639263534568177033682823597266270765/388129523075177233787244872115625638814221504279174152784763009506512738171594221582719602207161619487621932674282768301542895011028703597861071818760295284801113744005212476387566321407899611206315749798429117187723211713454014464",
+      "moments_checked": 288,
+      "panel_count": 349,
+      "root_count": 144,
+      "rule_document_sha256": "492462a3d23b48aa0383b8cbdebe26de2a1eb482b15f738b81c8aaf18be18fd5"
+    },
+    "RH_certified": false,
+    "backend": "cylindrical",
+    "bits": 768,
+    "block_size": 24,
+    "crossing_certified": false,
+    "cylindrical_source_bessel_values": 38784,
+    "cylindrical_source_precision_counts": {
+      "1536": 38784
+    },
+    "head650_release": false,
+    "method": "moments",
+    "new_GL_nodes": 144,
+    "new_panels": 1,
+    "panel_indices": [
+      145
+    ],
+    "panels": [
+      {
+        "GL_nodes": 144,
+        "all_cylindrical_GL_values": 187200,
+        "archived_C_or_D_compared": false,
+        "artifact_bytes": 7080231,
+        "blocked_product_seconds": 1.3340816040000618,
+        "checkpoint_has_unpinned_C": false,
+        "cylindrical_GL_precision_counts": {
+          "1536": 187200
+        },
+        "cylindrical_precision_counts": {},
+        "cylindrical_spot_values": 0,
+        "direct_node_spot_checks": 4,
+        "direct_response_intersections": 5296,
+        "direct_spot_seconds": 0.07217572899998004,
+        "full_cylindrical_evaluation": true,
+        "historical_recurrence_used_for_every_GL_node": true,
+        "moments_spot_seconds": 5.253376375000073,
+        "nodal_computation_seconds": 189.19919156499998,
+        "panel": 145,
+        "reused": false,
+        "sha256": "7ba7a287c779ffec350fc65a45b5bfdb0b3e4e0535b2524626775180b582efaa",
+        "single_product_seconds": 0.785961888000088,
+        "timings_include_artifact_seconds": 193.07822408100003
+      }
+    ],
+    "schema": "NUMERIA.P93V186.SHARED_BATCH.1",
+    "shared_preparation_runs": 1,
+    "shared_preparation_seconds": 134.467975868,
+    "total_seconds": 327.584523033
+  },
+  "normal_and_optimized_replay_same_ledger_bytes": true,
+  "remaining_cylindrical_panels": 212,
+  "run_id": 49024113301,
+  "v186_raw_panels": [
+    144,
+    145
+  ],
+  "verified_batch_receipt_artifact": {
+    "bytes": 4880,
+    "id": 16638725310,
+    "sha256": "ba6f379333cc2c468054ca33e6ad7457387d9194e2b11c9debe6539654ed8eec"
+  },
+  "verified_state_artifact": {
+    "bytes": 5954,
+    "id": 16638511397,
+    "sha256": "2f8ab2027ba9ecacef97a739946a3ffe8a51e01f0a94a1533677c70696f54c21"
+  }
+}

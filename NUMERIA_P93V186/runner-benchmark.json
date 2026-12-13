@@ -1,0 +1,182 @@
+{
+  "schema": "NUMERIA.P93V186.RUNNER_MEASUREMENTS.1",
+  "cylindrical_full_new_panel": {
+    "schema": "NUMERIA.P93V186.SHARED_BATCH.1",
+    "bits": 768,
+    "panel_indices": [
+      144
+    ],
+    "method": "moments",
+    "backend": "cylindrical",
+    "block_size": 24,
+    "GL_rule_archive_check": false,
+    "GL_rule_replay": {
+      "rule_document_sha256": "492462a3d23b48aa0383b8cbdebe26de2a1eb482b15f738b81c8aaf18be18fd5",
+      "canonical_rows_sha256": "18d1e6b90541d7bc70e545a41b4bf30ca89392024df8d01983264319f18795c8",
+      "canonical_schedule_sha256": "3e8b9fe980436e7e6be240c44f91d89cb0cdcbf8672ffcd0b98a94c475f06539",
+      "root_count": 144,
+      "moments_checked": 288,
+      "panel_count": 349,
+      "max_moment_width_exact": "442886575086948426773639263534568177033682823597266270765/388129523075177233787244872115625638814221504279174152784763009506512738171594221582719602207161619487621932674282768301542895011028703597861071818760295284801113744005212476387566321407899611206315749798429117187723211713454014464",
+      "fresh_arb_nodes_matched": 144,
+      "fresh_arb_weights_matched": 144,
+      "GL144_source_binding": true
+    },
+    "cylindrical_source_bessel_values": 38784,
+    "cylindrical_source_precision_counts": {
+      "1536": 38784
+    },
+    "shared_preparation_runs": 1,
+    "shared_preparation_seconds": 84.61516195800141,
+    "new_panels": 1,
+    "new_GL_nodes": 144,
+    "panels": [
+      {
+        "panel": 144,
+        "GL_nodes": 144,
+        "reused": false,
+        "sha256": "ab4687d0c35fd615fcbfc387e6e103f64151d524ed955a7509f92565a544cdd3",
+        "artifact_bytes": 7080650,
+        "archived_C_or_D_compared": false,
+        "checkpoint_has_unpinned_C": false,
+        "direct_node_spot_checks": 4,
+        "direct_response_intersections": 5296,
+        "cylindrical_spot_values": 0,
+        "cylindrical_precision_counts": {},
+        "all_cylindrical_GL_values": 187200,
+        "cylindrical_GL_precision_counts": {
+          "1536": 187200
+        },
+        "full_cylindrical_evaluation": true,
+        "historical_recurrence_used_for_every_GL_node": true,
+        "moments_spot_seconds": 3.127075975997286,
+        "direct_spot_seconds": 0.048200052999163745,
+        "nodal_computation_seconds": 114.13491225100006,
+        "blocked_product_seconds": 0.8474445440006093,
+        "single_product_seconds": 0.6271480100003828,
+        "timings_include_artifact_seconds": 117.0234413529979
+      }
+    ],
+    "total_seconds": 201.66148698799952,
+    "head650_release": false,
+    "crossing_certified": false,
+    "RH_certified": false
+  },
+  "historical_recurrence_diagnostic": {
+    "schema": "NUMERIA.P93V186.SHARED_BATCH.1",
+    "bits": 768,
+    "panel_indices": [
+      144,
+      145
+    ],
+    "method": "moments",
+    "block_size": 24,
+    "GL_rule_archive_check": false,
+    "shared_preparation_runs": 1,
+    "shared_preparation_seconds": 55.551080544002616,
+    "new_panels": 2,
+    "new_GL_nodes": 288,
+    "panels": [
+      {
+        "panel": 144,
+        "GL_nodes": 144,
+        "reused": false,
+        "sha256": "32d86580ee11b9372620088226774f7f6d3668768e865a9753fed00580ba0743",
+        "artifact_bytes": 7080581,
+        "archived_C_or_D_compared": false,
+        "checkpoint_has_unpinned_C": false,
+        "direct_node_spot_checks": 4,
+        "direct_response_intersections": 5296,
+        "cylindrical_spot_values": 16,
+        "cylindrical_precision_counts": {
+          "1536": 16
+        },
+        "historical_recurrence_used_for_every_GL_node": true,
+        "moments_spot_seconds": 0.008464532995276386,
+        "direct_spot_seconds": 0.04909960599979968,
+        "nodal_computation_seconds": 0.4405652480018034,
+        "blocked_product_seconds": 0.8445665930012183,
+        "single_product_seconds": 0.5249723540000559,
+        "timings_include_artifact_seconds": 3.0443265680005425
+      },
+      {
+        "panel": 145,
+        "GL_nodes": 144,
+        "reused": false,
+        "sha256": "bb287ace9c10a6602c44a70fdac414a04df2da3b79c08840d8dc3aaf9c4dde47",
+        "artifact_bytes": 7080174,
+        "archived_C_or_D_compared": false,
+        "checkpoint_has_unpinned_C": false,
+        "direct_node_spot_checks": 4,
+        "direct_response_intersections": 5296,
+        "cylindrical_spot_values": 16,
+        "cylindrical_precision_counts": {
+          "1536": 16
+        },
+        "historical_recurrence_used_for_every_GL_node": true,
+        "moments_spot_seconds": 0.008554186999390367,
+        "direct_spot_seconds": 0.04680974900475121,
+        "nodal_computation_seconds": 0.3743935230013449,
+        "blocked_product_seconds": 0.7961877259986068,
+        "single_product_seconds": 0.5196491690003313,
+        "timings_include_artifact_seconds": 2.9099238320013683
+      }
+    ],
+    "total_seconds": 61.52706446499724,
+    "head650_release": false,
+    "crossing_certified": false,
+    "RH_certified": false
+  },
+  "optimized_resume": {
+    "schema": "NUMERIA.P93V186.SHARED_BATCH.1",
+    "bits": 768,
+    "panel_indices": [
+      144
+    ],
+    "method": "moments",
+    "backend": "cylindrical",
+    "block_size": 24,
+    "GL_rule_archive_check": false,
+    "GL_rule_replay": null,
+    "cylindrical_source_bessel_values": 0,
+    "cylindrical_source_precision_counts": {},
+    "shared_preparation_runs": 0,
+    "shared_preparation_seconds": 0.0,
+    "new_panels": 0,
+    "new_GL_nodes": 0,
+    "panels": [
+      {
+        "panel": 144,
+        "reused": true,
+        "sha256": "ab4687d0c35fd615fcbfc387e6e103f64151d524ed955a7509f92565a544cdd3"
+      }
+    ],
+    "total_seconds": 0.39475375300025917,
+    "head650_release": false,
+    "crossing_certified": false,
+    "RH_certified": false
+  },
+  "cylindrical_and_spherical_panel144_comparison": {
+    "matrices": [
+      "raw_B",
+      "D"
+    ],
+    "checked_intervals": 66200,
+    "cylindrical_contained_in_spherical": 66200,
+    "identical_dyadic_endpoint_pairs": 66199,
+    "disjoint_intervals": 0,
+    "raw_B_contained_by_parity": [
+      30600,
+      30600
+    ],
+    "D_contained_by_parity": [
+      2500,
+      2500
+    ],
+    "comparison_against_original_C_D": false
+  },
+  "production_scheduler_checkpoint_admitted": 144,
+  "head650_release": false,
+  "crossing_certified": false,
+  "RH_certified": false
+}
