@@ -1,0 +1,58 @@
+{
+  "J_source_atoms": 384,
+  "RH_certified": false,
+  "V126_responses_sha256": "ec6f16a2fe776173daa93d74bf4a0b6847877cbb9a758a66c719f7537a90bda3",
+  "V97_head_joint_sha256": "79305a3f26ce86e22ea7debce0942b078908d32819b4b0d6a875dd914bdc9ec4",
+  "arb_bits": 768,
+  "crossing_certified": false,
+  "head650_release": false,
+  "head_identity_certified": false,
+  "original_V116_geometry_bytes_used": false,
+  "parities": [
+    {
+      "G_lower_from_intersection_dyadic": [
+        "2154090847591977411811174864958987430551200644536014706430925822961122519296838476734043992906677014725282922314974711637840920942597192344310000022252760795283458314631762663016762971532223",
+        -629
+      ],
+      "J_entries_matched": 600,
+      "J_independent_max_width_upper_dyadic": [
+        "442450559",
+        -599
+      ],
+      "V126_J_inside_fresh": 600,
+      "fresh_inside_V126_J": 0,
+      "independent_metric_floor_lower_dyadic": [
+        "1027150558277119356065356667022222247386551210659034112182104979973374614380282629363080975011194712984696828038680415934486828299807163402705192576528911969796876103702431524625096393",
+        -608
+      ],
+      "parity": 0
+    },
+    {
+      "G_lower_from_intersection_dyadic": [
+        "8571445715859554432509901892258369921415331785087723324234634151412368068566750126969921880088895189531952993109284493455810396821359594326393387086042756536565698411204093537144595848565697",
+        -631
+      ],
+      "J_entries_matched": 600,
+      "J_independent_max_width_upper_dyadic": [
+        "771604299",
+        -601
+      ],
+      "V126_J_inside_fresh": 600,
+      "fresh_inside_V126_J": 0,
+      "independent_metric_floor_lower_dyadic": [
+        "32697470534742562990226371354135017095242812290526288315714394193315002702967644222144782562594967611434757206380022023986093127522886636071752117485209489961874765057388655844148523105",
+        -613
+      ],
+      "parity": 1
+    }
+  ],
+  "prepared_archive_sha256": "4c2ee26a2e82351d3d849eb42c9dfad0dae14d64b5d448c37e1a4504f49da937",
+  "prepared_artifact_id": 16018465470,
+  "prepared_head_member_sha256": "1f29c3325414be649e88c8eec36b45cab442a7b1a3124b9163827d99af1e4f82",
+  "reported_original_V116_geometry_sha256": "d06551f9852ace7d664244549e08bab5af972821559c7993282f4a7685234c03",
+  "schema": "NUMERIA.P93V186F.PREPARED_GEOMETRY.1",
+  "verified_preparation_members": {
+    "nodes.json": "1733f156e8f2c684d1304e81fc59d3e852f02ccb6236603ae5059121504cdc9a",
+    "refined-gram.json": "04ed6e3d3e7c5cc0d7b149da798657372130f13bf0ae9b2770ad03152e22e68a"
+  }
+}

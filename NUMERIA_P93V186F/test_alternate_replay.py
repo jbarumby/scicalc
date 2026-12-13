@@ -6,6 +6,7 @@ from NUMERIA_P93V185B import checkpoints
 
 from .alternate_replay import block_cholesky, freeze_factor, v97_heads
 from .compare_archived_panel import group
+from .geometry_replay import replay as replay_geometry
 from .schur import positivity
 
 
@@ -26,6 +27,8 @@ class IndependentCoordinateTests(TestCase):
     def test_factor_and_historical_group_adversarial_source(self):
         with self.assertRaisesRegex(ValueError,"authentic original V97 archive"):
             v97_heads(b"changed")
+        with self.assertRaisesRegex(ValueError,"original V97 preparation ZIP"):
+            replay_geometry(b"changed")
         p = 167
         lo,hi,band = checkpoints.grid()[p]
         shape = {key:(1,1) for key in checkpoints.SHAPES}

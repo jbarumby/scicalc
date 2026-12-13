@@ -24,3 +24,7 @@ RH_certified=false
 Spherical checkpoint validation reproduced 35712 nodal indices and matching original V182 accumulated D, normal and -O identical
 Initial CI 49053539853 failed on uninstalled NumPy; workflow dependencies corrected
 CI 49053809673 passed both test modes and byte-exact analytic replay
+V97 preparation and V97 full joint used the same pinned prepared.json.gz member
+Fresh rational 384-node preparation and Arb replay enclosed all 1200 V126 entries of J
+G lower bounds exceed 0.9669 and 0.9618; original V116 bytes remain a separate provenance gate
+CI 49054046577 passed Python normal, optimized and the analytic byte-for-byte check

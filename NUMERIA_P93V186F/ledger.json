@@ -1,0 +1,36 @@
+{
+  "analytic_omission_discrete_bound_verified_given_geometry": 95,
+  "base_commit": "b25a8ea2690c23c7285003f14b12b793c7a7163e",
+  "conditional_positive_residual_both_parities": true,
+  "final_flags": {
+    "GL144_source_binding": false,
+    "RH_certified": false,
+    "analytic_budget_certified": false,
+    "checkpoint_payloads_replayed": false,
+    "crossing_certified": false,
+    "finite_matrix_even_certified": false,
+    "finite_matrix_odd_certified": false,
+    "head650_release": false,
+    "head_identity_certified": false,
+    "historical_additions_replayed": false,
+    "independent_enriched_integrand_replayed": false
+  },
+  "localized_raw_panels_included_in_independent_coordinates": 6,
+  "new_original_comparison_panels": 0,
+  "new_raw_panels_authenticated": 20,
+  "prepared_geometry_J_entries_verified": 1200,
+  "receipts_sha256": {
+    "alternate-certificate.json": "c46a61c3991b32968163679151fa1c6154638e4ca22a5495df1e9345e679df54",
+    "analytic-omissions.json": "cac5ffc6b7144cf99bc1e49f517186fe10f3e962a2061e22cbb2fa5420491184",
+    "geometry-replay.json": "97ef7b8b31ca35897beea1537c309207b7b4de8add652261b01f4c7343593be5",
+    "historical-state.json": "b40ed03057c5c9dc7a2edd2e2ce3b80401a69991921834d200bed66033aee39e",
+    "omission-sum.json": "bed833e8c88f85a2e810810d227bf6d6927fe285bbb551dc7810a79459dbdb38",
+    "panels-ci-ledger.json": "9d4a313602893a815e593029273ce0aa0be6343d6b76316364c24c7cdcd2e6c1",
+    "run-49048256822-audit.json": "619f08aad56b6348da766e1332084eb81971029c13b8f54a9f7fc93744571188",
+    "spherical-checkpoint-replay.json": "b756f2a1bdeed6798a040a4743e3f60c2ff5ec5457a3c70a24cc7c2c1a77a685"
+  },
+  "reported_historical_groups_replayed": 285,
+  "reported_historical_links_replayed": 40,
+  "reported_original_comparison_panels": 56,
+  "schema": "NUMERIA.P93V186F.CLOSURE_LEDGER.1"
+}

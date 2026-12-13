@@ -18,6 +18,7 @@ sha256sum -c NUMERIA_P93V186F/SHA256SUMS
 python -m unittest discover -s NUMERIA_P93V186F -t . -v
 python -O -m unittest discover -s NUMERIA_P93V186F -t . -v
 python -m NUMERIA_P93V186F.analytic_omissions --out analytic.json
+python -m NUMERIA_P93V186F.geometry_replay --prepared-zip v97-prepared.zip --out geometry.json
 python -m NUMERIA_P93V186F.audit_run --archives actions-zips --output ci.json --ledger ledger.json
 python -m NUMERIA_P93V186F.include_omissions --checkpoint-dir omitted-zips --out omission.json
 python -m NUMERIA_P93V186F.compare_archived_panel --panel 167 --raw-panel panel-167.json.gz \
