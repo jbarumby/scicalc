@@ -1,0 +1,56 @@
+name: NUMERIA P93 V186L exceptional debit replay
+on:
+  push:
+    branches: [numeria-p93v186l-exceptional-replay]
+    paths: ['.github/workflows/p93v186l-exceptional.yml', 'NUMERIA_P93V186L/replay_exceptional.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  exceptional-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /NUMERIA_P93V186L/**
+      - uses: actions/checkout@v4
+        with:
+          ref: f0be347e9bf33ce37e1e094308253d61df189557
+          path: historical-v97
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /NUMERIA_P93V*/*.py
+            /NUMERIA_P93V87/**
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'python-flint==0.9.0' 'numpy==2.3.5' 'scipy==1.17.0'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47713210317
+          name: prepared
+          path: prepared
+      - name: Replay historical source
+        env:
+          PYTHONPATH: ./historical-v97
+        run: |
+          set -euo pipefail
+          test "$(git -C historical-v97 rev-parse HEAD)" = f0be347e9bf33ce37e1e094308253d61df189557
+          python -O -u NUMERIA_P93V186L/replay_exceptional.py
+          test -s exceptional-results/summary.json
+          test -s exceptional-results/exceptional-0.json.gz
+          test -s exceptional-results/exceptional-1.json.gz
+          (cd exceptional-results && sha256sum *.json *.json.gz > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v186l-exceptional-replay
+          path: exceptional-results/
+          if-no-files-found: warn
