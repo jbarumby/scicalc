@@ -159,7 +159,7 @@ def encode(witness):
     return json.dumps(witness,sort_keys=True,separators=(",",":"),allow_nan=False).encode()
 
 
-def upper_shift(head, head_metric, cross, d, gram, nu, h, *, debit, positive_head=False):
+def upper_shift(head, head_metric, cross, d, gram, nu, h, *, debit, positive_head=False, witness_out=None):
     # Use the exact metric on the upper block. The trace bound supplies b for
     # the residual remainder without interval inversion of the full family.
     eye = _identity(head.nrows())
@@ -187,6 +187,10 @@ def upper_shift(head, head_metric, cross, d, gram, nu, h, *, debit, positive_hea
         require(ld.certified, "residual Schur LDL inconclusive")
         result["head_Cholesky_min_pivot_lower_dyadic"] = _dyadic(pivot)
         result["Schur_LDL_min_pivot_lower_dyadic"] = _dyadic(ld.decisive_lower)
+    if witness_out is not None:
+        result["witness_file_sha256"] = witness_out({"schema":"NUMERIA.P93V186F.DYADIC_RESIDUAL_WITNESS.1",
+            "shift_exact":str(h), "fractional_bits":700, "shape":[w.nrows(),w.ncols()],
+            "solution_exact":[[str(w[i,j]) for j in range(w.ncols())] for i in range(w.nrows())]})
     return result
 
 
@@ -219,14 +223,16 @@ def calculate(heads, base, local, witness_out=None):
             b_tail = _sym(d0+d1-(c1.transpose()*c1)/(_ball(cap)*old_lower))
             b_head = head-_ball(cap)*head
             strategy_b = upper_shift(b_head,head_metric,c0,b_tail,g,nu,h,debit=REST)
-            strategy_c = upper_shift(head,head_metric,c0+c1,d0+d1,g,nu,h,debit=REST,positive_head=True)
+            residual_writer = None if witness_out is None else lambda obj: witness_out(p,"X",obj)
+            strategy_c = upper_shift(head,head_metric,c0+c1,d0+d1,g,nu,h,debit=REST,positive_head=True,
+                                     witness_out=residual_writer)
             sectors.append({"parity":p,"new_R_norm_squared_upper_exact":str(nu),
                             "new_R_witness_sha256":sha256(encode(witness)).hexdigest(),
                             "six_panel_joint_upper_exact":str(cap),"six_panel_norm_method":method,"six_panel_norm_trials":trials,
                             "previous_budget":prior,"strategy_A_scalar":strategy_a,
                             "strategy_B_matrix_young":strategy_b,"strategy_C_direct":strategy_c})
             if witness_out is not None:
-                witness_out(p,witness)
+                sectors[-1]["factor_witness_file_sha256"] = witness_out(p,"R",witness)
     return {"schema":"NUMERIA.P93V186F.INDEPENDENT_COORDINATES.1","old_V97_joint_sha256":V97_JOINT_SHA,
             "worker_sha256":list(WORKERS),"GL144_nodal_panels":254,"parities":sectors,
             "historical_R_used":False,"historical_C_used":False,
@@ -241,13 +247,22 @@ def main():
     cli.add_argument("--workers",type=Path,nargs=2,required=True)
     cli.add_argument("--checkpoint-dir",type=Path,required=True)
     cli.add_argument("--out",type=Path,required=True)
+    cli.add_argument("--witness-dir",type=Path)
     args = cli.parse_args()
     heads = v97_heads(args.v97_final.read_bytes())
     base = raw_sweep(args.v182,args.workers)
     entries = zip_entries(read_json(INPUTS)["artifacts"],lambda row: (
         args.checkpoint_dir/f"v186d-panel-{row['panel']}.zip").read_bytes())
     local, _ = audit_entries(entries)
-    atomic_json(args.out,calculate(heads,base,local))
+    def write_witness(parity,name,record):
+        args.witness_dir.mkdir(parents=True,exist_ok=True)
+        path = args.witness_dir/f"parity-{parity}-{name}.json.gz"
+        compressed = gzip.compress(encode(record),compresslevel=3,mtime=0)
+        temporary = path.with_suffix(".part")
+        temporary.write_bytes(compressed)
+        temporary.replace(path)
+        return sha256(compressed).hexdigest()
+    atomic_json(args.out,calculate(heads,base,local,write_witness if args.witness_dir else None))
 
 
 if __name__ == "__main__":

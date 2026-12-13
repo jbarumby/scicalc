@@ -1,0 +1,23 @@
+V186-F
+Base V186-E b25a8ea2690c23c7285003f14b12b793c7a7163e
+V97 original Actions artefact 16022617125 ZIP and joint.json.gz authenticated
+CI 49049115564 six omission artefacts authenticated
+864 GL144 nodes and 397200 raw B/D intervals
+Six-panel exact dyadic sum replayed identically under Python normal and -O
+CI 49048256822 11 ZIPs authenticated, 20 panels, 2880 nodes, 1324000 B/D intervals
+Batch and accumulated ledgers reproduced byte-exact under Python normal and -O
+Independent 95-panel analytic bound reproduced identically under Python normal and -O
+Alternate replay under Python -O
+  six authenticated omissions 4.79 seconds elapsed
+  248 old panels 6.30 seconds elapsed
+  V97 heads authenticated 12.75 seconds elapsed
+  both parities localized inclusion 314.58 seconds elapsed
+  strategy A scalar, B matrix Young and C direct passed at the same tested h
+  strategy C leading directed Cholesky and residual Schur interval LDL passed for both parities
+  alternate-certificate.json SHA-256 c46a61c3991b32968163679151fa1c6154638e4ca22a5495df1e9345e679df54
+15 unit tests each in Python normal and optimized
+Historical C/D comparison for 167–186 pending original archives and original R
+No original V186-E exact endpoint package or historical R candidate substitution used
+head650_release=false
+crossing_certified=false
+RH_certified=false

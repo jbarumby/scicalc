@@ -43,6 +43,19 @@ As duas versões usam o teto arquivado da V182 e os tetos espectrais publicados 
 
 Todos os números são margens físicas condicionais. O refinamento da busca escalar e o uso de \(G\) elevam o ponto testado da V185-B em aproximadamente 2,354% na paridade par e 0,4545% na ímpar com os tetos V186-E. A troca de reserva para os tetos V186-E na mesma busca eleva o piso físico em aproximadamente \(1{,}19335\,10^{-120}\) e \(4{,}03755\,10^{-116}\), respectivamente. Os valores permanecem próximos da metade das margens publicadas na rota com a cabeça completa da V186-B/C. Python normal e `-O` produziram os mesmos bytes. [Certificado com extremos exatos](scalar-replay.json)
 
+## Teste efetivo com a cabeça inteira e coordenadas regeneradas
+
+O `joint.json.gz` V97 foi autenticado e forneceu os recintos físicos completos de ordem 612. A proposta triangular $R'$ foi congelada na malha $2^{-800}$ e a congruência $R'^*H_0 R'$ foi verificada nos recintos. A matriz superior deslocada usa $R'^*R'$ completo. Os recintos brutos vieram dos dois checkpoints esféricos autenticados para os 248 painéis, combinados com a soma dos seis painéis omitidos. Os produtos $R'^*B$ foram feitos em inteiros FLINT dirigidos. O teste de ordem 50 com ambos os sinais recalculou os débitos exatos da estratégia A nas coordenadas novas, sem tomar os decimais publicados como entradas.
+
+| Paridade | Deslocamento físico testado | Schur A uniforme | Schur B Young | Schur C direto |
+| --- | ---: | ---: | ---: | ---: |
+| Par | $7{,}7143109740580357\times10^{-113}$ | $2{,}388397974\times10^{-4}$ | $2{,}388421193\times10^{-4}$ | $2{,}395430034\times10^{-4}$ |
+| Ímpar | $2{,}3601800791511813\times10^{-108}$ | $1{,}125915350\times10^{-5}$ | $1{,}126085801\times10^{-5}$ | $1{,}177339815\times10^{-5}$ |
+
+Os valores da tabela são exibições arredondadas dos extremos exatos do JSON. O teste anterior com o débito V182 deu aproximadamente $2{,}36702\times10^{-4}$ e $8{,}78360\times10^{-6}$ nesses mesmos deslocamentos. Comparado com A, C elevou o piso suficiente de Schur em aproximadamente 0,294% no par e 4,57% no ímpar. Os deslocamentos físicos certificados condicionalmente excedem os números publicados na V186-C por cerca de uma parte por milhão. As três estratégias passaram nesse ponto. Essa observação mede o ganho no Schur com $h$ fixo. A diferença entre os melhores pisos físicos de cada estratégia requer uma busca separada em $h$.
+
+As duas estratégias que incluem $D_o$ conservam seu sinal. A estratégia B aplicou $T=\rho R'^*H_0R'$ com $\rho$ igual ao teto recalculado da norma conjunta, usando o piso dirigido da cabeça para majorar a inversa de $T$. A estratégia C somou $C_o$ e $D_o$ e passou pela Cholesky intervalar da cabeça deslocada e pelo LDL intervalar do complemento residual. O certificado mantém as hipóteses de identidade analítica do operador. Os resultados usam as novas coordenadas e o acumulado bruto independente. [Dados e testemunhos determinísticos](alternate-certificate.json) · [Verificador](alternate_replay.py)
+
 ## Reprodução
 
 ```sh
