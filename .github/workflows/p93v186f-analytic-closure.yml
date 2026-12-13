@@ -1,0 +1,42 @@
+name: NUMERIA P93 V186F analytical audit
+
+on:
+  push:
+    branches: [numeria-p93v186f-analytic-closure]
+    paths:
+      - .github/workflows/p93v186f-analytic-closure.yml
+      - NUMERIA_P93V186F/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  analytical-audit:
+    if: github.repository == 'jbarumby/scicalc' && github.ref == 'refs/heads/numeria-p93v186f-analytic-closure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /NUMERIA_P93V*/**/*.py
+            /NUMERIA_P93V18[356]*/**
+            /NUMERIA_P93V127/evidence/**
+            /NUMERIA_P93V129/evidence/**
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'python-flint==0.9.0'
+      - name: Test proof routines and replay the analytic debit
+        run: |
+          set -euo pipefail
+          sha256sum -c --quiet NUMERIA_P93V186F/SHA256SUMS
+          python -m unittest discover -s NUMERIA_P93V186F -t . -v
+          python -O -m unittest discover -s NUMERIA_P93V186F -t . -v
+          python -m NUMERIA_P93V186F.analytic_omissions --out normal.json
+          python -O -m NUMERIA_P93V186F.analytic_omissions --out optimized.json
+          cmp normal.json optimized.json
+          cmp normal.json NUMERIA_P93V186F/analytic-omissions.json

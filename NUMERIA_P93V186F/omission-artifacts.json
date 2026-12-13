@@ -1,0 +1,188 @@
+{
+  "GL144_panel_nodes_represented": 864,
+  "RH_certified": false,
+  "archived_analytical_debit_receipt_used": false,
+  "artifacts": [
+    {
+      "GL144_binding_report_sha256": "84d35c9a478c5c3011b3753468d700310adda49fcb629cd455ed0d7dd16b9d8d",
+      "GL144_panel_nodes": 144,
+      "artifact_id": 16649175371,
+      "artifact_name": "v186d-panel-103",
+      "checkpoint_member": "panel-103.json.gz",
+      "checkpoint_sha256": "05e29cd05abbd9dff302602ed98019df1b08eea344f3c61c6df07beae6952d18",
+      "interval": [
+        "624",
+        "640"
+      ],
+      "job_id": 150873630282,
+      "ledger_sha256": "f5f6e28c32b50aa1ff241735e89e704e7fac0b96e8c6b3939bf445dd7e972c46",
+      "panel": 103,
+      "raw_B_D_checkpoint_size_bytes": 11026240,
+      "raw_B_D_entries": 66200,
+      "raw_B_D_entries_by_block": {
+        "0_B": 30600,
+        "0_D": 2500,
+        "1_B": 30600,
+        "1_D": 2500
+      },
+      "raw_D_opposite_interval_pairs_overlapping": 2450,
+      "zip_bytes": 11031478,
+      "zip_sha256": "56542469f4728f622dc7db1c3b489b56c54a210dc19dc485e9a46f5ecc87fce6"
+    },
+    {
+      "GL144_binding_report_sha256": "84d35c9a478c5c3011b3753468d700310adda49fcb629cd455ed0d7dd16b9d8d",
+      "GL144_panel_nodes": 144,
+      "artifact_id": 16649050258,
+      "artifact_name": "v186d-panel-104",
+      "checkpoint_member": "panel-104.json.gz",
+      "checkpoint_sha256": "576cd84ff82f8a5146f2be4e7dc368cbcc3bacc7ae448d5218e9b891df686ecd",
+      "interval": [
+        "640",
+        "656"
+      ],
+      "job_id": 150873630137,
+      "ledger_sha256": "03d5c091ec77e390ff4eb7390e37ee1db72fff8ad86fd9dd3f26cb731010c3b4",
+      "panel": 104,
+      "raw_B_D_checkpoint_size_bytes": 10819293,
+      "raw_B_D_entries": 66200,
+      "raw_B_D_entries_by_block": {
+        "0_B": 30600,
+        "0_D": 2500,
+        "1_B": 30600,
+        "1_D": 2500
+      },
+      "raw_D_opposite_interval_pairs_overlapping": 2450,
+      "zip_bytes": 10824418,
+      "zip_sha256": "9d5af9e9b6005a794e0897c4ba4e92db44344e12ee8e94d3263f0f884d87277b"
+    },
+    {
+      "GL144_binding_report_sha256": "84d35c9a478c5c3011b3753468d700310adda49fcb629cd455ed0d7dd16b9d8d",
+      "GL144_panel_nodes": 144,
+      "artifact_id": 16648712269,
+      "artifact_name": "v186d-panel-105",
+      "checkpoint_member": "panel-105.json.gz",
+      "checkpoint_sha256": "8244f297084bf34886359632744063eae8971578bf5c3d347bd3a9eaec8803b3",
+      "interval": [
+        "656",
+        "672"
+      ],
+      "job_id": 150873630299,
+      "ledger_sha256": "a1a0f2ade5f3af1d11b68eb495d7ab38600ac33a62426996ece4b98322e235ca",
+      "panel": 105,
+      "raw_B_D_checkpoint_size_bytes": 10648257,
+      "raw_B_D_entries": 66200,
+      "raw_B_D_entries_by_block": {
+        "0_B": 30600,
+        "0_D": 2500,
+        "1_B": 30600,
+        "1_D": 2500
+      },
+      "raw_D_opposite_interval_pairs_overlapping": 2450,
+      "zip_bytes": 10653380,
+      "zip_sha256": "b86a2ababcd857edc25bf2947c9e3108205f2098412f0a21560438aee62b21d9"
+    },
+    {
+      "GL144_binding_report_sha256": "84d35c9a478c5c3011b3753468d700310adda49fcb629cd455ed0d7dd16b9d8d",
+      "GL144_panel_nodes": 144,
+      "artifact_id": 16648752084,
+      "artifact_name": "v186d-panel-106",
+      "checkpoint_member": "panel-106.json.gz",
+      "checkpoint_sha256": "1e09a2f9a99ec2b7aae7596027e231a4b81ceee7bbdefd97de229e7b0b8de546",
+      "interval": [
+        "672",
+        "688"
+      ],
+      "job_id": 150873630307,
+      "ledger_sha256": "4d33822c62075acae264e8f62e87f3c9175d9d1e1838041c7bf428e79106fe0e",
+      "panel": 106,
+      "raw_B_D_checkpoint_size_bytes": 10484021,
+      "raw_B_D_entries": 66200,
+      "raw_B_D_entries_by_block": {
+        "0_B": 30600,
+        "0_D": 2500,
+        "1_B": 30600,
+        "1_D": 2500
+      },
+      "raw_D_opposite_interval_pairs_overlapping": 2450,
+      "zip_bytes": 10489092,
+      "zip_sha256": "5dddde4d744fc5fabaeb0b7065ada3b02c7c3fdbd1949c808cf79dff96bdca58"
+    },
+    {
+      "GL144_binding_report_sha256": "84d35c9a478c5c3011b3753468d700310adda49fcb629cd455ed0d7dd16b9d8d",
+      "GL144_panel_nodes": 144,
+      "artifact_id": 16649315995,
+      "artifact_name": "v186d-panel-107",
+      "checkpoint_member": "panel-107.json.gz",
+      "checkpoint_sha256": "b616d99a06f84367ef19402a85ac5c45244a1eca2a9eb1245040e946e23736bb",
+      "interval": [
+        "688",
+        "704"
+      ],
+      "job_id": 150873630306,
+      "ledger_sha256": "ea9519b1a6a11e3dcdbd0f53668f2a3a144350ed5266d8ff1b10c4724a8fe2c5",
+      "panel": 107,
+      "raw_B_D_checkpoint_size_bytes": 10343189,
+      "raw_B_D_entries": 66200,
+      "raw_B_D_entries_by_block": {
+        "0_B": 30600,
+        "0_D": 2500,
+        "1_B": 30600,
+        "1_D": 2500
+      },
+      "raw_D_opposite_interval_pairs_overlapping": 2450,
+      "zip_bytes": 10348215,
+      "zip_sha256": "c226ad0c9693f5b8ddff23fdaed4f13667c016823401282b47065f2f28fc507c"
+    },
+    {
+      "GL144_binding_report_sha256": "84d35c9a478c5c3011b3753468d700310adda49fcb629cd455ed0d7dd16b9d8d",
+      "GL144_panel_nodes": 144,
+      "artifact_id": 16649157736,
+      "artifact_name": "v186d-panel-108",
+      "checkpoint_member": "panel-108.json.gz",
+      "checkpoint_sha256": "7c25729f19f92c54cc2931b7ee2d3968a79df9105995d4458a5d8452ed28e4d2",
+      "interval": [
+        "704",
+        "720"
+      ],
+      "job_id": 150873630309,
+      "ledger_sha256": "fd39c455fdad02cb86be844354168240008e36155a991df29220b035fc46a96b",
+      "panel": 108,
+      "raw_B_D_checkpoint_size_bytes": 10186011,
+      "raw_B_D_entries": 66200,
+      "raw_B_D_entries_by_block": {
+        "0_B": 30600,
+        "0_D": 2500,
+        "1_B": 30600,
+        "1_D": 2500
+      },
+      "raw_D_opposite_interval_pairs_overlapping": 2450,
+      "zip_bytes": 10190993,
+      "zip_sha256": "71184b54087dc0a45a58ab6d7cb6c6416a314a8a532a59552b9c84ccd413a437"
+    }
+  ],
+  "audit_scope": "Authenticated workflow transport, internal raw checkpoints, panel/node context, exact dyadic order and opposite D interval overlap",
+  "crossing_certified": false,
+  "head650_release": false,
+  "historical_C_used": false,
+  "historical_R_used": false,
+  "panels_verified": 6,
+  "quadrature_recomputed_in_this_audit": false,
+  "raw_B_D_dyadic_endpoints_verified": 794400,
+  "raw_B_D_intervals_verified": 397200,
+  "raw_D_opposite_interval_pairs_overlapping": 14700,
+  "reported_GL144_rule_sha256": "492462a3d23b48aa0383b8cbdebe26de2a1eb482b15f738b81c8aaf18be18fd5",
+  "reported_band1_beta_exact": "386188876298203992306303450841877914271922258790267748352/164751784586317233111351294542450430137796584840438686688357146163865483330714095670985254928525541184381350982531901951049079308556478123324807177827455949354728158536997556261831789225906097827686419320812388410792564287156257903",
+  "repository": "jbarumby/scicalc",
+  "schema": "NUMERIA.P93V186F.OMISSION_ACTIONS_ARTIFACTS.1",
+  "source_basis_sha256": {
+    "gram_sha256": "04ed6e3d3e7c5cc0d7b149da798657372130f13bf0ae9b2770ad03152e22e68a",
+    "response_sha256": "ec6f16a2fe776173daa93d74bf4a0b6847877cbb9a758a66c719f7537a90bda3",
+    "source_nodes_sha256": "1733f156e8f2c684d1304e81fc59d3e852f02ccb6236603ae5059121504cdc9a"
+  },
+  "v186e_local_archive_sha256_reported": "62b74d00ee38d5be4abde3616c08614605a1249a2a90d14cbfaba5b914e9f86b",
+  "v186e_local_archive_verified": false,
+  "v186e_public_report_commit_sha": "b25a8ea2690c23c7285003f14b12b793c7a7163e",
+  "workflow": "p93v186d-omissions.yml",
+  "workflow_commit_sha": "c257f794a1883c209d874ff6650c033e3432a2aa",
+  "workflow_run_id": 49049115564
+}
