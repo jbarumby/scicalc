@@ -1,0 +1,9 @@
+# NUMERIA V186-L
+
+20 panels 227–246 compared with original R (504459 C contained, 1224000 C overlap, 100000 D contained, zero disjoint). Cumulative 136/248, 19584 nodes, 9003200 entries, 3646596 C contained, 680000 D contained. V155–V152: 72 groups, 9532800 endpoints, 204 manifest entries, exact increment and accumulated equality; cumulative 546/711. Local timeout resumed.
+
+Rational V87/V85 budget: d_X approximately 1.9899740792674556, exceptional Taylor residual 1.3154488924647094e-5, finite debit 1.9903929127392324, parity exterior localization caps 1.9535729044872523 and 1.9535176909539234. All seven Chebyshev concentration upper bounds independently verified by rational exp series with directed rounding at 2048 bits; archived beta fractions, historical mu approximately 0.04642709551274765 and external edge/pole formula verified exactly. Normal and -O identical. Ordinary localization and local exceptional norms are historical premises; no independent table proof. mu pertains to complement of final 3675+12, not 662.
+
+CI 49061478916 replayed exceptional compression matrices at 768 bits. Artifact 16653009913 SHA256 ca7693dfaa140e3bc993dacce719bd19fc286a3836d6d213d3fb9c2726edd1b7, 3 manifest entries, 749088 matrix entries, transpose endpoints exactly symmetric, 288 Gram overlaps. Both global error fractions equal archived V97 exceptional loss exactly (approx 1.6135094000495708e-143). Source replay, not independent reconstruction of entire V97 head nor direct comparison with an archived isolated exceptional matrix. No new shift tested.
+
+Local package NUMERIA_P93V186L_LOCALIZACAO_EXCEPCIONAL.zip SHA256 377739f4bcd67a049087a2181dd1441ffaa8b2bb2ee66a2358ad226f9601e408, 57 manifest entries. Large exceptional artifact separate. Original historical inputs excluded. All global certification and release flags false, main unchanged.
