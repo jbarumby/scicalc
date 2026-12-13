@@ -21,3 +21,6 @@ No original V186-E exact endpoint package or historical R candidate substitution
 head650_release=false
 crossing_certified=false
 RH_certified=false
+Spherical checkpoint validation reproduced 35712 nodal indices and matching original V182 accumulated D, normal and -O identical
+Initial CI 49053539853 failed on uninstalled NumPy; workflow dependencies corrected
+CI 49053809673 passed both test modes and byte-exact analytic replay

@@ -54,8 +54,18 @@ $$
 
 Para $X=\zeta I$ e tetos $b\ge\|C_X\|$, $d\ge\|D_X\|$, obtém-se a escolha suficiente $Y=(d+b^2/\zeta)I$. O teto escalar bilateral da V186-D é a solução $\rho\ge d$ de $\rho(\rho-d)\ge b^2$. Se os intervalos assinados são conhecidos, a forma de ordem 50 usa a direção e o sinal dos blocos. Por exemplo, para $C_X=(3/5,0)^*$ e $D_X=1/5$, a escolha $\rho=3/5$ dá $3/25$ no teste inferior e $-3/25$ no superior. Portanto a cota necessária para minorar já vale nesse exemplo, enquanto a cota bilateral de mesmo valor falha. Esse exemplo é uma verificação algébrica, sem dados históricos.
 
+A imagem de $\Delta_X$ está contida em $\operatorname{ran} C_X\oplus\mathbb R^{50}$. Seu posto é no máximo 100. Se $P$ projeta exatamente sobre $\operatorname{ran}C_X$, é possível aplicar Young apenas nesse suporte, obtendo
+
+$$
+\Delta_X\succeq\operatorname{diag}(-\zeta P,D_X-C_X^*C_X/\zeta).
+$$
+
+Para um projetor aproximado proposto por colunas diádicas $Y$ de posto verificado, defina $P=Y(Y^*Y)^{-1}Y^*$. Com $\epsilon,\zeta>0$, use $T=\zeta P+\epsilon(I-P)$. O débito no bloco novo é a soma de dois Grams separados, $C_X^*P C_X/\zeta+C_X^*(I-P)C_X/\epsilon$. Assim a componente fora do subespaço continua coberta mesmo com recintos largos. A execução V186-F usou $T=\rho A_{R'}$ na estratégia B. A variante de projetor é uma opção demonstrada para um orçamento direcional ulterior.
+
 ## Uso do débito e alcance das evidências
 
 Há duas rotas para incorporar os seis painéis. A primeira mantém o acumulado parcial e aplica uma vez o débito diretamente verificado, escalar ou direcional. A segunda soma os recintos de $C_X,D_X$ ao acumulado e usa os raios resultantes no teste, recuperando o sinal dos painéis. Em ambas permanecem a cota das 95 omissões analíticas, a borda faltante, a ponte beta aplicável e o resto GL144 da regra completa já incluído na perda física histórica. A antiga reserva agregada de omissão é substituída pelas parcelas novas correspondentes. Qualquer redução de débito precisa de verificação com o mesmo $h\operatorname{diag}(R^*R,G)$ e o mesmo operador.
 
 O relatório V186-E indica tetos espectrais diretos de aproximadamente $2{,}474765780710024\times10^{-9}$ e $1{,}720262542006615\times10^{-9}$. Essas aproximações resumem seus recintos, com valores inferiores aos limites publicados a partir dos recibos V186-D. O ZIP V186-E informado tem SHA-256 `62b74d00ee38d5be4abde3616c08614605a1249a2a90d14cbfaba5b914e9f86b` e o V186-D tem `72d0f66d5cc75a464e87f7cfc36098491f95f27767754554859132c81bff6b33`. A revisão pública atual permite conferir os relatos e o teste matemático. Os recintos e recibos originais desses dois ZIPs são necessários para uma nova execução de inclusão sobre seus valores. O painel 144 citado na V186-E é um recálculo independente de um painel montado e fica fora das seis omissões. [Relato dos recibos](../NUMERIA_P93V186D/README.md) · [Relato dos blocos diretos](../NUMERIA_P93V186E/README.md)
+
+A V186-F executou a inclusão direta com o fator reconstruído $R'$ e os $B,D$ independentes. O teste bilateral de ordem 50 produziu cotas racionais $2474765780710023/10^{24}$ e $344052508401323/(2\,10^{23})$ para o débito dos seis painéis nas novas coordenadas. A estratégia C usou os próprios blocos e preservou o teto residual exato $2\,10^{-29}+10^{-11}+10^{-214}$. Os dois testes residuais físicos passaram nessas coordenadas, sujeitos às hipóteses de vínculo analítico. [Normas e Schur](alternate-certificate.json) · [Prova condicional](PROOF.md)
