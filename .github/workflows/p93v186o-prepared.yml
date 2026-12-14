@@ -1,0 +1,66 @@
+name: NUMERIA P93 V186O prepared head replay
+on:
+  push:
+    branches: [numeria-p93v186o-prepared-head-replay]
+    paths: ['.github/workflows/p93v186o-prepared.yml','NUMERIA_P93V186O/replay_prepared.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [control, full]
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /NUMERIA_P93V186O/**
+      - uses: actions/checkout@v4
+        with:
+          ref: f0be347e9bf33ce37e1e094308253d61df189557
+          path: historical-v97
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /NUMERIA_P93V*/*.py
+            /NUMERIA_P93V87/**
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'python-flint==0.9.0' 'numpy==2.3.5' 'scipy==1.17.0'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47713210317
+          name: prepared
+          path: prepared
+      - uses: actions/download-artifact@v4
+        if: matrix.mode == 'full'
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49061478916
+          name: v186l-exceptional-replay
+          path: exceptional
+      - name: Replay authenticated source
+        env:
+          PYTHONPATH: ./historical-v97
+        run: |
+          set -euo pipefail
+          test "$(git -C historical-v97 rev-parse HEAD)" = f0be347e9bf33ce37e1e094308253d61df189557
+          python -u NUMERIA_P93V186O/replay_prepared.py ${{ matrix.mode }}
+          (cd prepared-head-results && sha256sum *.json *.json.gz > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v186o-${{ matrix.mode }}
+          path: prepared-head-results/
+          if-no-files-found: warn
