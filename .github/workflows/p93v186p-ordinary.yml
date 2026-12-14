@@ -1,0 +1,49 @@
+name: NUMERIA P93 V186P GL24 archive replay
+on:
+  push:
+    branches: [numeria-p93v186p-ordinary-archive-replay]
+    paths: ['.github/workflows/p93v186p-ordinary.yml','NUMERIA_P93V186P/replay_ordinary_archives.py','NUMERIA_P93V186P/artifacts.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  archive-replay:
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [95, 96, 97]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /NUMERIA_P93V186P/**
+      - uses: actions/checkout@v4
+        with:
+          ref: f0be347e9bf33ce37e1e094308253d61df189557
+          path: historical-v97
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /NUMERIA_P93V87/**
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Authenticate and sum GL24 archive endpoints
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git -C historical-v97 rev-parse HEAD)" = f0be347e9bf33ce37e1e094308253d61df189557
+          python -u NUMERIA_P93V186P/replay_ordinary_archives.py ${{ matrix.version }}
+          (cd ordinary-replay-results && sha256sum *.json > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v186p-ordinary-${{ matrix.version }}
+          path: ordinary-replay-results/
+          if-no-files-found: warn
