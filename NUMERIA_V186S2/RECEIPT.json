@@ -1,0 +1,54 @@
+{
+  "schema": "NUMERIA.V186S2.RECEIPT.1",
+  "run_id": 49460195371,
+  "artifact_id": 16841313445,
+  "transport_sha256": "1c766657ad1b5946232969fdc7528e8e302271a8d0c3893fe84e5be1cc03cc35",
+  "historical_factor_sha256": "b41e9bb20100581d139b8205abb033bb32545bc7cd29e5ac6df976aee6ff10ed",
+  "candidate_factor_sha256": "fcbd11caa46ecda028944f2477325593722317989c279134a204793f1d7f7d40",
+  "historical_factor_identity": false,
+  "CI_congruence_passed_both_parities": true,
+  "CI_final_hash_gate_passed": false,
+  "local_cached_interval_audit_sha256": "83edc45cd0620f2f4e49afef613364ceea88baee8d7446e281def2bfc6420566",
+  "local_increment_receipt_sha256": "86261553cb9d301e1e28ca8490f4036d3a71a9e2e19713197a26704db4858ba3",
+  "local_increment_gzip_sha256": "8feb122ec3aa37c3b2c23b5e7a325707c236c7abd214e1e8af2376bdcd45c776",
+  "panels": [
+    103,
+    104,
+    105,
+    106,
+    107,
+    108
+  ],
+  "fractional_bits": 768,
+  "local_exact_product_checks": 262,
+  "normal_and_optimized_identical": true,
+  "parities": [
+    {
+      "parity": 0,
+      "norm_squared_approx": "1.287704116855747044502487E+112",
+      "norm_squared_lt_1e114": true,
+      "baseline_cached_floor_verified": true,
+      "joint_norm_upper_rounded_up": "2.47477624e-9",
+      "cross_sha256": "2c202cb353cc3680366fe98e18fd428cd21c2b286309850e0f86341c94d2b18f",
+      "diagonal_sha256": "7ae3012c15815583e99305a0f8ef98d5576e5dd9a08ce24d3b43c0ad1ff6d389"
+    },
+    {
+      "parity": 1,
+      "norm_squared_approx": "4.209640648934390794575955E+107",
+      "norm_squared_lt_1e114": true,
+      "baseline_cached_floor_verified": true,
+      "joint_norm_upper_rounded_up": "1.72026954e-9",
+      "cross_sha256": "aa969fb1fc041882d6e77e9bb5d04ede3642ee1dbc6008422ba18b5946c2c199",
+      "diagonal_sha256": "b0a28a14e76ccc92ebaddcb186bb6b0e11eff26ef05c3757c6bc3d9b8f31812f"
+    }
+  ],
+  "local_congruence_recomputed": false,
+  "quadrature_recomputed": false,
+  "historical_blocks_shifted": false,
+  "historical_662_certified": false,
+  "L2_certified": false,
+  "L3_certified": false,
+  "head650_release": false,
+  "crossing_certified": false,
+  "RH_certified": false
+}
