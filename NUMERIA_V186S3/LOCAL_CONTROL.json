@@ -1,0 +1,43 @@
+{
+  "schema": "NUMERIA.V186S3.LOCAL_CONTROL.1",
+  "locally_verified_panels": [
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    110,
+    139,
+    145,
+    247,
+    248,
+    249,
+    250,
+    251
+  ],
+  "exact_interval_checks": 926800,
+  "transpose_overlap_checks": 34300,
+  "normal_optimized_receipts_identical": true,
+  "optimized_final_compressed_output_completed": false,
+  "sum_hashes": {
+    "0_B": "c13262a4ca76b53fd2cc95f55c9d12bd32f89fd46c5b21d9c32335778765c0ba",
+    "0_D": "1203be14ad653cb6788bdde46bd72e93b389038d14fe881f1b955f15df26798e",
+    "1_B": "b2480e0bd3a728c7cf75450e273c3efa1da9eefb80168a27f9ea41107b25b0e2",
+    "1_D": "6000468faf3776cea8647005342aa7a8225603a5856911291772c51be1e4c070"
+  },
+  "additional_panel144": {
+    "artifact_id": 16649631957,
+    "transport_sha256": "74f0c9ce175d78e8365f64889659d59e79b4a259ed8558f29dbd5790f2f8c361",
+    "checkpoint_sha256": "573dc018a7c58c8057326406540b8757836d92c876a1d30270f3a9c8eb1f5b3d",
+    "intervals_verified": 66200,
+    "transpose_overlap_checks": 2450,
+    "same_as_earlier_local_checkpoint": false
+  },
+  "catalog_panels": 162,
+  "target_panels": 254,
+  "raw_sum_complete": false,
+  "L2_certified": false,
+  "L3_certified": false,
+  "RH_certified": false
+}
