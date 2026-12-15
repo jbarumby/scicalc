@@ -1,0 +1,66 @@
+{
+  "schema": "NUMERIA.V186S16.RECEIPT.1",
+  "source_run": 49655951573,
+  "trace_jobs_success": 4,
+  "trace_sources": [
+    {
+      "id": 16935045772,
+      "sha256": "7dc61847281634c7a01f8558a1084615858996b92bc94d6dee4318fedef05437"
+    },
+    {
+      "id": 16935056779,
+      "sha256": "9136473d47989bcf859fb36d657098a9cfb7042d423dd507653bf82a9b588828"
+    },
+    {
+      "id": 16935175244,
+      "sha256": "02202f41a93d5f77366b6fd8ebc8888fab12a32cc4b8dabae10bdf690ff1d051"
+    },
+    {
+      "id": 16933103728,
+      "sha256": "683475aef9235d595ee7ae11abc345e7c9fc805dd4adaccb4e3e45a5fddaf174"
+    }
+  ],
+  "trace_panels": 17,
+  "trace_nodes": 2448,
+  "trace_spot_nodes": 68,
+  "trace_upper_rounded_up": [
+    "0.369226",
+    "0.369076"
+  ],
+  "last_band_debit_upper_rounded_up": [
+    "8.1961e-9",
+    "8.1961e-9"
+  ],
+  "trace_gate_sha256": "9e0231b258ea5a7c56c5b144407706d6766c2b511c9c15d30e49b6ada8109196",
+  "geometry_artifact": 16934648325,
+  "geometry_transport_sha256": "86c2424511cb0d462dee7273ed85760255643db13aad1985132ec19009a4806a",
+  "geometry_member_sha256": "38cf8e9e007a13427b3d0f8173b15a000ee8f0817d8df4225a097889f4691c82",
+  "source_pilot_failed": "NameError acb not imported after J completed",
+  "geometry_gate_sha256": "3471fbc1229a688465da5f3b341f0f40f252639dc7460325dc76ae81b9ac5336",
+  "metric_lower_rounded_down": [
+    "0.001871480693",
+    "0.001871966422"
+  ],
+  "geometry_entries_checked": 72000,
+  "geometry_prefix_overlaps": 1200,
+  "transfer_sha256": "49f52c3c29297ac0e8a32d411da5abdc2210991c2fe7d7124bdf3be2aad172bb",
+  "actual_debit_transfer_margin_lower": [
+    "0.5252088",
+    "0.9999779"
+  ],
+  "conditional_old_head_h_lower": [
+    "6.9891e-113",
+    "2.1379e-108"
+  ],
+  "extended_omission_bound_dimension_independent": true,
+  "normal_optimized_exact_json_match": true,
+  "invalid_cases_rejected": 17,
+  "local_package_sha256": "d5c137cc109cf406d437963357d065073da4fada3475c88279391287eccc8345",
+  "trace_nodal_arithmetic_independently_recomputed": false,
+  "response_pilot_complete": false,
+  "enlarged_operator_certified": false,
+  "operator_identity_certified": false,
+  "L2_certified": false,
+  "L3_certified": false,
+  "RH_certified": false
+}
