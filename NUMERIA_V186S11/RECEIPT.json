@@ -1,0 +1,57 @@
+{
+  "schema": "NUMERIA.V186S11.RECEIPT.1",
+  "source_run": 49639927232,
+  "final_artifacts": [
+    {
+      "id": 16929692572,
+      "sha256": "1ebef42e3b02fe23289f807cc2b68fd4825b1664249471a772fab84be469031c"
+    },
+    {
+      "id": 16928928979,
+      "sha256": "858e33939871484da0917e5a49f8f3dfb28ff95efeaac27f176794c606efab22"
+    },
+    {
+      "id": 16929962392,
+      "sha256": "f6d945f85438adf6133aa417ac65d7ae4dcb8ab4264ef337f048377a02fd3356"
+    }
+  ],
+  "raw_sum_complete": true,
+  "consolidated_panels": 254,
+  "analytic_omissions": 95,
+  "intervals_represented": 16814800,
+  "nodes_represented": 36576,
+  "raw_sha256": "cf8eac24989105a886be9fab306a17ff527c971208b967205b82b34e00dc0155",
+  "sum_hashes": {
+    "0_B": "b147ff67921f8f9f54fdca42b67da413219b99aa787c8fc7fefc2f67f4c6f842",
+    "0_D": "56d83c278529620d507c6bdc9fbb0594de44def874959901e38a7cae711e3361",
+    "1_B": "5c3aadd66d589f454a4f05e505ac2cc29a60b0c677e2940a6a0106578eb5f6b4",
+    "1_D": "bb0a7cd85b792ed2f251417bde2afc27263f36a167360204ffb2ec2d225a1086"
+  },
+  "transformed_sha256": "6e9db8055582a3adc1824b4f2ce4c80a52c79a29879804ea7456b3b784c19798",
+  "factor_sha256": "fcbd11caa46ecda028944f2477325593722317989c279134a204793f1d7f7d40",
+  "catalog_sha256": "fcab446bfcf2c555a50e35b964a26e105388798520cfb8009d7d5b8fd43293f1",
+  "chain_sha256": "43bf2a75e090758b49ded0f2a014b9ea3b4a8d5c7704c01f53fc40ea90991131",
+  "directional_result_sha256": [
+    "84dbf5cb9469e37201144489fdba2322dde85ce3ad6c92b931b468a5eb7d97f9",
+    "ad078ca681f8f05149d303a60b8a91e2a3cce6a9a6fb4e2141f5a73e2b46bb70"
+  ],
+  "conditional_positive_both": true,
+  "largest_tested_approved_theta": "99/100",
+  "conditional_physical_lower_rounded_down": [
+    "7.6881e-113",
+    "2.3517e-108"
+  ],
+  "conditional_common_lower_rounded_down": "7.6881e-113",
+  "transform_checks": 262,
+  "directional_checks": 512,
+  "normal_optimized_admission_match": true,
+  "full_real_optimized_repeat": false,
+  "monolithic_run_completed": false,
+  "staged_real_chain_completed": true,
+  "operator_identity_certified": false,
+  "historical_662_certified": false,
+  "L2_certified": false,
+  "L3_certified": false,
+  "RH_certified": false,
+  "local_package_sha256": "914d30befa8620985c9b2a961eaca295de08b1455b1d3e7089a0856cc7cd659d"
+}

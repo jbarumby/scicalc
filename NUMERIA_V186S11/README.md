@@ -1,0 +1,3 @@
+# V186-S11
+
+Complete raw assembly, 254/254, plus 95 analytically bounded omissions. Both actual candidate-coordinate Schur tests pass theta=99/100 with directed fixed dyadic LDL. Conditional common physical floor >= 7.6881e-113. Exact rational outputs, complete transformed blocks and local code are in the separately delivered package pinned by receipt. Initial monolithic execution timed out; transformation completed after OpenMP parallelization and both parity tests completed in stages, with the odd test restarted alone after a memory limit. Admission normal/-O identical; complete real arithmetic not yet repeated in optimized mode. The operator identity, historical factor identity and exterior bridge are not certified. L2/L3/RH flags remain false.
