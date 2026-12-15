@@ -1,0 +1,3 @@
+# V186-S10
+
+S9 manifest 42/42 verified and all four exact raw sum hashes reproduced. The local S10 final chain propagates Python optimization flags to child processes, binds final trial metadata to raw and transformed SHA-256 and recomputes h from pinned premises. It checks positive witness summaries and reports the common conditional floor. This is a consistency audit, not an independent proof checker for arbitrary LDL witnesses. Thirteen corrupted synthetic metadata cases rejected in both modes. Earlier exact controls repeated. Final three jobs still running with no tail artifacts available at last query. No new panels or physical floors certified. Full local package supplied separately. No new CI and all global flags false.
