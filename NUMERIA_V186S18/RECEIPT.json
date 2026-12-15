@@ -1,0 +1,58 @@
+{
+  "schema": "NUMERIA.V186S18.RECEIPT.1",
+  "source_run": 49665760244,
+  "verified_pilot_panels": [
+    110,
+    145,
+    220,
+    348
+  ],
+  "pilot_artifacts": [
+    {
+      "id": 16937723362,
+      "sha256": "2671aed2c81dcde36852b78e272571cad7986550bd665488ea9d2b05e27e8af6"
+    },
+    {
+      "id": 16938318963,
+      "sha256": "7afb08bb55bb4ffa5ca1cf9fccddb74939c64651599661dc1b0d75cd7ec4a5a8"
+    },
+    {
+      "id": 16938318970,
+      "sha256": "097b32b2140f0fc87476ea4db695c345678bf57d8de0f9257637cd4047340b42"
+    },
+    {
+      "id": 16938408578,
+      "sha256": "abaa0032e30208840846e1e1a6b14d0a03dbf92a1de0caac450b6a0dd2b5bc70"
+    }
+  ],
+  "old_raw_sha256": "cf8eac24989105a886be9fab306a17ff527c971208b967205b82b34e00dc0155",
+  "raw675_partial_sha256": "a632dcfdfe65a48685cb805a3ad0378ecc176dda484d1640209618da0b304d0b",
+  "sum_hashes": {
+    "0_B": "2ed9212a23fa32e4891c0a66847c022fa4caf038fb071ba1ff56497d8b2d920f",
+    "0_D": "96c7a9132145213eb0666e726ed83e295539d294638b596ba6b10416f42a79ba",
+    "1_B": "7738ac25b3699eb8c2a3dcbe5aee0997ea91369a1df1967f67f7da2bea4e75c5",
+    "1_D": "c445247935f01b27ff8de019b00b92c0ad9b8fb86fed331be228c4810fb1f883"
+  },
+  "intervals_verified": 137400,
+  "D_transpose_pairs_checked": 2400,
+  "nodes": 576,
+  "ci_reported_old_prefix_overlaps": 264800,
+  "ci_reported_blocked_product_overlaps": 412200,
+  "ci_reported_pilot_response_overlaps": 21984,
+  "local_bessel_recomputation": false,
+  "normal_optimized_sum_byte_identical": true,
+  "invalid_metadata_cases_rejected": 9,
+  "actual_partial_join_rejected": true,
+  "synthetic_join_passed": true,
+  "planned_remaining_panels": 250,
+  "planned_jobs": 25,
+  "old_catalog_sources": 85,
+  "local_package_sha256": "3db00782795658b4df566889486c2748eaf4052030c5e524ef36670c52488f46",
+  "raw_sum_complete": false,
+  "full_join_tested": false,
+  "operator_identity_certified": false,
+  "enlarged_operator_certified": false,
+  "L2_certified": false,
+  "L3_certified": false,
+  "RH_certified": false
+}
