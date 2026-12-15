@@ -1,0 +1,33 @@
+{
+  "schema": "NUMERIA.V186S14.RECEIPT.1",
+  "debit_source_sha256": "4e8b2771d0e5d7856c1ec02aab9d9a5336ac17358b799967a09d7bc1727951db",
+  "edge_source_sha256": "56ed17a3f814915a3c065c0355e2d0b8a83ca535b2d3dff4e63ec79c62db133b",
+  "gram_source_sha256": "04ed6e3d3e7c5cc0d7b149da798657372130f13bf0ae9b2770ad03152e22e68a",
+  "tail_gate_sha256": "0bc982ba699b2f4072e8a1f1977ec58fc92a887bef390b0260d0ed5a032a3492",
+  "proof_sha256": "9a580621398fdc7082db8d4b7835beed4ec1d36d94fa440eb01e690b475a55f3",
+  "local_package_sha256": "38fb4077d2593810d7d10dd923b2f078342d2f4e12fc18570066ab2a53a1ed40",
+  "sufficient_cut_not_optimal": 3566,
+  "far_shell_dimension": 109,
+  "intermediate_dimension": 2916,
+  "physical_far_diagonal_lower_rounded_down": [
+    "0.0408870",
+    "0.0409422"
+  ],
+  "last_band_debit_coeff_upper_rounded_up": {
+    "3566": "3.002",
+    "3600": "3.274e-11",
+    "3650": "1.076e-31",
+    "3675": "1.004e-43"
+  },
+  "directional_exact_Loewner_controls": 128,
+  "outward_sqrt_controls": 32,
+  "invalid_domain_rejected": 3,
+  "normal_optimized_identical": true,
+  "far_diagonal_positive_conditional": true,
+  "actual_far_coupling_certified": false,
+  "intermediate_head_certified": false,
+  "operator_identity_certified": false,
+  "L2_certified": false,
+  "L3_certified": false,
+  "RH_certified": false
+}
