@@ -1,0 +1,91 @@
+{
+  "schema": "NUMERIA.V186S9.RECEIPT.1",
+  "source_run": 49639927232,
+  "previous_panels": 222,
+  "new_panels": [
+    317,
+    318,
+    319,
+    320,
+    321,
+    322,
+    323,
+    324,
+    325,
+    326,
+    327,
+    328,
+    329,
+    330,
+    331,
+    332,
+    333,
+    334,
+    335,
+    336
+  ],
+  "new_artifacts": [
+    {
+      "id": 16929730627,
+      "sha256": "ed1c921ecadfe5be3bb8336d725e5b123d36173fbb53d4f01606c9a21b7013ee"
+    },
+    {
+      "id": 16929236772,
+      "sha256": "f2d8daa08c469352c4c08319ad6b14f6548d7e55a833f7984463354815352513"
+    },
+    {
+      "id": 16928523789,
+      "sha256": "ab4f9870e9b38ac21cf2433f57ce15d7cc682eb995cf645847ed7f7e3ad4412c"
+    },
+    {
+      "id": 16928523838,
+      "sha256": "141131fc88f986977133e845cf338b0a749b1ce29ebb3a65ccb6080b8383194d"
+    }
+  ],
+  "consolidated_panels": 242,
+  "remaining_panels": [
+    337,
+    338,
+    339,
+    340,
+    341,
+    342,
+    343,
+    344,
+    345,
+    346,
+    347,
+    348
+  ],
+  "raw_sum_sha256": "f7e4b8ef79ee4f7e5dcc80ab7f019af5bcbdded6dc1828b44386e90adf762d71",
+  "sum_hashes": {
+    "0_B": "dd651c2587a4d99d41ac664b92cd391176478b187940e8e450b3d3c88a23e2b0",
+    "0_D": "3caffe615986ef17a86af4883b7d43bd4418e9dad3c92bd6dabe878878765736",
+    "1_B": "75395b50341f9e0e9859c668c719da0e9a9cc245a4dddd69999fbbd65c8bb5b5",
+    "1_D": "013bb7c603de5566b6143a7a8829dce0421e046f1095d93908aba06b3a9e3181"
+  },
+  "new_intervals": 1324000,
+  "intervals_represented": 16020400,
+  "nodes_represented": 34848,
+  "directional_diagnostic": {
+    "panels": 232,
+    "raw_sha256": "852b8feda2d0309f79a14178585faca690b9fa569249c4763196581ba402861c",
+    "transformed_sha256": "a851bdf9cd89e8bed63deadc0e8e24bc8ede98470c3260c36646f5a294ba2f2e",
+    "result_sha256": [
+      "766f5718b4f73ec91e43dde005fc5f2bbdf1cb13c62f6fbf9a0493ff9a8f6bda",
+      "9404fe3f44195864034efc395958cfabfa751e6a212e0723f7d809f28da0f13f"
+    ],
+    "both_parities_theta_99_100_pass": true,
+    "transform_controls": 262,
+    "directional_controls": 512,
+    "real_optimized_repeat": false
+  },
+  "tail_gate_controls": 10,
+  "normal_optimized_gate_tests_match": true,
+  "local_package_sha256": "74e6fa29cdbbbc64a1b2d75cb95b78c5c9e9de4464f7cb0db6c77be6609136cf",
+  "raw_sum_complete": false,
+  "historical_662_certified": false,
+  "L2_certified": false,
+  "L3_certified": false,
+  "RH_certified": false
+}
