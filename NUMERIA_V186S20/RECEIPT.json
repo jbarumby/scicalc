@@ -1,0 +1,57 @@
+{
+  "schema": "NUMERIA.V186S20.RECEIPT.1",
+  "source_run": 49666632880,
+  "raw_sha256": "882fa8d909fd689262e3d3adf601e635303d16192f219ed95e97653e810034bd",
+  "raw_sum_complete": true,
+  "panels": 254,
+  "intervals": 8724900,
+  "nodes": 36576,
+  "sum_hashes": {
+    "0_B": "302a0681aace873458fc0b11b7f0fcdaea500a81fc33ff40c1aee9bb57d00c22",
+    "0_D": "7cb023cd64485832ce165dfc64d64b8e345d2766e94f74a9854377a0570d0bd5",
+    "1_B": "1f5e0ac35182b7053c96179d8119a08cfac27ea2c807518db963f13b46e951bc",
+    "1_D": "fbf49a432447790551171bb3e1b3fe9c5474182b8406c4f172d026bd6af85300"
+  },
+  "normal_optimized_sum_identical": true,
+  "schur_result_sha256": [
+    "dc1e357ee6d98eaca065e78e3364bc502009de8ba6e026c1bf6ff960f3cbff4c",
+    "544f068e618fcbcbcbb5106f9ac144ff324247c8af6f96939bb602b931176d9d"
+  ],
+  "gram_sha256": [
+    "6599be873fd013bd7d1d55ceaa1093ca215f65b871df8ba826608cd4064ad751",
+    "f0777930412da4925ef608340fd883373a03b6263ca07b23b9624222e46349f2"
+  ],
+  "witness_sha256": [
+    "d0cbbca60db8a7e9050d132b1369fd49c7a856c0e1db0fd96b84bb4a4f216a94",
+    "dbd5a35f447133dabf0b961f8da1deaa5a501d5ed2201d696d3f2c8c10c6116f"
+  ],
+  "extra_trial_sha256": [
+    "c9022c828ad837384eb31314925550f33f233f84bb3c788b7dc6aa247acfbbc0",
+    "5e56936adc2061f75c7ff359878ee7ab62503da0ec002fab39b25c0b087bb46f"
+  ],
+  "theta_approved": "9/10",
+  "theta_inconclusive": [
+    "99/100",
+    "999/1000"
+  ],
+  "conditional_h_lower": [
+    "6.9849e-113",
+    "2.1379e-108"
+  ],
+  "independent_congruence_lower": [
+    "0.999999999968",
+    "0.999999999968"
+  ],
+  "cross_checks": 262,
+  "directional_checks": 528,
+  "witness_normal_optimized_identical": true,
+  "invalid_witness_rejected": 6,
+  "full_real_optimized_repeat": false,
+  "local_package_sha256": "07f4e8cb519652a62a3ef4bb57d72ddad764dec731d58fb432d6745b4bb86567",
+  "operator_identity_certified": false,
+  "enlarged_687_conditional_positive_both": true,
+  "N3600_certified": false,
+  "L2_certified": false,
+  "L3_certified": false,
+  "RH_certified": false
+}
