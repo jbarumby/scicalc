@@ -1,0 +1,156 @@
+name: NUMERIA V186-S4 next gaps and geometry
+on:
+  push:
+    branches: [numeria-p93v186s4-next-gaps]
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 9f4236c4a564c949e6f83befcfcaf51ce1f42092
+          persist-credentials: false
+          sparse-checkout: NUMERIA_P93V186
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover authenticated V97 prepared members
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m NUMERIA_P93V186.actions_transport prepared --out prepared
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v186s4-prepared
+          path: prepared/
+          if-no-files-found: error
+  gap:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - id: gap-5
+            panels: '277,278,279,280,281'
+          - id: gap-6
+            panels: '282,283,284,285,286'
+          - id: gap-7
+            panels: '287,288,289,290,291'
+          - id: gap-8
+            panels: '292,293,294,295,296'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 9f4236c4a564c949e6f83befcfcaf51ce1f42092
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /NUMERIA_P93V1[2-8][0-9]/**
+            /NUMERIA_P93V185*/**
+            /NUMERIA_P93V186/**
+      - uses: actions/checkout@v4
+        with:
+          ref: f0be347e9bf33ce37e1e094308253d61df189557
+          path: historical-v97
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /NUMERIA_P93V*/*.py
+            /NUMERIA_P93V87/**
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'python-flint==0.9.0' 'numpy==2.3.5' 'scipy==1.17.0'
+      - uses: actions/download-artifact@v4
+        with:
+          name: v186s4-prepared
+          path: prepared
+      - name: Evaluate missing GL144 panels in raw coordinates
+        env:
+          PYTHONPATH: ./historical-v97
+          PANELS: ${{ matrix.panels }}
+        run: |
+          set -euo pipefail
+          test "$(git -C historical-v97 rev-parse HEAD)" = f0be347e9bf33ce37e1e094308253d61df189557
+          sha256sum -c --quiet NUMERIA_P93V183/SOURCE_SHA256SUMS
+          sha256sum -c --quiet NUMERIA_P93V185B/RECOMPUTATION_SHA256SUMS
+          python -O -m unittest NUMERIA_P93V186.test_run_batch -v
+          python -O -u -m NUMERIA_P93V186.run_batch --prepared prepared --out results --panels "$PANELS" --backend cylindrical
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v186s4-${{ matrix.id }}-attempt-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 90
+  geometry:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 9f4236c4a564c949e6f83befcfcaf51ce1f42092
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /NUMERIA_P93V1[2-8][0-9]/**
+            /NUMERIA_P93V185*/**
+            /NUMERIA_P93V186/**
+      - uses: actions/checkout@v4
+        with:
+          ref: f0be347e9bf33ce37e1e094308253d61df189557
+          path: historical-v97
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /NUMERIA_P93V*/*.py
+            /NUMERIA_P93V87/**
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'python-flint==0.9.0' 'numpy==2.3.5' 'scipy==1.17.0'
+      - uses: actions/download-artifact@v4
+        with:
+          name: v186s4-prepared
+          path: prepared
+      - name: Recompute geometry and nonquadrature terms
+        env:
+          PYTHONPATH: ./historical-v97
+        run: |
+          set -euo pipefail
+          sha256sum -c --quiet NUMERIA_P93V183/SOURCE_SHA256SUMS
+          sha256sum -c --quiet NUMERIA_P93V185B/RECOMPUTATION_SHA256SUMS
+          mkdir -p geometry-output
+          python -O -m NUMERIA_P93V183.assembly --historical-v97 > geometry-output/nonquadrature.json
+          python -O - <<'PY'
+          import json
+          from pathlib import Path
+          from flint import ctx
+          from NUMERIA_P93V185B import recompute_increment as r
+          from NUMERIA_P93V183.assembly import metric
+          from NUMERIA_P93V88.gram import matrix_bounds
+          with ctx.workprec(768):
+              width, points, w, errors, inverse, geometry = r.basis_records(Path('prepared'))
+              norm, atoms, j, stats = r.samples(r.ball(width), points, w, errors, inverse, geometry)
+              result = []
+              for p, J in enumerate(j):
+                  G, floor, upper = metric(J)
+                  if not floor > r.ball(r.F(24,25)): raise ArithmeticError('metric floor')
+                  result.append({'parity':p,'J':matrix_bounds(J),'G':matrix_bounds(G),'metric_floor_lower_dyadic':r.dyadic(floor),'stats':stats[p]})
+          Path('geometry-output/fresh-J-G.json').write_text(json.dumps({'parities':result,'historical_662_certified':False,'RH_certified':False},indent=2)+'\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v186s4-geometry
+          path: geometry-output/
+          if-no-files-found: error
+          retention-days: 90

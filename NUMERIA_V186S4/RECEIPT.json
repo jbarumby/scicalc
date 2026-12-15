@@ -1,0 +1,60 @@
+{
+  "schema": "NUMERIA.V186S4.RECEIPT.1",
+  "source_run": 49590998214,
+  "raw_sum_artifact": 16905770415,
+  "raw_sum_transport_sha256": "ec531ce09d44a2e88f71f7dea8180c36d312299944695b68c5a252399fc3d5af",
+  "panels": 162,
+  "archives": 66,
+  "CI_intervals_verified": 10724400,
+  "CI_D_transpose_pairs": 396900,
+  "CI_nodes_represented": 23328,
+  "local_transform_sha256": "82f61c16a94a2da66af02ec2b9ecb58660f63ee2ead52f69d0a4d98176ef4539",
+  "local_transform_receipt_sha256": "870a1db18074c80bb6be7dc18c66f25f7ef2cbabea72f16c00151ba9f6c0c6a9",
+  "local_partial_schur_sha256": "1b906f8204a5e20ce48cad567a6800785e0724add66f9c59804ec03b7f62662d",
+  "candidate_factor_sha256": "fcbd11caa46ecda028944f2477325593722317989c279134a204793f1d7f7d40",
+  "local_product_controls": 262,
+  "normal_optimized_identical": true,
+  "metric_on_published_J_lower": [
+    "966933802673/1000000000000",
+    "961893112552/1000000000000"
+  ],
+  "partial_schur_diagnostic": {
+    "theta": [
+      "0",
+      "1/100",
+      "1/4",
+      "1/2"
+    ],
+    "positive_tests": 8,
+    "total_tests": 8,
+    "missing_panels_not_bounded": true,
+    "source_operator_linkage_pending": true
+  },
+  "scheduled_panels_next": [
+    277,
+    278,
+    279,
+    280,
+    281,
+    282,
+    283,
+    284,
+    285,
+    286,
+    287,
+    288,
+    289,
+    290,
+    291,
+    292,
+    293,
+    294,
+    295,
+    296
+  ],
+  "raw_sum_complete": false,
+  "historical_662_certified": false,
+  "L2_certified": false,
+  "L3_certified": false,
+  "RH_certified": false
+}
