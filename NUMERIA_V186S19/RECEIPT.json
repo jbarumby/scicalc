@@ -1,0 +1,40 @@
+{
+  "schema": "NUMERIA.V186S19.RECEIPT.1",
+  "source_run": 49666632880,
+  "consolidated_panels": 84,
+  "remaining_panels": 170,
+  "new_panels": 80,
+  "new_artifacts": [
+    16939606508,
+    16939237456,
+    16940595492,
+    16939181917,
+    16940365746,
+    16939502664,
+    16940031517,
+    16938038838
+  ],
+  "raw_sha256": "cf7a43ca438778e400fe463132b08a99ccb6092d7f88ab5aedd9a7d7c196408f",
+  "sum_hashes": {
+    "0_B": "bd5517ac60d2c6bf9368abe7a96108e98a8a7e799631130af46ff49d295648ab",
+    "0_D": "7498e37217fb4a76feee412a0db4923e158913e0a76f5a21798fb110c495b1d0",
+    "1_B": "25d5b48aaaa92c871a785bec69975d0039f07dd8e37fc25c94e13c8e2a47dd2c",
+    "1_D": "660bda5a7b26f6aeb422aa2f60f0a291230b154fb22136d1337758d571a3fb42"
+  },
+  "intervals": 2885400,
+  "nodes": 12096,
+  "normal_optimized_combination_identical": true,
+  "even_partial_44_cross_controls": 131,
+  "even_partial_44_directional_controls": 264,
+  "real_75_ldl_completed": false,
+  "optimized_schur_synthetic_equivalence_controls": 64,
+  "coverage_gate_rejects_84": true,
+  "local_package_sha256": "e6c30939a47b25aa34f7822103b703f06ac7fc68cae93ab449f5bdf772db1bbc",
+  "manifest_files": 32,
+  "raw_sum_complete": false,
+  "enlarged_operator_certified": false,
+  "operator_identity_certified": false,
+  "L2_certified": false,
+  "L3_certified": false,
+  "RH_certified": false
+}

@@ -1,0 +1,3 @@
+# V186-S19
+
+84/254 N675 raw panels authenticated and summed exactly. S18 batches 1–8 plus four earlier pilots. The disjoint combination reproduces byte-identically in Python normal/-O. First partial 44-panel even-coordinate transform passed 131 cross and 264 directional product checks, but timed out before LDL. Optimized Schur caches coefficient enclosures and checkpoints intermediate Gram matrices; 64 synthetic equivalence checks and coverage/duplicate/join tests passed. Full 75-dimensional real arithmetic not yet validated; incomplete 84-panel input rejected by full admission. Local reproducible package and exact result pinned by receipt, code supplied in ZIP. Existing S18 CI remains active; no redundant jobs started. Main unchanged. All global flags false.
