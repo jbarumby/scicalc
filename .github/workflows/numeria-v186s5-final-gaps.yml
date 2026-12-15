@@ -1,0 +1,107 @@
+name: NUMERIA V186-S5 final raw gaps
+on:
+  push:
+    branches: [numeria-p93v186s5-final-gaps]
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 9f4236c4a564c949e6f83befcfcaf51ce1f42092
+          persist-credentials: false
+          sparse-checkout: NUMERIA_P93V186
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover authenticated V97 prepared members
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m NUMERIA_P93V186.actions_transport prepared --out prepared
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v186s5-prepared
+          path: prepared/
+          if-no-files-found: error
+  gap:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - id: gap-9
+            panels: '297,298,299,300,301'
+          - id: gap-10
+            panels: '302,303,304,305,306'
+          - id: gap-11
+            panels: '307,308,309,310,311'
+          - id: gap-12
+            panels: '312,313,314,315,316'
+          - id: gap-13
+            panels: '317,318,319,320,321'
+          - id: gap-14
+            panels: '322,323,324,325,326'
+          - id: gap-15
+            panels: '327,328,329,330,331'
+          - id: gap-16
+            panels: '332,333,334,335,336'
+          - id: gap-17
+            panels: '337,338,339,340,341'
+          - id: gap-18
+            panels: '342,343,344,345,346'
+          - id: gap-19
+            panels: '347,348'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 9f4236c4a564c949e6f83befcfcaf51ce1f42092
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /NUMERIA_P93V1[2-8][0-9]/**
+            /NUMERIA_P93V185*/**
+            /NUMERIA_P93V186/**
+      - uses: actions/checkout@v4
+        with:
+          ref: f0be347e9bf33ce37e1e094308253d61df189557
+          path: historical-v97
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /NUMERIA_P93V*/*.py
+            /NUMERIA_P93V87/**
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'python-flint==0.9.0' 'numpy==2.3.5' 'scipy==1.17.0'
+      - uses: actions/download-artifact@v4
+        with:
+          name: v186s5-prepared
+          path: prepared
+      - name: Evaluate missing GL144 panels in raw coordinates
+        env:
+          PYTHONPATH: ./historical-v97
+          PANELS: ${{ matrix.panels }}
+        run: |
+          set -euo pipefail
+          test "$(git -C historical-v97 rev-parse HEAD)" = f0be347e9bf33ce37e1e094308253d61df189557
+          sha256sum -c --quiet NUMERIA_P93V183/SOURCE_SHA256SUMS
+          sha256sum -c --quiet NUMERIA_P93V185B/RECOMPUTATION_SHA256SUMS
+          python -O -m unittest NUMERIA_P93V186.test_run_batch -v
+          python -O -u -m NUMERIA_P93V186.run_batch --prepared prepared --out results --panels "$PANELS" --backend cylindrical
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v186s5-${{ matrix.id }}-attempt-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 90
