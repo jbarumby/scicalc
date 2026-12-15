@@ -1,0 +1,3 @@
+# V186-S7
+
+Five new panels 297–301 were authenticated and added to the pinned 202-panel sum, yielding 207/254. The metric-aware Schur test uses the earlier 202-panel transformed input only: both parities pass theta=0.99, compared with theta=0.5 on the scalar trial grid. Missing panel contributions remain unbounded. The directional inverse majorant from V186 is implemented in GMP and directed fixed dyadics; 256 exact Loewner comparisons and 16 mixed-sign controls pass in both Python modes. Full real tests completed normally by separate parity, not repeated under -O. Final chain syntax checked, complete 254-panel end-to-end execution pending. The local package carries code and witnesses. No global flags promoted.

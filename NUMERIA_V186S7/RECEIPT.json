@@ -1,0 +1,61 @@
+{
+  "schema": "NUMERIA.V186S7.RECEIPT.1",
+  "source_run": 49639927232,
+  "new_completed_artifact": 16926933608,
+  "new_transport_sha256": "be8024c2005048a70abaff05cadea945d3c8be393e4c3ec28b9560b588300eed",
+  "new_panels": [
+    297,
+    298,
+    299,
+    300,
+    301
+  ],
+  "locally_consolidated_panels": 207,
+  "remaining_panels": 47,
+  "raw_sum_sha256": "2d7cb787092a92d852b4bf9b6f8d2b46ecf2674c8358ec2f33a1a59b6900ea7c",
+  "sum_hashes": {
+    "0_B": "bb5e6489652f26587c4113c5e8594963ff81b9aed8f5cfb41c1a71ad4419bdce",
+    "0_D": "c5c75a0a93d03bcf65f2205c3d750f19ad7d08be03ddb26552a9190cbc3509e3",
+    "1_B": "0c1db9c9ee65e4ddd48ec650df372831c56831775292a57db24d053e328870fc",
+    "1_D": "515f0af15d2ce61ebd28c6d7fba45337bae66d4c1ba9e4ed8698a16f676c6582"
+  },
+  "directional_diagnostic": {
+    "panels": 202,
+    "source_sha256": "264bcf7f04a5bcd440518e7bacf2c7f1a09d3e6861317d5b01217db8b8028270",
+    "theta_grid": [
+      "0",
+      "1/2",
+      "3/4",
+      "9/10",
+      "99/100",
+      "999/1000"
+    ],
+    "both_parities_scalar_passed": [
+      "0",
+      "1/2"
+    ],
+    "both_parities_directional_passed": [
+      "0",
+      "1/2",
+      "3/4",
+      "9/10",
+      "99/100"
+    ],
+    "result_sha256": [
+      "7a2a01127146a49a7aa130d9ae46f50f01fea225d3c92a139182074e2f1ce5d5",
+      "35739cf80f2a802077145f43b9f4867d8395e55506f79a64deb055eb221565b7"
+    ],
+    "selected_product_checks": 512,
+    "exact_Loewner_controls": 256,
+    "GMP_mixed_sign_controls": 16,
+    "normal_optimized_controls_match": true,
+    "full_real_optimized_repeat": false
+  },
+  "local_package_sha256": "9f571c3553637dc25deed94268343a6b704c4e30d1c29272b55ea7fed36df14a",
+  "full_chain_end_to_end_tested": false,
+  "raw_sum_complete": false,
+  "historical_662_certified": false,
+  "L2_certified": false,
+  "L3_certified": false,
+  "RH_certified": false
+}
