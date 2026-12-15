@@ -1,0 +1,3 @@
+# V186-S6
+
+Replayed V186-F analytic omission bound in the reconstructed candidate R coordinates, using separately upward-rounded square roots of exact Frobenius squares. Normal/-O rational output matches. Bounds depend on the isometric A0, projected V and same GL144 rule. The final local merge and Schur gate reject incomplete or duplicate panel coverage. Eight regression controls passed in both Python modes; no end-to-end complete matrix test occurred. Detailed code and exact results are in the separately supplied package. Final 52 panels are still pending in run 49639927232 at last check. No new CI launched and no global flags promoted.

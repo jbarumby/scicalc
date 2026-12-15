@@ -1,0 +1,25 @@
+{
+  "schema": "NUMERIA.V186S6.RECEIPT.1",
+  "source_run": 49639927232,
+  "base_raw_sum_sha256": "8cf0cc8991b0b578b5631a423510dc00bf95105631084d72734c73982b5e29d9",
+  "candidate_factor_sha256": "fcbd11caa46ecda028944f2477325593722317989c279134a204793f1d7f7d40",
+  "analytic_candidate_result_sha256": "2744c236ce76801cfd2c95975f87536cc056bb1c08e1ddf2cfb1558671d419ad",
+  "analytic_panel_count": 95,
+  "analytic_joint_upper_rounded_up": [
+    "1.147e-32",
+    "2.329e-35"
+  ],
+  "old_analytic_reserve": "2e-29",
+  "rational_normal_optimized_identical": true,
+  "regression_controls_passed": 8,
+  "complete_end_to_end_tested": false,
+  "locally_authenticated_panels": 202,
+  "remaining_panels": 52,
+  "raw_sum_complete": false,
+  "historical_factor_identity": false,
+  "historical_662_certified": false,
+  "L2_certified": false,
+  "L3_certified": false,
+  "RH_certified": false,
+  "local_package_sha256": "e0f25c318b14d480b12ded31d1ba60c4e226f0dc6f579b6b6a291ddd4a4d148d"
+}
