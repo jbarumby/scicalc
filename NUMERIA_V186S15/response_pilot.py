@@ -121,14 +121,14 @@ def pilot(args):
         for idx in (0,47,95,143):
             x,g=nodes[idx];t=mid+half*x;arg=a*t;bs=bessels_at_point(arg.mid(),2*N-1);er=arb(0,(arg.rad()/2).upper())
             def evaluator(xx):
-                need(xx==arg or xx.overlaps(arg),'argument binding')
+                need(xx.lower()==arg.lower() and xx.upper()==arg.upper(),'argument binding')
                 return bs,er
             oldv,old,detail=r.moment_responses(a,t,basis,evaluator,details=True)
             # Check selected new degree independently at higher precision.
             with ctx.workprec(3072):
                 z=arg.mid();n=7199
                 spot=(arb.pi()/(2*z)).sqrt()*z.bessel_j(arb(n)+arb(1)/2)
-                need(spot.is_finite() and (spot+er).overlaps(bs[n]+er),'degree 7199 cylindrical check')
+                need(spot.is_finite() and spot.rad()<arb((1,-720)) and (spot+er).overlaps(bs[n]+er),'degree 7199 cylindrical check')
             vals=[]
             for p in (0,1):
                 moment=arb_mat(rank,1,old[p][-rank:]);proj=J[p]*moment

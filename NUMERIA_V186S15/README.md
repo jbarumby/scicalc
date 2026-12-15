@@ -1,0 +1,3 @@
+# V186-S15
+
+Exact conditional transfer on the old head: first six band debits plus edge can be paid as a scalar in candidate coordinates. Remaining admissible last-band scalar cap 3/5000 even, 3/2500 odd at theta=9/10 (not a bound on actual debit). Four trace jobs cover all 17 final-band panels. Add 250 to the sum of trace upper bounds for all projected new Legendre responses, then compare with exact S15 thresholds. Separate pilot computes full J3600 in source tiles and 16 response rows per parity, verifies overlap with J50 and V650. No intermediate operator assembled yet. Arb jobs newly submitted; results pending. Compact local proof and arithmetic witnesses delivered separately.
