@@ -1,0 +1,34 @@
+{
+  "schema": "NUMERIA.V186S12.RECEIPT.1",
+  "source_S11_zip_sha256": "914d30befa8620985c9b2a961eaca295de08b1455b1d3e7089a0856cc7cd659d",
+  "source_raw_sha256": "cf8eac24989105a886be9fab306a17ff527c971208b967205b82b34e00dc0155",
+  "source_transformed_sha256": "6e9db8055582a3adc1824b4f2ce4c80a52c79a29879804ea7456b3b784c19798",
+  "factor_sha256": "fcbd11caa46ecda028944f2477325593722317989c279134a204793f1d7f7d40",
+  "full_Schur_independent_congruence_positive_both": true,
+  "conditional_physical_lower_rounded_down": [
+    "7.6881e-113",
+    "2.3517e-108"
+  ],
+  "congruence_lower_rounded_down": [
+    "0.999999999978",
+    "0.999999999979"
+  ],
+  "G_intervals_independently_recomputed": 5000,
+  "G_independent_outside_CI": 0,
+  "head_entries_contained": 749088,
+  "frozen_witness_normal_optimized_match": true,
+  "malformed_witness_controls": 6,
+  "reused_S11_GMP_products": true,
+  "head_congruence_recomputed": false,
+  "operator_identity_certified": false,
+  "L2_certified": false,
+  "L3_certified": false,
+  "RH_certified": false,
+  "local_package_sha256": "67fd6e6853b82db88a40b5d25c1e52c2387709eef770a9861b50183b3b6a9b57",
+  "files": {
+    "witness_p1.json": "8fd53667f3f227778c65b598970becea7854db4cdb7cfebbec4ed28bd58c8c64",
+    "witness_p0.json": "0341d9a8408202df0e38121b689cfd5bb7b0a8847ff500012260f16a02c3d0e9",
+    "witness_geometry_p1.json": "9dd9563d5ab4455d2bf485476bea7bf6ec3c03ee6e080aead30985baea169593",
+    "witness_geometry_p0.json": "b72181c5039296b765ec5bcbf6bd5eacb1a5ba37d024d295ff77f4511cb62fa4"
+  }
+}
