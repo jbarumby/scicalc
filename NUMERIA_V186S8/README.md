@@ -1,0 +1,3 @@
+# V186-S8
+
+Authenticated 15 additional panels 302–316, giving 222/254. Candidate-coordinate transform and second-moment spectral Schur bound were evaluated on this partial sum. Both first and second moment methods pass theta=99/100 in both parities. Second-moment bound is theoretically no weaker but no additional real margin has been demonstrated. 256 exact Loewner comparisons and 32 signed GMP controls pass in both Python modes, with 449 selected product checks per real parity. Real tests not repeated in -O; second moment not yet in final chain. Complete S7 gate retained. Missing 32 panels remain unbounded in diagnostic. Detailed code and witnesses supplied separately. No new CI or global flags.
