@@ -1,0 +1,44 @@
+{
+  "schema": "NUMERIA.V186S22.RECEIPT.1",
+  "source_run": 49675387718,
+  "pilot_panels": [
+    110,
+    145,
+    220,
+    348
+  ],
+  "pilot_artifacts": [
+    {
+      "id": 16941959708,
+      "sha256": "539b888e9edff3a096e9637490bb3366b26511466d0d742b03078066f6eacae3"
+    },
+    {
+      "id": 16944645269,
+      "sha256": "2fd57b20d68daca2abed7ac36c0d90d984037c198de7cec4503eac760944aa3c"
+    },
+    {
+      "id": 16941714584,
+      "sha256": "59b36adb8c1de1fc5565770778c524eac4d263738e9b738df9d7ab59d553ac03"
+    },
+    {
+      "id": 16944450085,
+      "sha256": "d5b95eb9613cbb9fb0446dd51245864e61903848b106d303719b3feae3515eb4"
+    }
+  ],
+  "raw750_partial_sha256": "5c2fd8031089c61efcde650ca793e0770de1a2dafd4a7b07fa667b95bbb0e6ff",
+  "previous_raw_sha256": "882fa8d909fd689262e3d3adf601e635303d16192f219ed95e97653e810034bd",
+  "intervals_verified": 457200,
+  "nodes": 576,
+  "normal_optimized_sum_byte_identical": true,
+  "local_schur_tests_each_mode": 4,
+  "incomplete_gate_rejected": true,
+  "scheduled_remaining_panels": 250,
+  "scheduled_jobs": 25,
+  "raw_sum_complete": false,
+  "real_schur150_executed": false,
+  "operator_identity_certified": false,
+  "N750_certified": false,
+  "L2_certified": false,
+  "L3_certified": false,
+  "RH_certified": false
+}
