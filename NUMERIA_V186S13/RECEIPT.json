@@ -1,0 +1,39 @@
+{
+  "schema": "NUMERIA.V186S13.RECEIPT.1",
+  "factor_sha256": "fcbd11caa46ecda028944f2477325593722317989c279134a204793f1d7f7d40",
+  "joint_sha256": "79305a3f26ce86e22ea7debce0942b078908d32819b4b0d6a875dd914bdc9ec4",
+  "head_congruences_recomputed_both": true,
+  "head_receipts_sha256": [
+    "a4ed92b86a8652110d3efed435a5e34b892ecaa5031afd0857833b77181259d5",
+    "14b868a832fc3d1199d94f13e9a7fc1bada65129228896187a54424c704738b5"
+  ],
+  "head_floor_lower": [
+    "1-6.306e-56",
+    "1-9.299e-61"
+  ],
+  "head_product_selected_independent_checks": 1040,
+  "head_cached_transform_used": false,
+  "head_full_optimized_repeat": false,
+  "transfer_sha256": "6cc70aa8c69ad67e820b0d6b13bc11f988f3598043d7469a823f8f0a95959c0b",
+  "transfer_same_h_both": true,
+  "transfer_normal_optimized_identical": true,
+  "conditional_physical_floor_lower": [
+    "7.6881e-113",
+    "2.3517e-108"
+  ],
+  "exterior_metric_sha256": "1676b3a49c697fe09421d5a010bfb67eb9426b3bc5ef79d73707a438d86af97b",
+  "exterior_metric_lower": [
+    "0.001069461926",
+    "0.001060361042"
+  ],
+  "extension_dimension": 3025,
+  "exterior_metric_normal_optimized_identical": true,
+  "synthetic_transfer_checks": 256,
+  "invalid_premises_rejected": 2,
+  "local_package_sha256": "93aa74ac486b8a99cb5ffa6d3ba2d74a4a93f02825619a167423107e67344906",
+  "operator_identity_certified": false,
+  "exterior_operator_positive_certified": false,
+  "L2_certified": false,
+  "L3_certified": false,
+  "RH_certified": false
+}
