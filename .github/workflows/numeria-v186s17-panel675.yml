@@ -1,0 +1,108 @@
+name: NUMERIA V186-S17 full-panel extension 675 pilot
+on:
+  push:
+    branches: [numeria-p93v186s17-panel675]
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 9f4236c4a564c949e6f83befcfcaf51ce1f42092
+          persist-credentials: false
+          sparse-checkout: NUMERIA_P93V186
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover authenticated V97 prepared members
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m NUMERIA_P93V186.actions_transport prepared --out prepared
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v186s17-prepared
+          path: prepared/
+          if-no-files-found: error
+  evaluate:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - id: panel-110
+            panel: 110
+            artifact: 16626753597
+          - id: panel-145
+            panel: 145
+            artifact: 16638044183
+          - id: panel-220
+            panel: 220
+            artifact: 16652654620
+          - id: panel-348
+            panel: 348
+            artifact: 16929962392
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 9f4236c4a564c949e6f83befcfcaf51ce1f42092
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /NUMERIA_P93V1[2-8][0-9]/**
+            /NUMERIA_P93V185*/**
+            /NUMERIA_P93V186/**
+      - uses: actions/checkout@v4
+        with:
+          ref: f0be347e9bf33ce37e1e094308253d61df189557
+          path: historical-v97
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /NUMERIA_P93V*/*.py
+            /NUMERIA_P93V87/**
+      - uses: actions/checkout@v4
+        with:
+          path: s17
+          persist-credentials: false
+          sparse-checkout: NUMERIA_V186S17
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'python-flint==0.9.0' 'numpy==2.3.5' 'scipy==1.17.0'
+      - uses: actions/download-artifact@v4
+        with:
+          name: v186s17-prepared
+          path: prepared
+      - name: Verify sources and run S15
+        env:
+          PYTHONPATH: ./historical-v97
+          GH_TOKEN: ${{ github.token }}
+          PANEL: ${{ matrix.panel }}
+          OLD_ARTIFACT: ${{ matrix.artifact }}
+        run: |
+          set -euo pipefail
+          test "$(git -C historical-v97 rev-parse HEAD)" = f0be347e9bf33ce37e1e094308253d61df189557
+          sha256sum -c --quiet NUMERIA_P93V183/SOURCE_SHA256SUMS
+          sha256sum -c --quiet NUMERIA_P93V185B/RECOMPUTATION_SHA256SUMS
+          export PYTHONPATH="$PWD:$PWD/historical-v97"
+          python -m py_compile s17/NUMERIA_V186S17/extend675.py
+          gh api repos/jbarumby/scicalc/actions/artifacts/16934648325/zip > geometry.zip
+          gh api repos/jbarumby/scicalc/actions/artifacts/16938801066/zip > pilot.zip
+          gh api repos/jbarumby/scicalc/actions/artifacts/"$OLD_ARTIFACT"/zip > old.zip
+          python -O -u s17/NUMERIA_V186S17/extend675.py --prepared prepared --out results --geometry geometry.zip --pilot pilot.zip --old old.zip --panel "$PANEL"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v186s17-${{ matrix.id }}-attempt-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 90
