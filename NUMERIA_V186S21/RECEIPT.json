@@ -1,0 +1,38 @@
+{
+  "schema": "NUMERIA.V186S21.RECEIPT.1",
+  "S20_package_sha256": "07f4e8cb519652a62a3ef4bb57d72ddad764dec731d58fb432d6745b4bb86567",
+  "N": 750,
+  "dimension": 762,
+  "schur_dimension": 150,
+  "metric_sha256": "52b728ac6194c5dce26af5bee13bbf0e16beee851f83baf960ba254e7b62d205",
+  "metric_lower_rounded_down": [
+    "0.941452255457",
+    "0.939992492683"
+  ],
+  "metric_prefix_exact_match_entries": 11250,
+  "mixed_metric_nonzero_entries_per_parity": 5625,
+  "partial_nodes": 16,
+  "partial_interval_count": 114300,
+  "partial_sha256": [
+    "e9b3ae1864f05996f90f32513d5caaede6ffa506132b5c05ace4dfba10317d7c",
+    "a7fff4db9991eadf1ea2238bcceda9367cb0381e926289a1684b80b1ee6c00f2"
+  ],
+  "pilot_audit_sha256": "2d75c13eee7d290047a78f5c5a469c63c9220ced457b32fe8c11e24eff8055da",
+  "fraction_controls": 128,
+  "numeric_normal_optimized_identical": true,
+  "unit_tests_each_mode": 6,
+  "planned_full_panels": [
+    110,
+    145,
+    220,
+    348
+  ],
+  "local_package_sha256": "5000afe46106ee2f2c9251e0cdb26a2a79dc548fa0fd7d6c12447eebcfdedff8",
+  "full_panel_pilot_locally_executed": false,
+  "raw750_complete": false,
+  "operator_identity_certified": false,
+  "N750_certified": false,
+  "L2_certified": false,
+  "L3_certified": false,
+  "RH_certified": false
+}

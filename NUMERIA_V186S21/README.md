@@ -1,0 +1,3 @@
+# V186-S21
+
+Authenticated S16 metric and response data reused for N750. Metric floors conditional on same moment map >0.941452255457 and >0.939992492683. All 11250 old metric entries equal the N675 prefix. Partial 16-node B/D computed exactly with 128 independent rational checks. Numeric outputs normal/-O identical; six unit tests per mode. Four full-panel pilots compare N650 and N675 blocks, old and pilot responses, and blocked products. Actual full-panel execution pending. Partial nodal sums must never be added to full panel sums. Local package pinned by receipt. No N750 positivity or global claim. Main unchanged.
