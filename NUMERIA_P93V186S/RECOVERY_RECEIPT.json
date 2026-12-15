@@ -1,0 +1,55 @@
+{
+  "schema": "NUMERIA.P93V186S.RECOVERY_RECEIPT.1",
+  "source_commit": "1ae2d92117035e3359a6f44c0285f1fb2c095d6e",
+  "source_records": [
+    "NUMERIA_P93V186F/omission-artifacts.json",
+    "NUMERIA_P93V186F/omission-sum.json",
+    "NUMERIA_P93V186O/replay_prepared.py"
+  ],
+  "panels": [
+    103,
+    104,
+    105,
+    106,
+    107,
+    108
+  ],
+  "artifact_ids": [
+    16649175371,
+    16649050258,
+    16648712269,
+    16648752084,
+    16649315995,
+    16649157736
+  ],
+  "all_six_transport_and_payload_hashes_matched": true,
+  "raw_intervals_verified": 397200,
+  "raw_endpoints_verified": 794400,
+  "D_opposite_pairs_overlapping": 14700,
+  "GL144_nodes_represented": 864,
+  "exact_raw_sum_hashes": {
+    "0_B": "0025dd718ed1b2e637938793231e3e2c44acb657bc16b13b313b3471fd6dfffc",
+    "0_D": "d54b9bd33d420e94f580c7b2f3629a9d1e5e47ce96f8d88d0b170a1c2d3d6ab2",
+    "1_B": "45362eb8d1288318926b31d90ccd2e3ee21cb172e15ba6768037f00c34421906",
+    "1_D": "10a141d8de658f1fcee9a708b3e050eda528c7fd98f48c35620058340877d097"
+  },
+  "all_four_sums_match": true,
+  "prepared": {
+    "artifact_id": 16018465470,
+    "members": {
+      "prepared.json.gz": "1f29c3325414be649e88c8eec36b45cab442a7b1a3124b9163827d99af1e4f82",
+      "refined-gram.json": "04ed6e3d3e7c5cc0d7b149da798657372130f13bf0ae9b2770ad03152e22e68a",
+      "nodes.json": "1733f156e8f2c684d1304e81fc59d3e852f02ccb6236603ae5059121504cdc9a"
+    },
+    "all_three_hashes_match": true
+  },
+  "quadrature_recomputed": false,
+  "authenticated_R_used": false,
+  "historical_blocks_shifted": false,
+  "head_identity_certified": false,
+  "L2_certified": false,
+  "L3_certified": false,
+  "head650_release": false,
+  "crossing_certified": false,
+  "RH_certified": false
+}
