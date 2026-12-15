@@ -1,0 +1,20 @@
+{
+  "schema": "NUMERIA.V186S1.RECEIPT.1",
+  "run_id": 47713210317,
+  "verified_archives": [
+    {
+      "id": 16018465470,
+      "bytes": 113217795,
+      "sha256": "4c2ee26a2e82351d3d849eb42c9dfad0dae14d64b5d448c37e1a4504f49da937"
+    },
+    {
+      "id": 16022617125,
+      "bytes": 212472516,
+      "sha256": "453d0897c288ac3334a16170a809686534b6d1c24ed341cf5a0b367a3c9b9cc4"
+    }
+  ],
+  "expected_v108_sha256": "b41e9bb20100581d139b8205abb033bb32545bc7cd29e5ac6df976aee6ff10ed",
+  "v108_reproduced": false,
+  "historical_662_certified": false,
+  "RH_certified": false
+}
