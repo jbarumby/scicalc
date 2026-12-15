@@ -1,0 +1,55 @@
+{
+  "schema": "NUMERIA.V186S17.RECEIPT.1",
+  "source_run": 49663898038,
+  "source_pilot_artifact": 16938801066,
+  "source_transport_sha256": "ddea116fe42db35660b3affe56ebe7d34808efe6fa0de179fa28ce0d95543af6",
+  "source_member_sha256": "51cc6cd8e08670f9f946cd3eff7a79dfad921ea7e55c2cb98e25248c693116cd",
+  "geometry_member_sha256": "38cf8e9e007a13427b3d0f8173b15a000ee8f0817d8df4225a097889f4691c82",
+  "pilot_nodes": 16,
+  "response_intervals_checked": 115584,
+  "weight_symbol_intervals_checked": 32,
+  "squared_response_norm_upper_rounded_up": [
+    "0.499244494729",
+    "0.499153570261"
+  ],
+  "increment_N": 675,
+  "increment_dimension": 687,
+  "cross_shape": [
+    662,
+    25
+  ],
+  "diagonal_shape": [
+    25,
+    25
+  ],
+  "partial_source_only": true,
+  "local_fraction_controls": 128,
+  "local_invalid_cases_rejected": 10,
+  "normal_optimized_numeric_outputs_identical": true,
+  "metric_floor_lower_rounded_down": [
+    "0.971020828714",
+    "0.971055401008"
+  ],
+  "metric_mixed_nonzero_entries_per_parity": 1250,
+  "pilot_audit_sha256": "7ba3e9f9995e0850d42fd9e22b2d7d82ac1f9600437ee96650dd2abbcfa71ef5",
+  "metric675_sha256": "5e9a53788883ff9b226f9ed92aa1070a7e3b42d9cf0643e74360b6e827e156ef",
+  "partial_block_sha256": [
+    "cdbab1c7e5de2e389dba49dfe275d02a052f111706368050712d3f5992e8cadb",
+    "a51893ab4c1d304291191fd414b1a6c5404fdbda3917ba6b99df6364a7282032"
+  ],
+  "local_package_sha256": "7adda8f8e1276986c09945dc38e05734202305e5b7cbf8553e08b0986b26f8c5",
+  "scheduled_full_panel_pilot": [
+    110,
+    145,
+    220,
+    348
+  ],
+  "raw_increment_complete": false,
+  "full_panel_pilot_tested_locally": false,
+  "independent_bessel_recomputed_locally": false,
+  "enlarged_operator_certified": false,
+  "operator_identity_certified": false,
+  "L2_certified": false,
+  "L3_certified": false,
+  "RH_certified": false
+}

@@ -1,0 +1,3 @@
+# V186-S17
+
+S16 corrected pilot succeeded. All 115584 response intervals authenticated locally; 16-node partial increment to N=675 (687 coordinates), B 662x25 and D 25x25 per parity, 128 independent Fraction checks. Positive conditional metric on 75 projected directions; mixed 50x25 metric nonzero in every entry. Numerical files reproduce byte-identically normal/-O. Four full-panel pilots with archived prefix overlaps, blocked/whole products and cylindrical spot checks prepared for CI. No local flint. Do not add the partial 16-node sums to full panels. Complete 254-panel increment and operator identity remain open. Local package has exact witnesses and proof, pinned in receipt. Main unchanged.

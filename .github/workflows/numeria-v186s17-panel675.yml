@@ -81,7 +81,7 @@ jobs:
         with:
           name: v186s17-prepared
           path: prepared
-      - name: Verify sources and run S15
+      - name: Verify sources and run S17
         env:
           PYTHONPATH: ./historical-v97
           GH_TOKEN: ${{ github.token }}
