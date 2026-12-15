@@ -1,0 +1,57 @@
+{
+  "schema": "NUMERIA.V186S15.RECEIPT.1",
+  "tail_source_sha256": "0bc982ba699b2f4072e8a1f1977ec58fc92a887bef390b0260d0ed5a032a3492",
+  "debit_gate_sha256": "8949fcadc0b59794326317e6ed61a814de0bd4ca3337ba5f17006dcf7ee05c4e",
+  "local_debit_code_sha256": "00d739c8529ac139a7ef6780239e3398d697e1db0b30da7bd45f612f1cb18",
+  "first_six_upper": [
+    "6.0220e-4",
+    "1.9687e-8"
+  ],
+  "edge_upper": [
+    "2.6306e-20",
+    "8.5996e-25"
+  ],
+  "conditional_old_head_theta": "9/10",
+  "last_band_debit_budget": [
+    "3/5000",
+    "3/2500"
+  ],
+  "last_band_trace_required": [
+    "18328529",
+    "36657059"
+  ],
+  "normal_optimized_identical": true,
+  "trace_panels": [
+    332,
+    333,
+    334,
+    335,
+    336,
+    337,
+    338,
+    339,
+    340,
+    341,
+    342,
+    343,
+    344,
+    345,
+    346,
+    347,
+    348
+  ],
+  "pilot_N": 3600,
+  "pilot_panels": [
+    110,
+    145,
+    220,
+    348
+  ],
+  "pilot_nodes_per_panel": 4,
+  "last_band_replay_complete": false,
+  "intermediate_operator_certified": false,
+  "operator_identity_certified": false,
+  "L2_certified": false,
+  "L3_certified": false,
+  "RH_certified": false
+}
