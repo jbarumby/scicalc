@@ -1,0 +1,41 @@
+{
+  "schema": "NUMERIA.V186S23.RECEIPT.1",
+  "source_run": 49676709983,
+  "ci_success_batches": 16,
+  "ci_active_batches": 4,
+  "ci_queued_batches": 5,
+  "ci_failed_batches": 0,
+  "computed_panels_at_last_query": 164,
+  "authenticated_panels": 24,
+  "raw_sha256": "474748509e0fcb625ff92cbc29e74fd70f59bc118f540db4d6b5b85acbab670a",
+  "sum_hashes": {
+    "0_B": "0e0ca653bff3db603a9c80b5306f12bd428c9c10ef379953ead9737adb7347f0",
+    "0_D": "d0d11788c98f535313b97aa3fbf0b3376e405d6e7acc351da363b545c16d0f9e",
+    "1_B": "14027caaaa82cdf4daeb71c4be4d0694a5668e518fac54501dd7511ea22e2bbb",
+    "1_D": "1d6188c452a205c7ac868ad1c7772ced86605d38e8c251838d005a8c94ecdc6d"
+  },
+  "intervals": 2743200,
+  "nodes": 3456,
+  "normal_optimized_combination_identical": true,
+  "local_new_artifacts": [
+    16943123692,
+    16942404667
+  ],
+  "downloaded_not_consolidated": [
+    16944592604,
+    16943353296
+  ],
+  "checkpoint_hashes": [
+    "b19651dbfb7d36485ecf58650b25a2fa2fdda008c00d667d9a79666e185ceb78",
+    "fcb7d0735dca603e80573bc13a321d684c368566b1ba39b2e4f92847f17fb875"
+  ],
+  "tests_passed_each_mode": 5,
+  "local_package_sha256": "ca3ec208818c36f1735d2cbef667c2741000b39608ae8dfe5ef15d538b4a3423",
+  "raw_sum_complete": false,
+  "real_schur150_executed": false,
+  "N750_certified": false,
+  "operator_identity_certified": false,
+  "L2_certified": false,
+  "L3_certified": false,
+  "RH_certified": false
+}
