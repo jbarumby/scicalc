@@ -1,0 +1,46 @@
+{
+  "schema": "NUMERIA.V186S25.RECEIPT.1",
+  "N": 1000,
+  "dimension": 1012,
+  "schur_dimension": 400,
+  "metric_sha256": "acc169e78f59d243a4638d388ed3f639efb91216bc4e95fab5a69678a3c11515",
+  "metric_lower_rounded_down": [
+    "0.824500523638",
+    "0.822946481886"
+  ],
+  "metric_prefix_exact_entries": 45000,
+  "mixed_metric_nonzero_entries_per_parity": 37500,
+  "partial_nodes": 16,
+  "partial_intervals": 506000,
+  "fraction_controls": 128,
+  "pilot_sha256": "7b963c325236c420c78ec34dd3a47ee1fd6a0d59b496e6c96cdd4ad5b79f0f39",
+  "partial_blocks": [
+    "0d4421ab2952bf541c9bf9fec6950f82e8656da9816910475271c249b6a8d172",
+    "dda14b2f252a4ce75940f037393454723c19bacc0c83c8460455a9f4e4e60dd8",
+    "ed5d4c7b6dca19ac7aab029d46068c4bfb503936d481591b60dfd390bcbaf09f",
+    "940dac25d1b4411dde674dc13024e6e9abd7fc7240dfc28f9be0c671a559a354"
+  ],
+  "codec_comparison": {
+    "binary_bytes": 23146408,
+    "json_bytes": 29477043,
+    "scope": "same fixed lattice intervals on even partial B; gzip level 1"
+  },
+  "metric_and_partial_blocks_normal_optimized_identical": true,
+  "optimized_parity1_restarted": true,
+  "codec_unit_tests_each_mode": 3,
+  "planned_full_panels": [
+    110,
+    145,
+    220,
+    348
+  ],
+  "local_package_sha256": "1bebc383e6959d8086e8c4b28e40212d99b1fb45b95badff3fc02db625ef12e6",
+  "manifest_files": 24,
+  "full_panel_pilot_local_executed": false,
+  "full_quadrature": false,
+  "N1000_certified": false,
+  "operator_identity_certified": false,
+  "L2_certified": false,
+  "L3_certified": false,
+  "RH_certified": false
+}

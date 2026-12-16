@@ -1,0 +1,3 @@
+# V186-S25
+
+N1000 (1012 coordinates): verified conditional metric on 400 projected directions, exact 150x150 prefix in both parities. Full partial 16-node B/D blocks, 506000 intervals, exact GMP signed products with 128 independent rational checks. NMRD1 fixed-lattice endpoint codec roundtrip on all entries; 21.48% reduction compared with gzip JSON on the same even partial B block. Normal/-O output hashes match, odd optimized test restarted after timeout. Three unit tests per mode. Four full-panel pilots prepared with all three prior raw prefix comparisons and outward conversion to the fixed lattice; local flint unavailable, CI results pending. Local package pinned by receipt. No N1000 positivity, full quadrature, operator identity or global claim. Main unchanged.
