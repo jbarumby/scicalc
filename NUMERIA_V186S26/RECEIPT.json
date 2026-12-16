@@ -1,0 +1,59 @@
+{
+  "schema": "NUMERIA.V186S26.RECEIPT.1",
+  "source_run": 49687709016,
+  "pilot_artifacts": [
+    16949316322,
+    16949981770,
+    16948068155,
+    16949066586
+  ],
+  "pilot_panels": [
+    110,
+    145,
+    220,
+    348
+  ],
+  "raw_receipt_sha256": "7189ac2183375d0f0da8c024c36f64aa7cdd02aa58b098b9260e5960d4638f2f",
+  "block_sha256": [
+    "2a2a67b69a278b1c68a5556e522a7d934fc4195b39023335cc81f5c30aaf32c9",
+    "7a5b05fd7a768869bf760e90f12a3fb0d4a1102989c0fb2ff04ee9f8ad211c9a",
+    "b9965557e0ca3eba86bd0596cfe5bcdee07772259a7540c66de28ec92eea2af8",
+    "95f720728ac0a7f275e23610d2fc021092eec705ab8bb6b9a427ba67eda7acb5"
+  ],
+  "intervals": 2024000,
+  "nodes": 576,
+  "D_pairs": 249000,
+  "normal_optimized_sum_identical": true,
+  "two_level_actual_split": [
+    75,
+    75
+  ],
+  "two_level_replay_witnesses": [
+    "8080e36aaf1a252ab84f506ee4e683dcdab8d856ba650fb69edc61f1cc7c9ad8",
+    "670ea6b6cc0790dc30cfef936fb2e1c62705d529b77d9b18ca1b1e8209d8fd15"
+  ],
+  "two_level_head_floor_lower": [
+    "0.999999999968",
+    "0.999999999968"
+  ],
+  "two_level_reduced_floor_lower": [
+    "0.999999999969",
+    "0.999999999966"
+  ],
+  "two_level_normal_optimized_identical": true,
+  "rational_loewner_tests": 64,
+  "unit_tests_each_mode": 6,
+  "checkpoint_single_replay_identical": true,
+  "invalid_checkpoint_cases_rejected": 3,
+  "scheduled_panels": 250,
+  "scheduled_batches": 25,
+  "local_package_sha256": "0a6126497942b3877cd9d477044f5b2a0eb2844a25e64b94b09323b98cf822f3",
+  "manifest_entries": 20,
+  "full_quadrature": false,
+  "new_full_transform_completed": false,
+  "N1000_certified": false,
+  "operator_identity_certified": false,
+  "L2_certified": false,
+  "L3_certified": false,
+  "RH_certified": false
+}

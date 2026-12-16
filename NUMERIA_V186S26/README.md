@@ -1,0 +1,3 @@
+# V186-S26
+
+Four N1000 full panels authenticated locally: 2,024,000 intervals, exact binary sums normal/-O identical. Two-level Schur tested on actual S24 K150 with S20 W75, revalidating the head on current prefix and proving reduced Schur positivity in both parities. This does not certify K400; full transformation remains pending. Local checkpoint combiner and incomplete coverage gate tested. Six tests per mode, including 64 exact Loewner comparisons. Local package pinned in receipt. New workflow schedules 250 remaining panels in 25 batches, caches preparation once per batch; this optimization awaits CI execution. No independent local Bessel replay. No N1000 or global positivity claim. Main unchanged.
