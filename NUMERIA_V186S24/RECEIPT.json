@@ -1,0 +1,70 @@
+{
+  "schema": "NUMERIA.V186S24.RECEIPT.1",
+  "source_run": 49676709983,
+  "ci_success_batches": 25,
+  "authenticated_panels": 254,
+  "raw_sum_complete": true,
+  "raw_sha256": "7c77a65568c19719fbee15d66c03cfa2ea43ee5d1a783f1b98f419599ac75492",
+  "intervals": 29032200,
+  "nodes": 36576,
+  "sum_hashes": {
+    "0_B": "90b258433e161040474153bf0993cb301428f7b70f734f47447e82c5ce85aab6",
+    "0_D": "4767816413385eb5162c1f5331cf33ec041411f8ed14ee6b7d0ec35cd4395aa0",
+    "1_B": "083d0a655d15169065aba4c164d6a271cbf398d0fbc11cba9ae2e1995a850895",
+    "1_D": "407bcdf6362078138f3f1d570463d5b9e1869cbace0b412e6480fd00e725ec0d"
+  },
+  "raw_normal_optimized_identical": true,
+  "stage_pins": [
+    {
+      "CC": "e647460846fab4a350f070c017eb554ded5dabd53c6ca6285ba4f378643c7368",
+      "Z": "891da4ced49c506fd2d6aa6c0c13783e7aed32a8db08879d583ea75a6c34af0a",
+      "ZZ": "f7e238660832521e521c118f78792ca78ce987254fba616f6dbde152bbde0334",
+      "transform": "178338825b5285167819ea8b377b20bdf0a475b92a2d47ebb5f7f77e2e80705e"
+    },
+    {
+      "CC": "1a48a242a4d99a4fbe4555b45336916929b85e83635eee9b470219beb7b2d949",
+      "Z": "1ec85ca68f8203f076058acb32e1b8a71ccf0897ead2e1ebf8215d2e085838d3",
+      "ZZ": "7ed9e72a779d520eb4f1687c932d020ebc27d095b4df911a0abdf4818c0c9c3f",
+      "transform": "9b173590d8194f5f53171a047eebac65b32914da99c5f1da8acde24b3082076f"
+    }
+  ],
+  "witness_sha256": [
+    "ad2db3419c7d4ed5ba75e67bce79cba2a9368a33e270b531b267766c93f6ba18",
+    "5bc4b06224ad3d04588cd1fe0b9ec94170e6d3874256a9a30551f5b2684110b6"
+  ],
+  "theta_approved": "9/10",
+  "conditional_h_lower": [
+    "6.9849e-113",
+    "2.1379e-108"
+  ],
+  "congruence_floor_lower": [
+    "0.999999999934",
+    "0.999999999940"
+  ],
+  "prefix_checks": [
+    22500,
+    22500
+  ],
+  "cross_checks": [
+    131,
+    131
+  ],
+  "directional_checks": [
+    264,
+    264
+  ],
+  "parallel_equivalence_cases": 64,
+  "parallel_equivalence_comparisons": 128,
+  "witness_normal_optimized_identical": true,
+  "invalid_witness_rejected": 6,
+  "full_LDL_completed": false,
+  "full_products_repeated_optimized": false,
+  "local_package_sha256": "a12edfdfd45ed483261452e3d03aafdaef5b2063492371d32f97e37c571b796c",
+  "manifest_files": 135,
+  "enlarged_762_conditional_positive_both": true,
+  "operator_identity_certified": false,
+  "N3600_certified": false,
+  "L2_certified": false,
+  "L3_certified": false,
+  "RH_certified": false
+}
