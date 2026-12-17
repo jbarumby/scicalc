@@ -1,0 +1,83 @@
+name: NUMERIA V186-S27C authenticate and sum real N1000 panels
+on:
+  push:
+    branches: [numeria-p93v186s27c-real-certification]
+    paths: ['.github/workflows/numeria-v186s27c-replay.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  shards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        shard: [0, 1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            NUMERIA_V186S26
+            NUMERIA_V186S27C
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Authenticate upstream archives and reduce exact dyadic blocks
+        env:
+          GH_TOKEN: ${{ github.token }}
+          S27C_SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          mkdir -p raw-cache
+          ids=$(python - <<'PY'
+          from os import environ
+          from NUMERIA_V186S27C.aggregate_results import inputs
+          index=int(environ['S27C_SHARD'])
+          plan,_,_=inputs()
+          print(*(r['id'] for r in plan[index::5]))
+          PY
+          )
+          python -m NUMERIA_V186S27C.aggregate_results --cache raw-cache --out exact-sum --github --ids $ids
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v186s27c-shard-${{ matrix.shard }}-attempt-${{ github.run_attempt }}
+          path: exact-sum/
+          if-no-files-found: error
+          compression-level: 0
+  consolidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: shards
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            NUMERIA_V186S26
+            NUMERIA_V186S27C
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v186s27c-shard-*-attempt-${{ github.run_attempt }}
+          path: shards
+      - name: Verify complete disjoint coverage and merge both Python modes
+        run: |
+          set -euo pipefail
+          mkdir -p final
+          python -m NUMERIA_V186S27C.merge_shards --out final shards/* | tee final/normal.log
+          python -O -m NUMERIA_V186S27C.merge_shards --out optimized shards/* | tee final/optimized.log
+          cmp final/RESULTS.json optimized/RESULTS.json
+          for member in final/*.nmrd1.gz; do cmp "$member" "optimized/${member##*/}"; done
+          (cd final && sha256sum *.json *.log *.gz > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v186s27c-authenticated-N1000-discrete-sum
+          path: final/
+          if-no-files-found: error
+          compression-level: 0
