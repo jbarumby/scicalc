@@ -1,0 +1,15 @@
+test_duplicate_and_shifted_jobs_are_rejected (NUMERIA_V186S27C.test_certification.Inputs.test_duplicate_and_shifted_jobs_are_rejected) ... ok
+test_dyadic_fields_are_exact (NUMERIA_V186S27C.test_certification.Inputs.test_dyadic_fields_are_exact) ... ok
+test_inventory_has_all_254_indices_with_95_omissions (NUMERIA_V186S27C.test_certification.Inputs.test_inventory_has_all_254_indices_with_95_omissions) ... ok
+test_old_checkpoint_conversion_uses_outward_signed_rounding (NUMERIA_V186S27C.test_certification.Inputs.test_old_checkpoint_conversion_uses_outward_signed_rounding) ... ok
+test_signed_integer_aggregation_and_bad_codec (NUMERIA_V186S27C.test_certification.Inputs.test_signed_integer_aggregation_and_bad_codec) ... ok
+test_tampered_zip_rejected (NUMERIA_V186S27C.test_certification.Inputs.test_tampered_zip_rejected) ... ok
+test_archived_positive_prefix_cannot_replace_current_prefix (NUMERIA_V186S27C.test_certification.Schur.test_archived_positive_prefix_cannot_replace_current_prefix) ... ok
+test_full_rank_debit_keeps_or_drops_reduction (NUMERIA_V186S27C.test_certification.Schur.test_full_rank_debit_keeps_or_drops_reduction) ... ok
+test_triangular_hash_and_rank_are_checked (NUMERIA_V186S27C.test_certification.Schur.test_triangular_hash_and_rank_are_checked) ... ok
+test_two_level_on_exact_rational_cases (NUMERIA_V186S27C.test_certification.Schur.test_two_level_on_exact_rational_cases) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.006s
+
+OK

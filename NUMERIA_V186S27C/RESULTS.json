@@ -1,0 +1,269 @@
+{
+  "L2_certified": false,
+  "L3_certified": false,
+  "RH_certified": false,
+  "S26_historical_two_level_package_sha256": "0a6126497942b3877cd9d477044f5b2a0eb2844a25e64b94b09323b98cf822f3",
+  "adversarial_checks": [
+    "duplicate/moved panel",
+    "modified transport",
+    "wrong codec shape",
+    "reversed dyadic endpoints",
+    "negative signed rounding",
+    "incorrect or singular triangular witness",
+    "stale head floor",
+    "unsafe rank debit"
+  ],
+  "blocks_needed": [
+    "authenticated S20 and S24 transformation packages and frozen triangular witnesses",
+    "assembly or independent derivation of the shifted K400 minorant with all analytic and scalar debits"
+  ],
+  "consolidation_commit": "f0012db632f1ddaa6ddff49f77d22a6db80ab2e6",
+  "consolidation_run": 50135794858,
+  "data_artifact_bytes": 59792039,
+  "data_artifact_id": 17154072473,
+  "data_artifact_sha256": "56289bd84623e309b797778d49a8220098b3adcedbaae9fdbe2e794586989454",
+  "data_historical_real": true,
+  "data_manifest_and_blocks_reverified_locally_both_python_modes": true,
+  "discrete_normal_optimized_sum_byte_identical_by_ci": true,
+  "full_continuous_quadrature_certified": false,
+  "historical_receipts": {
+    "S20": {
+      "catalog_batch_artifacts_bound_to_ci": 25,
+      "local_transform_package_sha256": "07f4e8cb519652a62a3ef4bb57d72ddad764dec731d58fb432d6745b4bb86567",
+      "original_transform_package_recovered": false,
+      "receipt_raw_sum_sha256": "882fa8d909fd689262e3d3adf601e635303d16192f219ed95e97653e810034bd",
+      "source_run": 49666632880,
+      "witness_sha256": [
+        "d0cbbca60db8a7e9050d132b1369fd49c7a856c0e1db0fd96b84bb4a4f216a94",
+        "dbd5a35f447133dabf0b961f8da1deaa5a501d5ed2201d696d3f2c8c10c6116f"
+      ]
+    },
+    "S24": {
+      "catalog_batch_artifacts_bound_to_ci": 25,
+      "local_transform_package_sha256": "a12edfdfd45ed483261452e3d03aafdaef5b2063492371d32f97e37c571b796c",
+      "original_transform_package_recovered": false,
+      "receipt_raw_sum_sha256": "7c77a65568c19719fbee15d66c03cfa2ea43ee5d1a783f1b98f419599ac75492",
+      "source_run": 49676709983,
+      "witness_sha256": [
+        "ad2db3419c7d4ed5ba75e67bce79cba2a9368a33e270b531b267766c93f6ba18",
+        "5bc4b06224ad3d04588cd1fe0b9ec94170e6d3874256a9a30551f5b2684110b6"
+      ]
+    }
+  },
+  "historical_sample_payloads_converted": [
+    {
+      "N": 675,
+      "archive_sha256": "2671aed2c81dcde36852b78e272571cad7986550bd665488ea9d2b05e27e8af6",
+      "artifact": 16937723362,
+      "blocks": [
+        {
+          "bytes": 1695039,
+          "name": "panel-110-675-p0-B.nmrd1.gz",
+          "sha256": "684cbc66ac74cf09898d73e9edb0cf208a48451da180082c1f02267309845d73",
+          "shape": [
+            662,
+            25
+          ]
+        },
+        {
+          "bytes": 1699128,
+          "name": "panel-110-675-p1-B.nmrd1.gz",
+          "sha256": "59308a80b9f1878006fde3cebb50bb270ef391aa83c1307acfeb0e7db8d8a4fd",
+          "shape": [
+            662,
+            25
+          ]
+        },
+        {
+          "bytes": 43255,
+          "name": "panel-110-675-p0-D.nmrd1.gz",
+          "sha256": "2294272be34680b490ba7821ec32454bbe50c28695cb28b5e07cf5849e5c73e5",
+          "shape": [
+            25,
+            25
+          ]
+        },
+        {
+          "bytes": 42915,
+          "name": "panel-110-675-p1-D.nmrd1.gz",
+          "sha256": "a6c686cffe136129d1c2bd76f757bae701f22b8fc6c6917b3afefdb982570055",
+          "shape": [
+            25,
+            25
+          ]
+        }
+      ],
+      "interval_count": 34350,
+      "member_sha256": "864a85880af1dd675f6c05474cf340a47c5954e0eec81f043d4bb58055848b08",
+      "panel": 110,
+      "raw_quadrature_only": true
+    },
+    {
+      "N": 750,
+      "archive_sha256": "539b888e9edff3a096e9637490bb3366b26511466d0d742b03078066f6eacae3",
+      "artifact": 16941959708,
+      "blocks": [
+        {
+          "bytes": 5274809,
+          "name": "panel-110-750-p0-B.nmrd1.gz",
+          "sha256": "88c949c9854648aaa28a266bd02dd1d50de21008d9b458d5a26fa73a1fa8b1ea",
+          "shape": [
+            687,
+            75
+          ]
+        },
+        {
+          "bytes": 5289496,
+          "name": "panel-110-750-p1-B.nmrd1.gz",
+          "sha256": "dbb65eb9e04a8e2748a7c46efb8e8cd42d8b35e33bdf8828bbf93e459e328419",
+          "shape": [
+            687,
+            75
+          ]
+        },
+        {
+          "bytes": 552288,
+          "name": "panel-110-750-p0-D.nmrd1.gz",
+          "sha256": "c02e665ba9e5105f75f1897d0844dd0516043c35b2c0e69b050a31ce9839ef3e",
+          "shape": [
+            75,
+            75
+          ]
+        },
+        {
+          "bytes": 547149,
+          "name": "panel-110-750-p1-D.nmrd1.gz",
+          "sha256": "b054f0f92609e381dbce9795864c286c55e336ec02c4817fac964af20be68811",
+          "shape": [
+            75,
+            75
+          ]
+        }
+      ],
+      "interval_count": 114300,
+      "member_sha256": "caf85752d2b39e63353de37ce2cc40c4437c665127cec3d478411ba19a6791e6",
+      "panel": 110,
+      "raw_quadrature_only": true
+    }
+  ],
+  "local_rational_GL144_check": {
+    "max_moment_width_exact": "442886575086948426773639263534568177033682823597266270765/388129523075177233787244872115625638814221504279174152784763009506512738171594221582719602207161619487621932674282768301542895011028703597861071818760295284801113744005212476387566321407899611206315749798429117187723211713454014464",
+    "moments": 288,
+    "panels": 349,
+    "roots": 144,
+    "rows_sha256": "18d1e6b90541d7bc70e545a41b4bf30ca89392024df8d01983264319f18795c8",
+    "rule_sha256": "492462a3d23b48aa0383b8cbdebe26de2a1eb482b15f738b81c8aaf18be18fd5",
+    "schedule_sha256": "3e8b9fe980436e7e6be240c44f91d89cb0cdcbf8672ffcd0b98a94c475f06539"
+  },
+  "matrix_sum_hashes": {
+    "p0-B.nmrd1.gz": {
+      "bytes": 22081916,
+      "sha256": "7215b32b38e6df89472807e822689bd4607d04e7f65bbef9faaa253c61a90997",
+      "shape": [
+        762,
+        250
+      ]
+    },
+    "p0-D.nmrd1.gz": {
+      "bytes": 7761375,
+      "sha256": "2c50a52542feff64b671f60701033e2a7901e36f33950a40a449c7c9d92690ad",
+      "shape": [
+        250,
+        250
+      ]
+    },
+    "p1-B.nmrd1.gz": {
+      "bytes": 22033712,
+      "sha256": "41dcd4d241aad46ce17ebd868425944116eb84fa922a8be29977de0f0482379e",
+      "shape": [
+        762,
+        250
+      ]
+    },
+    "p1-D.nmrd1.gz": {
+      "bytes": 7762088,
+      "sha256": "ac0a7a04fa60f771a61d498374c5b3c836ff180939e4c927e25104489e5a6e10",
+      "shape": [
+        250,
+        250
+      ]
+    }
+  },
+  "original_S27_aggregate_results_recovered": false,
+  "panels": {
+    "admitted": 254,
+    "analytic_omissions": 95,
+    "fully_authenticated_discrete_coverage": true,
+    "historical_partition": 349,
+    "matrix_intervals": 128524000,
+    "missing": [],
+    "nodes": 36576,
+    "s25_pilots": 4,
+    "s26_run": 250
+  },
+  "rank_reduction_applied_to_real_matrix": false,
+  "real_geometry_metric": {
+    "L2_certified": false,
+    "L3_certified": false,
+    "RH_certified": false,
+    "dimension": 400,
+    "geometry_member_sha256": "38cf8e9e007a13427b3d0f8173b15a000ee8f0817d8df4225a097889f4691c82",
+    "geometry_zip_sha256": "86c2424511cb0d462dee7273ed85760255643db13aad1985132ec19009a4806a",
+    "results": [
+      {
+        "J400_file": "J400-p0.nmrd1.gz",
+        "J400_sha256": "930dbd7cf5a0c14d2783ce0fb6e44d3da83819ae43d9d7474a8cea2484b6031d",
+        "cross_frobenius_upper_dyadic": [
+          "1444624711940315768832592899125564668407030192729979576138228881590864112193379606886182750749301872870674368651228505314529141283301710243357091023510721990642481572923023984361651668593745475114801289403697154150914798244352366087",
+          -771
+        ],
+        "method_of_rank12_test": {
+          "method": "gershgorin",
+          "positive": true,
+          "spectral_floor_dyadic": [
+            "208835005519726769222799201075671894807311620037017362003216017037647495567993528848611658620645485829699372763172987741024998840667773936244518281295333993276543819281108770244364593",
+            -606
+          ]
+        },
+        "metric_400_positive": true,
+        "metric_floor_dyadic": [
+          "208835005519726769222799201075671894807311620037017362003216017037647495567993528848611658620645485829699372763172987741024998840667773936244518281295333993276543819281108770244364593",
+          -606
+        ],
+        "parity": 0
+      },
+      {
+        "J400_file": "J400-p1.nmrd1.gz",
+        "J400_sha256": "11150ab2f47ae0a34be3066a7f6c16529ff86267d4c2ff44fc68d078c274d835",
+        "cross_frobenius_upper_dyadic": [
+          "1453818911564334813647281964166642325415734703825447115002895945223703258899517416929721711649495726465790602301062830720823614304291035881419479786072248003251248877389538873918334325946999646815899477441274777215375283998386773405",
+          -771
+        ],
+        "method_of_rank12_test": {
+          "method": "gershgorin",
+          "positive": true,
+          "spectral_floor_dyadic": [
+            "3329297151441171579548332176237517529944348953570001984616902339567431466701047861456874024793013772130619400501254951878824469999482914871079862805665111174706320895292014225881288063",
+            -610
+          ]
+        },
+        "metric_400_positive": true,
+        "metric_floor_dyadic": [
+          "3329297151441171579548332176237517529944348953570001984616902339567431466701047861456874024793013772130619400501254951878824469999482914871079862805665111174706320895292014225881288063",
+          -610
+        ],
+        "parity": 1
+      }
+    ],
+    "schur400_certified": false
+  },
+  "schema": "NUMERIA.V186S27C.RESULTS.1",
+  "schur250_certified": false,
+  "schur250_executed_on_real_shifted_matrix": false,
+  "schur400_certified": false,
+  "schur400_executed_on_real_shifted_matrix": false,
+  "source_commit": "514dc8c7f01a5fcb5fc97aa0dc838edfc2062657",
+  "source_run": 49689103600,
+  "unit_tests_normal": 10,
+  "unit_tests_optimized": 10
+}

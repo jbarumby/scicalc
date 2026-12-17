@@ -1,0 +1,47 @@
+{
+  "N": 675,
+  "archive_sha256": "2671aed2c81dcde36852b78e272571cad7986550bd665488ea9d2b05e27e8af6",
+  "artifact": 16937723362,
+  "blocks": [
+    {
+      "bytes": 1695039,
+      "name": "panel-110-675-p0-B.nmrd1.gz",
+      "sha256": "684cbc66ac74cf09898d73e9edb0cf208a48451da180082c1f02267309845d73",
+      "shape": [
+        662,
+        25
+      ]
+    },
+    {
+      "bytes": 1699128,
+      "name": "panel-110-675-p1-B.nmrd1.gz",
+      "sha256": "59308a80b9f1878006fde3cebb50bb270ef391aa83c1307acfeb0e7db8d8a4fd",
+      "shape": [
+        662,
+        25
+      ]
+    },
+    {
+      "bytes": 43255,
+      "name": "panel-110-675-p0-D.nmrd1.gz",
+      "sha256": "2294272be34680b490ba7821ec32454bbe50c28695cb28b5e07cf5849e5c73e5",
+      "shape": [
+        25,
+        25
+      ]
+    },
+    {
+      "bytes": 42915,
+      "name": "panel-110-675-p1-D.nmrd1.gz",
+      "sha256": "a6c686cffe136129d1c2bd76f757bae701f22b8fc6c6917b3afefdb982570055",
+      "shape": [
+        25,
+        25
+      ]
+    }
+  ],
+  "interval_count": 34350,
+  "member_sha256": "864a85880af1dd675f6c05474cf340a47c5954e0eec81f043d4bb58055848b08",
+  "panel": 110,
+  "raw_quadrature_only": true
+}
