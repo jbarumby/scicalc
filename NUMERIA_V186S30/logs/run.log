@@ -1,0 +1,13 @@
+transport verified
+0 historic replay 0.9999999999348261
+0 cross transformed 131
+0 normalized cross 130
+0 Grams & metric 67 67 0.7863681692669687
+0 K400 saved b6a930cd6829a23641bf401ae5d5544a2b7c40ab4fe1885391f6e0ff768f2cc7
+0 conditional Schur PASS 0.9999999998993415
+1 historic replay 0.9999999999400344
+1 cross transformed 131
+1 normalized cross 130
+1 Grams & metric 67 67 0.7835292326258325
+1 K400 saved 1d36f162ae3672702d5d63176a88872e909b9043266d76601c8fbfe65838d139
+1 conditional Schur PASS 0.9999999999003982

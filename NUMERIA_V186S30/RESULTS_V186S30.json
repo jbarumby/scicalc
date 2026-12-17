@@ -1,0 +1,66 @@
+{
+  "GL144_nodes": 36576,
+  "K_dimension": 400,
+  "L2_certified": false,
+  "L3_certified": false,
+  "N": 1000,
+  "N1000_complement_eliminated": false,
+  "RH_certified": false,
+  "actual_final_schur_replay_normal_optimized_identical": true,
+  "analytic_omitted_panels": 95,
+  "arithmetic_bits": 768,
+  "both_parities": [
+    {
+      "K150_fresh_metric_changed_entries": 0,
+      "K400_sha256": "0da12a9bdc36256e12200c632374f583502cd953a736003b402f81470f49e7c4",
+      "actual_K400_reconstructed": true,
+      "actual_schur250_positive": true,
+      "conditional_finite_positive": true,
+      "conditional_h_lower_decimal": "6.9849e-113",
+      "head150_congruence_floor_lower_decimal": "0.9999999999348",
+      "independent_product_spot_checks": 395,
+      "metric400_floor_lower_decimal": "0.7863681692",
+      "parity": 0,
+      "schur250_congruence_floor_lower_decimal": "0.9999999998993",
+      "schur250_sha256": "843b91c8f93eb931f3b7f28639a5df52a103bb2d7d0bcf2626322c775a9befd8",
+      "witness250_sha256": "82d7ae84e5fd9a94881d035af343c3194dbca41e71a5673f30eb16183911d9e6"
+    },
+    {
+      "K150_fresh_metric_changed_entries": 0,
+      "K400_sha256": "c435fe4a962aca8e50cb5c99c85980ae5f70d31d4393337503f9d2e59bd87adb",
+      "actual_K400_reconstructed": true,
+      "actual_schur250_positive": true,
+      "conditional_finite_positive": true,
+      "conditional_h_lower_decimal": "2.1379e-108",
+      "head150_congruence_floor_lower_decimal": "0.9999999999400",
+      "independent_product_spot_checks": 395,
+      "metric400_floor_lower_decimal": "0.7835292326",
+      "parity": 1,
+      "schur250_congruence_floor_lower_decimal": "0.9999999999003",
+      "schur250_sha256": "0d3bea8d1d165485366f03826e2c8cea1bcc9991ca98a48af010101496ec1adb",
+      "witness250_sha256": "2a459780b4ade6425d2292650de6f6e92a8d6965c9916c678867f6e3b660139a"
+    }
+  ],
+  "debit_arithmetic_normal_optimized_identical": true,
+  "dimension_per_parity": 1012,
+  "discrete_panels": 254,
+  "far_cut_retained": 3600,
+  "full_continuous_quadrature_certified": false,
+  "intervals_processed_by_each_consolidation": 128524000,
+  "localized_pole_independently_reproved": false,
+  "operator_identity_certified": false,
+  "parent_commit": "2f8d318a98755241bbcefd18db093b7534c3a25f",
+  "preflight_normal_optimized_identical": true,
+  "real_discrete_blocks_byte_identical": true,
+  "real_discrete_source_runs": [
+    50135794858,
+    50135468535
+  ],
+  "regression_tests_each_mode": 5,
+  "schema": "NUMERIA.V186S30.RESULTS.1",
+  "schur_split": [
+    150,
+    250
+  ],
+  "verified_historical_members": 220
+}
