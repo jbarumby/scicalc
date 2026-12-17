@@ -1,0 +1,41 @@
+name: NUMERIA S29 authenticate and consolidate S26 raw 1012
+on:
+  push:
+    branches: [numeria-p93v186s29-s26-consolidate]
+    paths: ['.github/workflows/numeria-v186s29-consolidate-s26.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  consolidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Recover frozen reducer and source receipts
+        run: |
+          mkdir work
+          base64 -d NUMERIA_V186S29/S26_CONSOLIDATION_BUNDLE.b64 > work/bundle.zip
+          echo '7cf85d6e6a6e3727a02f6cc3a487613b2addd808b3c0e63936ffceba436bc7c8  work/bundle.zip' | sha256sum -c -
+          unzip -q work/bundle.zip -d work
+          python work/s26_tools/check_catalog.py
+      - name: Authenticate and merge all 254 actual panels
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          mkdir -p receipts
+          python -u work/s26_tools/consolidate_s26.py consolidated | tee receipts/consolidation.log
+          (cd consolidated && sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: s29-s26-consolidation-attempt-${{ github.run_attempt }}
+          path: |
+            consolidated/
+            receipts/
+          if-no-files-found: warn
