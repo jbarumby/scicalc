@@ -1,0 +1,8 @@
+Arquivo de origem dos somatórios
+56289bd84623e309b797778d49a8220098b3adcedbaae9fdbe2e794586989454  /workspace/shared/downloads/NUMERIA_V186S27C_DADOS.zip
+Arquivo portátil com os recintos de J400
+f4c517d515ff20eddaae2881156fa7485cc3b379a50c7afdf26e12b8d3a90738  /workspace/shared/downloads/NUMERIA_V186S27C.zip
+d277213ed516b770605d691602ffc89b06667cf804a35a30450bce25c9ef222b  /tmp/s38_history/audit_s30_bridge.py
+bdd48e27e3d73bccc4cc6b106ca6bec4e03fd0324ca6fd430692f17cd8fbf49c  /tmp/s38_history/S30_BRIDGE.json
+763d36a52f80af0c2a59032cb3b9f6fdd4fd346ae558ee4ce4dd275a8b8b6ce7  /tmp/s38_history/HISTORICAL_BRIDGE.md
+Python normal e -O: saídas idênticas por cmp. Quatro membros NMRD1 mais dois recintos J400 autenticados.
