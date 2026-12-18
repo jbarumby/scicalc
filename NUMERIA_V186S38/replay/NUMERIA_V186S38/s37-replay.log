@@ -1,0 +1,36 @@
+S37 commit 9f58bce9190bdbe0f682d05a3b10869fec6ee186, ZIP SHA-256 a083b0aa7712dd3849b4b20d53207a5f6ea23774a33838700ba2298ab72faa49
+56 pinned members verified
+normal PHYSICAL_PROBES byte-identical (35.51 s)
+normal SCALAR_SCHUR byte-identical (2.93 s)
+normal WEIGHTED_PROBES byte-identical (2.52 s)
+normal PROGRESSION byte-identical (3.76 s)
+normal PROGRESSION_512_ROWS byte-identical (4.29 s)
+normal ANISOTROPIC byte-identical (5.15 s)
+normal CONGRUENCE byte-identical (0.05 s)
+normal EXTENDED_CONGRUENCE byte-identical (0.06 s)
+normal NEXT_PREFIX byte-identical (0.07 s)
+normal WEIGHTED_FREQUENCY byte-identical (3.56 s)
+normal HISTORY_PORTABLE byte-identical (0.08 s)
+normal HISTORY_AUDIT byte-identical (0.15 s)
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.012s
+
+OK
+['-O'] PHYSICAL_PROBES byte-identical (35.82 s)
+['-O'] SCALAR_SCHUR byte-identical (3.03 s)
+['-O'] WEIGHTED_PROBES byte-identical (2.59 s)
+['-O'] PROGRESSION byte-identical (3.97 s)
+['-O'] PROGRESSION_512_ROWS byte-identical (4.43 s)
+['-O'] ANISOTROPIC byte-identical (5.19 s)
+['-O'] CONGRUENCE byte-identical (0.15 s)
+['-O'] EXTENDED_CONGRUENCE byte-identical (0.16 s)
+['-O'] NEXT_PREFIX byte-identical (0.16 s)
+['-O'] WEIGHTED_FREQUENCY byte-identical (3.63 s)
+['-O'] HISTORY_PORTABLE byte-identical (0.19 s)
+['-O'] HISTORY_AUDIT byte-identical (0.30 s)
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.010s
+
+OK

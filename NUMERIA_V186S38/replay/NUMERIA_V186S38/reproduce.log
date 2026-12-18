@@ -1,0 +1,28 @@
+normal RESIDUAL cf7551a2a7b1087317b4b56fa18c86669d6a9e51693433b626705e88568a4022
+normal COMPARISON 7260d30a31938aa374e7e29cf79b298c78f984686e5cc11ed3b8e58667009790
+normal ZERO_X 9ea13d565cbc4a0c3313241b7a0dd0ad770cec4e9ab0a3df745724445aa75251
+normal S30_BRIDGE bdd48e27e3d73bccc4cc6b106ca6bec4e03fd0324ca6fd430692f17cd8fbf49c
+test_binary_scopes_and_nonzero_full_trial (NUMERIA_V186S38.test_s38.Residual.test_binary_scopes_and_nonzero_full_trial) ... ok
+test_rank_bound_dominates_partial_exact_rows (NUMERIA_V186S38.test_s38.Residual.test_rank_bound_dominates_partial_exact_rows) ... ok
+test_directed_digamma_evaluations (NUMERIA_V186S38.test_digamma.Digamma.test_directed_digamma_evaluations) ... ok
+test_double_primitive_checked_by_polynomial_integration (NUMERIA_V186S38.test_digamma.Digamma.test_double_primitive_checked_by_polynomial_integration) ... ok
+test_baseline_overlap_and_trial (NUMERIA_V186S38.test_galerkin.GalerkinTest.test_baseline_overlap_and_trial) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.158s
+
+OK
+['-O'] RESIDUAL cf7551a2a7b1087317b4b56fa18c86669d6a9e51693433b626705e88568a4022
+['-O'] COMPARISON 7260d30a31938aa374e7e29cf79b298c78f984686e5cc11ed3b8e58667009790
+['-O'] ZERO_X 9ea13d565cbc4a0c3313241b7a0dd0ad770cec4e9ab0a3df745724445aa75251
+['-O'] S30_BRIDGE bdd48e27e3d73bccc4cc6b106ca6bec4e03fd0324ca6fd430692f17cd8fbf49c
+test_binary_scopes_and_nonzero_full_trial (NUMERIA_V186S38.test_s38.Residual.test_binary_scopes_and_nonzero_full_trial) ... ok
+test_rank_bound_dominates_partial_exact_rows (NUMERIA_V186S38.test_s38.Residual.test_rank_bound_dominates_partial_exact_rows) ... ok
+test_directed_digamma_evaluations (NUMERIA_V186S38.test_digamma.Digamma.test_directed_digamma_evaluations) ... ok
+test_double_primitive_checked_by_polynomial_integration (NUMERIA_V186S38.test_digamma.Digamma.test_double_primitive_checked_by_polynomial_integration) ... ok
+test_baseline_overlap_and_trial (NUMERIA_V186S38.test_galerkin.GalerkinTest.test_baseline_overlap_and_trial) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.122s
+
+OK
