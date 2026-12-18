@@ -1,0 +1,132 @@
+3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]
+python-flint 0.9.0
+
+real	0m35.074s
+user	0m33.282s
+sys	0m1.771s
+
+real	0m2.794s
+user	0m2.755s
+sys	0m0.032s
+
+real	0m2.306s
+user	0m2.297s
+sys	0m0.008s
+
+real	0m3.484s
+user	0m3.463s
+sys	0m0.016s
+
+real	0m4.043s
+user	0m4.009s
+sys	0m0.032s
+
+real	0m5.042s
+user	0m4.984s
+sys	0m0.052s
+
+real	0m0.059s
+user	0m0.055s
+sys	0m0.004s
+
+real	0m0.064s
+user	0m0.044s
+sys	0m0.020s
+
+real	0m3.537s
+user	0m3.523s
+sys	0m0.012s
+
+real	0m0.077s
+user	0m0.073s
+sys	0m0.004s
+
+real	0m0.151s
+user	0m0.138s
+sys	0m0.013s
+Original S27C raw archive and its four pinned members verified in normal mode
+PHYSICAL_PROBES exact replay passed in normal mode
+SCALAR_SCHUR exact replay passed in normal mode
+WEIGHTED_PROBES exact replay passed in normal mode
+PROGRESSION exact replay passed in normal mode
+PROGRESSION_512_ROWS exact replay passed in normal mode
+ANISOTROPIC exact replay passed in normal mode
+CONGRUENCE exact replay passed in normal mode
+EXTENDED_CONGRUENCE exact replay passed in normal mode
+WEIGHTED_FREQUENCY exact replay passed in normal mode
+HISTORY_PORTABLE exact replay passed in normal mode
+test_cholesky_fails_indefinite_matrix_with_positive_diagonal (NUMERIA_V186S37.test_s37.S37.test_cholesky_fails_indefinite_matrix_with_positive_diagonal) ... ok
+test_correlation_at_origin_edge_and_odd_crossing (NUMERIA_V186S37.test_s37.S37.test_correlation_at_origin_edge_and_odd_crossing) ... ok
+test_independent_head_intervals_overlap (NUMERIA_V186S37.test_s37.S37.test_independent_head_intervals_overlap) ... ok
+test_localized_cap_and_pure_tail_distinction (NUMERIA_V186S37.test_s37.S37.test_localized_cap_and_pure_tail_distinction) ... ok
+test_schur_replay_and_no_promotion (NUMERIA_V186S37.test_s37.S37.test_schur_replay_and_no_promotion) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.012s
+
+OK
+
+real	0m35.291s
+user	0m33.508s
+sys	0m1.763s
+
+real	0m2.911s
+user	0m2.869s
+sys	0m0.036s
+
+real	0m2.494s
+user	0m2.480s
+sys	0m0.012s
+
+real	0m3.706s
+user	0m3.677s
+sys	0m0.023s
+
+real	0m4.284s
+user	0m4.235s
+sys	0m0.047s
+
+real	0m5.205s
+user	0m5.179s
+sys	0m0.021s
+
+real	0m0.192s
+user	0m0.183s
+sys	0m0.009s
+
+real	0m0.193s
+user	0m0.176s
+sys	0m0.017s
+
+real	0m3.733s
+user	0m3.718s
+sys	0m0.012s
+
+real	0m0.184s
+user	0m0.179s
+sys	0m0.004s
+
+real	0m0.263s
+user	0m0.254s
+sys	0m0.009s
+Original S27C raw archive and its four pinned members verified in optimized mode
+PHYSICAL_PROBES exact replay passed in optimized mode
+SCALAR_SCHUR exact replay passed in optimized mode
+WEIGHTED_PROBES exact replay passed in optimized mode
+PROGRESSION exact replay passed in optimized mode
+PROGRESSION_512_ROWS exact replay passed in optimized mode
+ANISOTROPIC exact replay passed in optimized mode
+CONGRUENCE exact replay passed in optimized mode
+EXTENDED_CONGRUENCE exact replay passed in optimized mode
+WEIGHTED_FREQUENCY exact replay passed in optimized mode
+HISTORY_PORTABLE exact replay passed in optimized mode
+test_cholesky_fails_indefinite_matrix_with_positive_diagonal (NUMERIA_V186S37.test_s37.S37.test_cholesky_fails_indefinite_matrix_with_positive_diagonal) ... ok
+test_correlation_at_origin_edge_and_odd_crossing (NUMERIA_V186S37.test_s37.S37.test_correlation_at_origin_edge_and_odd_crossing) ... ok
+test_independent_head_intervals_overlap (NUMERIA_V186S37.test_s37.S37.test_independent_head_intervals_overlap) ... ok
+test_localized_cap_and_pure_tail_distinction (NUMERIA_V186S37.test_s37.S37.test_localized_cap_and_pure_tail_distinction) ... ok
+test_schur_replay_and_no_promotion (NUMERIA_V186S37.test_s37.S37.test_schur_replay_and_no_promotion) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.009s
+
+OK

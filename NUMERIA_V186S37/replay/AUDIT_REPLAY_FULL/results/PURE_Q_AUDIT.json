@@ -1,0 +1,48 @@
+{
+  "L2_certified": false,
+  "L3_certified": false,
+  "N_per_parity": 1050,
+  "RH_certified": false,
+  "band_exact": [
+    "42129/8",
+    "21069/4"
+  ],
+  "bits": 768,
+  "cells": 1152,
+  "center_exact": "84267/16",
+  "checked": [
+    {
+      "Rayleigh_deficit_lower_decimal": "[1.91893931896680969 +/- 2.80e-18]",
+      "Rayleigh_deficit_lower_dyadic": [
+        "5320584894556109011426678546232490584286806558337269086006540075077817991282507316999481846632364999960520092373617822270376853857",
+        -430
+      ],
+      "Rayleigh_deficit_plus_Young_lower_decimal": "[1.98143931896680969 +/- 2.80e-18]",
+      "Rayleigh_deficit_plus_Young_lower_dyadic": [
+        "5493876750438659940150329432741433315751583875548257621954695048866231823020358918439480247013873723591607043058705545509687738721",
+        -430
+      ],
+      "parity": "even",
+      "refutes_cap_49_over_25_with_Young_1_over_16": true,
+      "refutes_unaugmented_cap_49_over_25": false
+    },
+    {
+      "Rayleigh_deficit_lower_decimal": "[1.91910767280790817 +/- 2.12e-18]",
+      "Rayleigh_deficit_lower_dyadic": [
+        "42568413473193692677063136251190634207386320497919993216916229087000289297633092539617805336048313782491194301595130172087955187107",
+        -433
+      ],
+      "Rayleigh_deficit_plus_Young_lower_decimal": "[1.98160767280790817 +/- 2.12e-18]",
+      "Rayleigh_deficit_plus_Young_lower_dyadic": [
+        "43954748320254100106852343343262176059104539035607901504501468877307599951535905351137792539100383571539889907075831958002442266019",
+        -433
+      ],
+      "parity": "odd",
+      "refutes_cap_49_over_25_with_Young_1_over_16": true,
+      "refutes_unaugmented_cap_49_over_25": false
+    }
+  ],
+  "scope": "Rayleigh quotients of the regular spectral deficit on the pure Legendre complement.",
+  "test": "Q_N k_b normalized, exact spectral deficit restricted to witness band",
+  "width_exact": "1567747107964574845403376415905098059221190157420217870999317688741496622992424149099200547/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+}
