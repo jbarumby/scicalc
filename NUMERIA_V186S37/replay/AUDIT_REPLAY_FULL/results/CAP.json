@@ -1,0 +1,80 @@
+{
+  "L2_certified": false,
+  "L3_certified": false,
+  "RH_certified": false,
+  "V86_spectral_recomputed_locally_in_this_run": false,
+  "cap_49_over_25_certified_on_matched_localized_complement": true,
+  "cap_applies_to_unprojected_deficit": false,
+  "exceptional_coarse_eighth_moment_exact": "560241781962912473/158329674399744000000",
+  "exceptional_projected_norm_upper_exact": "48352182800897342317723695193909981/1942056000000000000000000000000000000000",
+  "exceptional_refined_cells_recomputed": 3392,
+  "exceptional_refined_eighth_moment_exact": "3471552110803231784315932305287/1856910058928070412348686336000000",
+  "exceptional_refined_projected_norm_upper_exact": "299615501143595331973120335476356788054027924739/22776673640449572864000000000000000000000000000000000",
+  "full_V86_spectral_replay_verified_by_hash": true,
+  "historical_S30_operator_identity_certified": false,
+  "matched_projection": "600 Legendre modes plus weighted frequency moments of degree 0 through 3 per exceptional block",
+  "ordinary_Arb_LDL_rows": 5699,
+  "ordinary_Arb_trace_rows": 4609,
+  "ordinary_weighted_schur_rows_recomputed": 10308,
+  "parities": {
+    "even": {
+      "coarse_exceptional_localization_cap_exact": "19914812584590605512376558335774299617376361219620555769/10193984996203711954944000000000000000000000000000000000",
+      "ordinary_cap_exact": "10231954382325043509335775727/5410698621412724700044328960",
+      "refined_exceptional_localization_cap_exact": "106211695345776840852608497784982288520981881351375101993/54367919979753130426368000000000000000000000000000000000",
+      "rows_verified": 5154,
+      "strict_margin_to_49_over_25_exact": "65398007968669919313681664225700382623638780379444231/10193984996203711954944000000000000000000000000000000000",
+      "worst_row": 780
+    },
+    "odd": {
+      "coarse_exceptional_localization_cap_exact": "1244640608666266423372027419414678351225110014809658759/637124062262731997184000000000000000000000000000000000",
+      "ordinary_cap_exact": "23660703664115372318698984693/12512240562016925868852510720",
+      "refined_exceptional_localization_cap_exact": "106208693500815012914346526450905243199517342777156351993/54367919979753130426368000000000000000000000000000000000",
+      "rows_verified": 5154,
+      "strict_margin_to_49_over_25_exact": "4122553368688291108612580585321648774889985190341241/637124062262731997184000000000000000000000000000000000",
+      "worst_row": 780
+    }
+  },
+  "run": 49146254803,
+  "schema": "NUMERIA.V186S32.CAP_REPLAY.1",
+  "spectral": {
+    "accepted_listed": 37043,
+    "accepted_omitted": 13880957,
+    "bits": 128,
+    "crossing_certified": false,
+    "minimum_listed_lower_dyadic": [
+      "108888274131670546577842070478956069",
+      -133
+    ],
+    "minimum_omitted_lower_dyadic": [
+      "16962469000001600179164318849189862701",
+      -148
+    ],
+    "ordered_leaf_sha256": "400f925fb912b39e24ea0da729e5fa783c02ce9f02fa3e06f0fad7a60e3436e8",
+    "prime_powers": [
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      11,
+      13,
+      16,
+      17,
+      19
+    ],
+    "schema": "NUMERIA.P93V86.TWELVE_TERM_REPLAY.1",
+    "scope": "symbol deficit and full gap coverage, not positivity of Weil",
+    "start": 4500,
+    "status": "certified",
+    "stop": 21000000,
+    "subdivisions": 3381742,
+    "table_sha256": "01b61bdcbba51b281ba17b7bd69cc36f2b2ae4bf517ae55a5e6092b1c6847c1d",
+    "tail_margin_lower_dyadic": [
+      "283198991586637766363737879608121091489",
+      -135
+    ]
+  },
+  "width_exact": "1567747107964574845403376415905098059221190157420217870999317688741496622992424149099200547/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+}

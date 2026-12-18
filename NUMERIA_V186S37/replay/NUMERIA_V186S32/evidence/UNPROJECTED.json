@@ -1,0 +1,33 @@
+{
+  "band_exact": [
+    "42129/8",
+    "21069/4"
+  ],
+  "cells": 9216,
+  "frequency_cell_width_exact": "1/8192",
+  "parities": [
+    {
+      "normalizing_function": "cos",
+      "parity": "even",
+      "rayleigh_lower_display": "[1.98291469439177239 +/- 2.18e-18]",
+      "rayleigh_lower_dyadic": [
+        "6223478634645172110647610715332069559802523391253292800399",
+        -191
+      ]
+    },
+    {
+      "normalizing_function": "sin",
+      "parity": "odd",
+      "rayleigh_lower_display": "[1.98269450592529073 +/- 6.37e-19]",
+      "rayleigh_lower_dyadic": [
+        "6222787561942640025830959298352161731935812300690669832553",
+        -191
+      ]
+    }
+  ],
+  "precision_bits": 192,
+  "unprojected_candidate_cap_exact": "49/25",
+  "unprojected_cap_refuted": true,
+  "width_exact": "1567747107964574845403376415905098059221190157420217870999317688741496622992424149099200547/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "witness_frequency_exact": "84267/16"
+}

@@ -1,0 +1,113 @@
+{
+  "GL3_moments_verified_exactly": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "L2_certified": false,
+  "L3_certified": false,
+  "RH_certified": false,
+  "S35_reproduced": false,
+  "S36_reproduced": false,
+  "affine_GL3_weights_exact": [
+    "5/18",
+    "4/9",
+    "5/18"
+  ],
+  "band": [
+    "1",
+    "2"
+  ],
+  "continuous_interval_cells": 512,
+  "correct_mixed_parity_cross": {
+    "decimal_diagnostic": "0",
+    "lower_dyadic": [
+      "0",
+      0
+    ],
+    "upper_dyadic": [
+      "0",
+      0
+    ]
+  },
+  "corrupted_even_cross_without_panel_Jacobian": {
+    "decimal_diagnostic": "[-0.0722133473757903619 +/- 2.7e-22]",
+    "lower_dyadic": [
+      "-3626324225045239119997199166740363303681445928430518994005",
+      -195
+    ],
+    "upper_dyadic": [
+      "-3626324225045239119997199166740363303681445928430518993343",
+      -195
+    ]
+  },
+  "corrupted_mixed_parity_doubled_cross": {
+    "decimal_diagnostic": "[-0.135739559772475989 +/- 3.76e-19]",
+    "lower_dyadic": [
+      "-3408204104833732440373932611445495005676735864982220918797",
+      -194
+    ],
+    "upper_dyadic": [
+      "-3408204104833732440373932611445495005676735864982220918491",
+      -194
+    ]
+  },
+  "legendre_degrees": [
+    0,
+    1,
+    2
+  ],
+  "mixed_test_rayleigh_vector": "(e0-e1)/sqrt(2)",
+  "normalization": "orthonormal physical Legendre functions; positive-frequency cosine/sine normalized by sqrt(pi)",
+  "positive_GL3_rayleigh": {
+    "decimal_diagnostic": "[0.312860639954950192 +/- 3.22e-19]",
+    "lower_dyadic": [
+      "490964516498851341322315167460490601593992361261592827427",
+      -190
+    ],
+    "upper_dyadic": [
+      "1963858065995405365289260669841962406375969445046371309741",
+      -192
+    ]
+  },
+  "positive_continuous_rayleigh": {
+    "decimal_diagnostic": "[0.31 +/- 4.73e-3]",
+    "lower_dyadic": [
+      "48123792727204418307101463",
+      -87
+    ],
+    "upper_dyadic": [
+      "48701323017991247784186647",
+      -87
+    ]
+  },
+  "positive_even_GL3_rayleigh": {
+    "decimal_diagnostic": "[0.0688995619969680679 +/- 4.13e-20]",
+    "lower_dyadic": [
+      "432489560178550458756599839932164246823087128061464986791",
+      -192
+    ],
+    "upper_dyadic": [
+      "13515298755579701836143744997880132713221472751920780839",
+      -187
+    ]
+  },
+  "positive_even_continuous_rayleigh": {
+    "decimal_diagnostic": "[0.07 +/- 2.18e-3]",
+    "lower_dyadic": [
+      "10494791696277200845829143",
+      -87
+    ],
+    "upper_dyadic": [
+      "10834265299567178965218327",
+      -87
+    ]
+  },
+  "precision_bits": 192,
+  "source": "independent test on multiplier-one band, not a historical S35/S36 rerun",
+  "weight_test_rayleigh_vector": "(e0+e2)/sqrt(2)",
+  "width_exact": "1567747107964574845403376415905098059221190157420217870999317688741496622992424149099200547/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+}
