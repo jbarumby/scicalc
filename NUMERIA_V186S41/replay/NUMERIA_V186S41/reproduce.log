@@ -1,0 +1,30 @@
+{"precision_bits": 512, "floors": [{"parity": 0, "certificates": [[10, ["1", -58], "1.2522E-18"], [11, ["1", -65], "9.0213E-21"], [12, ["1", -65], "8.3455E-21"], [16, ["1", -85], "5.9928E-27"]]}, {"parity": 1, "certificates": [[10, ["1", -55], "9.6578E-18"], [11, ["1", -55], "8.9202E-18"], [12, ["1", -62], "6.4568E-20"], [16, ["1", -80], "1.8650E-25"]]}]}
+test_entrywise_order_is_not_loewner_order (NUMERIA_V186S41.test_angular.AngularTests.test_entrywise_order_is_not_loewner_order) ... ok
+test_exact_rational_discrete_moment_subsum_and_gauss (NUMERIA_V186S41.test_angular.AngularTests.test_exact_rational_discrete_moment_subsum_and_gauss) ... ok
+test_finite_gram_retains_cross_terms (NUMERIA_V186S41.test_angular.AngularTests.test_finite_gram_retains_cross_terms) ... ok
+test_reject_non_separated_or_mixed_parity (NUMERIA_V186S41.test_angular.AngularTests.test_reject_non_separated_or_mixed_parity) ... ok
+test_sylvester_and_partial_gram_on_both_parities (NUMERIA_V186S41.test_angular.AngularTests.test_sylvester_and_partial_gram_on_both_parities) ... ok
+test_arb_values_are_in_remainder_on_real_axis (NUMERIA_V186S41.test_high_arch.HighArch.test_arb_values_are_in_remainder_on_real_axis) ... ok
+test_exact_coefficients_first_orders (NUMERIA_V186S41.test_high_arch.HighArch.test_exact_coefficients_first_orders) ... ok
+test_tail_bound_both_parities (NUMERIA_V186S41.test_high_arch.HighArch.test_tail_bound_both_parities) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.040s
+
+OK
+normal exact certificates reproduced
+{"precision_bits": 512, "floors": [{"parity": 0, "certificates": [[10, ["1", -58], "1.2522E-18"], [11, ["1", -65], "9.0213E-21"], [12, ["1", -65], "8.3455E-21"], [16, ["1", -85], "5.9928E-27"]]}, {"parity": 1, "certificates": [[10, ["1", -55], "9.6578E-18"], [11, ["1", -55], "8.9202E-18"], [12, ["1", -62], "6.4568E-20"], [16, ["1", -80], "1.8650E-25"]]}]}
+test_entrywise_order_is_not_loewner_order (NUMERIA_V186S41.test_angular.AngularTests.test_entrywise_order_is_not_loewner_order) ... ok
+test_exact_rational_discrete_moment_subsum_and_gauss (NUMERIA_V186S41.test_angular.AngularTests.test_exact_rational_discrete_moment_subsum_and_gauss) ... ok
+test_finite_gram_retains_cross_terms (NUMERIA_V186S41.test_angular.AngularTests.test_finite_gram_retains_cross_terms) ... ok
+test_reject_non_separated_or_mixed_parity (NUMERIA_V186S41.test_angular.AngularTests.test_reject_non_separated_or_mixed_parity) ... ok
+test_sylvester_and_partial_gram_on_both_parities (NUMERIA_V186S41.test_angular.AngularTests.test_sylvester_and_partial_gram_on_both_parities) ... ok
+test_arb_values_are_in_remainder_on_real_axis (NUMERIA_V186S41.test_high_arch.HighArch.test_arb_values_are_in_remainder_on_real_axis) ... ok
+test_exact_coefficients_first_orders (NUMERIA_V186S41.test_high_arch.HighArch.test_exact_coefficients_first_orders) ... ok
+test_tail_bound_both_parities (NUMERIA_V186S41.test_high_arch.HighArch.test_tail_bound_both_parities) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.038s
+
+OK
+optimized exact certificates reproduced

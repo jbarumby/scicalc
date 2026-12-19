@@ -1,0 +1,16 @@
+{
+  "scope": "NUMERIA V186S39 and V186S40 ANGULAR, independent of unrelated historical P93-V39",
+  "repository": "jbarumby/scicalc",
+  "existing_verified_predecessors": ["S37", "S38"],
+  "github_ref_name_matches_for_S39_S40": 0,
+  "github_commit_search_matches_S39": 0,
+  "github_commit_search_matches_S40": 0,
+  "github_pull_requests_identified_for_S39_S40": 0,
+  "github_release_and_artifact_identifiers_found_S39_S40": 0,
+  "local_archives_scanned": 55,
+  "local_archive_member_names_scanned": 1284,
+  "S39_authenticated": false,
+  "S40_authenticated": false,
+  "S39_historical_replay": false,
+  "S40_historical_bound_numerically_compared": false
+}

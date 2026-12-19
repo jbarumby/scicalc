@@ -1,0 +1,170 @@
+3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]
+python-flint 0.9.0
+
+real	0m39.959s
+user	0m37.930s
+sys	0m2.008s
+
+real	0m3.128s
+user	0m3.056s
+sys	0m0.064s
+
+real	0m2.559s
+user	0m2.542s
+sys	0m0.016s
+
+real	0m4.072s
+user	0m4.042s
+sys	0m0.025s
+
+real	0m4.573s
+user	0m4.542s
+sys	0m0.029s
+
+real	0m5.432s
+user	0m5.375s
+sys	0m0.051s
+
+real	0m0.059s
+user	0m0.052s
+sys	0m0.008s
+
+real	0m0.080s
+user	0m0.077s
+sys	0m0.003s
+
+real	0m0.087s
+user	0m0.078s
+sys	0m0.009s
+
+real	0m4.106s
+user	0m4.095s
+sys	0m0.009s
+
+real	0m0.098s
+user	0m0.089s
+sys	0m0.009s
+
+real	0m0.198s
+user	0m0.179s
+sys	0m0.019s
+Original S27C raw archive and its four pinned members verified in normal mode
+PHYSICAL_PROBES exact replay passed in normal mode
+SCALAR_SCHUR exact replay passed in normal mode
+WEIGHTED_PROBES exact replay passed in normal mode
+PROGRESSION exact replay passed in normal mode
+PROGRESSION_512_ROWS exact replay passed in normal mode
+ANISOTROPIC exact replay passed in normal mode
+CONGRUENCE exact replay passed in normal mode
+EXTENDED_CONGRUENCE exact replay passed in normal mode
+NEXT_PREFIX exact replay passed in normal mode
+WEIGHTED_FREQUENCY exact replay passed in normal mode
+HISTORY_PORTABLE exact replay passed in normal mode
+test_cholesky_fails_indefinite_matrix_with_positive_diagonal (NUMERIA_V186S37.test_s37.S37.test_cholesky_fails_indefinite_matrix_with_positive_diagonal) ... ok
+test_correlation_at_origin_edge_and_odd_crossing (NUMERIA_V186S37.test_s37.S37.test_correlation_at_origin_edge_and_odd_crossing) ... ok
+test_independent_head_intervals_overlap (NUMERIA_V186S37.test_s37.S37.test_independent_head_intervals_overlap) ... ok
+test_localized_cap_and_pure_tail_distinction (NUMERIA_V186S37.test_s37.S37.test_localized_cap_and_pure_tail_distinction) ... ok
+test_schur_replay_and_no_promotion (NUMERIA_V186S37.test_s37.S37.test_schur_replay_and_no_promotion) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.011s
+
+OK
+
+real	0m40.661s
+user	0m38.506s
+sys	0m2.119s
+
+real	0m3.198s
+user	0m3.163s
+sys	0m0.033s
+
+real	0m2.742s
+user	0m2.729s
+sys	0m0.009s
+
+real	0m4.107s
+user	0m4.084s
+sys	0m0.020s
+
+real	0m4.609s
+user	0m4.595s
+sys	0m0.014s
+
+real	0m5.561s
+user	0m5.487s
+sys	0m0.071s
+
+real	0m0.177s
+user	0m0.173s
+sys	0m0.005s
+
+real	0m0.182s
+user	0m0.173s
+sys	0m0.009s
+
+real	0m0.187s
+user	0m0.174s
+sys	0m0.012s
+
+real	0m3.889s
+user	0m3.866s
+sys	0m0.019s
+
+real	0m0.187s
+user	0m0.182s
+sys	0m0.004s
+
+real	0m0.286s
+user	0m0.270s
+sys	0m0.016s
+Original S27C raw archive and its four pinned members verified in optimized mode
+PHYSICAL_PROBES exact replay passed in optimized mode
+SCALAR_SCHUR exact replay passed in optimized mode
+WEIGHTED_PROBES exact replay passed in optimized mode
+PROGRESSION exact replay passed in optimized mode
+PROGRESSION_512_ROWS exact replay passed in optimized mode
+ANISOTROPIC exact replay passed in optimized mode
+CONGRUENCE exact replay passed in optimized mode
+EXTENDED_CONGRUENCE exact replay passed in optimized mode
+NEXT_PREFIX exact replay passed in optimized mode
+WEIGHTED_FREQUENCY exact replay passed in optimized mode
+HISTORY_PORTABLE exact replay passed in optimized mode
+test_cholesky_fails_indefinite_matrix_with_positive_diagonal (NUMERIA_V186S37.test_s37.S37.test_cholesky_fails_indefinite_matrix_with_positive_diagonal) ... ok
+test_correlation_at_origin_edge_and_odd_crossing (NUMERIA_V186S37.test_s37.S37.test_correlation_at_origin_edge_and_odd_crossing) ... ok
+test_independent_head_intervals_overlap (NUMERIA_V186S37.test_s37.S37.test_independent_head_intervals_overlap) ... ok
+test_localized_cap_and_pure_tail_distinction (NUMERIA_V186S37.test_s37.S37.test_localized_cap_and_pure_tail_distinction) ... ok
+test_schur_replay_and_no_promotion (NUMERIA_V186S37.test_s37.S37.test_schur_replay_and_no_promotion) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.011s
+
+OK
+normal RESIDUAL cf7551a2a7b1087317b4b56fa18c86669d6a9e51693433b626705e88568a4022
+normal COMPARISON 7260d30a31938aa374e7e29cf79b298c78f984686e5cc11ed3b8e58667009790
+normal ZERO_X 9ea13d565cbc4a0c3313241b7a0dd0ad770cec4e9ab0a3df745724445aa75251
+normal S30_BRIDGE bdd48e27e3d73bccc4cc6b106ca6bec4e03fd0324ca6fd430692f17cd8fbf49c
+test_binary_scopes_and_nonzero_full_trial (NUMERIA_V186S38.test_s38.Residual.test_binary_scopes_and_nonzero_full_trial) ... ok
+test_rank_bound_dominates_partial_exact_rows (NUMERIA_V186S38.test_s38.Residual.test_rank_bound_dominates_partial_exact_rows) ... ok
+test_directed_digamma_evaluations (NUMERIA_V186S38.test_digamma.Digamma.test_directed_digamma_evaluations) ... ok
+test_double_primitive_checked_by_polynomial_integration (NUMERIA_V186S38.test_digamma.Digamma.test_double_primitive_checked_by_polynomial_integration) ... ok
+test_baseline_overlap_and_trial (NUMERIA_V186S38.test_galerkin.GalerkinTest.test_baseline_overlap_and_trial) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.323s
+
+OK
+['-O'] RESIDUAL cf7551a2a7b1087317b4b56fa18c86669d6a9e51693433b626705e88568a4022
+['-O'] COMPARISON 7260d30a31938aa374e7e29cf79b298c78f984686e5cc11ed3b8e58667009790
+['-O'] ZERO_X 9ea13d565cbc4a0c3313241b7a0dd0ad770cec4e9ab0a3df745724445aa75251
+['-O'] S30_BRIDGE bdd48e27e3d73bccc4cc6b106ca6bec4e03fd0324ca6fd430692f17cd8fbf49c
+test_binary_scopes_and_nonzero_full_trial (NUMERIA_V186S38.test_s38.Residual.test_binary_scopes_and_nonzero_full_trial) ... ok
+test_rank_bound_dominates_partial_exact_rows (NUMERIA_V186S38.test_s38.Residual.test_rank_bound_dominates_partial_exact_rows) ... ok
+test_directed_digamma_evaluations (NUMERIA_V186S38.test_digamma.Digamma.test_directed_digamma_evaluations) ... ok
+test_double_primitive_checked_by_polynomial_integration (NUMERIA_V186S38.test_digamma.Digamma.test_double_primitive_checked_by_polynomial_integration) ... ok
+test_baseline_overlap_and_trial (NUMERIA_V186S38.test_galerkin.GalerkinTest.test_baseline_overlap_and_trial) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.365s
+
+OK
