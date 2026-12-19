@@ -1,0 +1,27 @@
+{
+  "S37": {
+    "commit": "9f58bce9190bdbe0f682d05a3b10869fec6ee186",
+    "draft": true,
+    "github_matches_local": true,
+    "manifest_sha256": "90da7973246c814551be165d4f78f93a89e64141fb82dccb24e97fec09f255e7",
+    "pr": 128,
+    "verified_members": 56,
+    "zip_sha256": "a083b0aa7712dd3849b4b20d53207a5f6ea23774a33838700ba2298ab72faa49"
+  },
+  "S38": {
+    "commit": "9fcfac7c97aa2b659f165d6b7949a30505eac5ca",
+    "direct_parent_verified": "9f58bce9190bdbe0f682d05a3b10869fec6ee186",
+    "draft": true,
+    "github_matches_local": true,
+    "manifest_sha256": "7562edee125bc6cc46d68aac88f2391231ca715e286aa5cae5329978e58db4ef",
+    "pr": 129,
+    "verified_members": 21,
+    "zip_sha256": "473c79b831dd4bdcdd894e48b44a0e37729aff09762c8bab544f4e1f432b61c3"
+  },
+  "replay_normal_and_optimized": true,
+  "replay_s30_s27c": true,
+  "replay_versions": [
+    37,
+    38
+  ]
+}

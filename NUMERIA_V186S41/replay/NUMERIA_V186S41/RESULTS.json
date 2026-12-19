@@ -1,0 +1,163 @@
+{
+  "Gaunt_and_Wigner_checked": true,
+  "Hankel_cross_terms_checked": true,
+  "K400_is_physical_head": false,
+  "L2_certified": false,
+  "L3_certified": false,
+  "Q1050_power_compression_defect_rank_per_parity": 1,
+  "RH_certified": false,
+  "S30_physical_bridge_certified": false,
+  "S39_historical_replay": false,
+  "S40_authenticated": false,
+  "certified": [
+    {
+      "certificate_floors": [
+        {
+          "Schur_floor": [
+            "1",
+            -58
+          ],
+          "modes": 10,
+          "physical_floor": {
+            "decimal_down": "1.2522E-18",
+            "dyadic": [
+              "9678519975573037683144087357030376327138378869162263483478921258412551565369693796620569886431895558877906436927530633315035908229315520843049127897198047",
+              -571
+            ]
+          }
+        },
+        {
+          "Schur_floor": [
+            "1",
+            -65
+          ],
+          "modes": 11,
+          "physical_floor": {
+            "decimal_down": "9.0213E-21",
+            "dyadic": [
+              "278906209988144193269226272595197575006530884412512709031871939371134358024429041952783395178626442484779958770292866374852957637659512505888553712350681",
+              -573
+            ]
+          }
+        },
+        {
+          "Schur_floor": [
+            "1",
+            -65
+          ],
+          "modes": 12,
+          "physical_floor": {
+            "decimal_down": "8.3455E-21",
+            "dyadic": [
+              "8256409281469142305470812533321059182660396726422509955477230520723290344655295865173818271069680593834166176515792886342892023825314115635139943726084783",
+              -578
+            ]
+          }
+        },
+        {
+          "Schur_floor": [
+            "1",
+            -85
+          ],
+          "modes": 16,
+          "physical_floor": {
+            "decimal_down": "5.9928E-27",
+            "dyadic": [
+              "12433659890958726727306405287973029819910771325016142375965254946048504630033791476645578543308583551846478125823767250753746463998363866039663556273867999",
+              -599
+            ]
+          }
+        }
+      ],
+      "maximum_certified_head_modes": 16,
+      "parity": 0,
+      "same_power_two_floors_as_both_controls": true
+    },
+    {
+      "certificate_floors": [
+        {
+          "Schur_floor": [
+            "1",
+            -55
+          ],
+          "modes": 10,
+          "physical_floor": {
+            "decimal_down": "9.6578E-18",
+            "dyadic": [
+              "2332686247589633783428988092990396224046091759677968115949367042595120604560682197851231691295916061470095509251641855871457999629110870400252173812762817",
+              -566
+            ]
+          }
+        },
+        {
+          "Schur_floor": [
+            "1",
+            -55
+          ],
+          "modes": 11,
+          "physical_floor": {
+            "decimal_down": "8.9202E-18",
+            "dyadic": [
+              "8618203967434383850937785141579427993713416323816538002072561537186914574126942400607054333858662430449326113112246132965140345951124027930172060786961527",
+              -568
+            ]
+          }
+        },
+        {
+          "Schur_floor": [
+            "1",
+            -62
+          ],
+          "modes": 12,
+          "physical_floor": {
+            "decimal_down": "6.4568E-20",
+            "dyadic": [
+              "3992440843914427647620168146720110774511855593284538643544222234909961743553559890103848091515135496601873552394334148663525854198224804324680814418306871",
+              -574
+            ]
+          }
+        },
+        {
+          "Schur_floor": [
+            "1",
+            -80
+          ],
+          "modes": 16,
+          "physical_floor": {
+            "decimal_down": "1.8650E-25",
+            "dyadic": [
+              "12092036547712116190251807703762521841020778946167088364968126773828220976299067396070932701623533527578989308625152965988296791984928828154780437545326165",
+              -594
+            ]
+          }
+        }
+      ],
+      "maximum_certified_head_modes": 16,
+      "parity": 1,
+      "same_power_two_floors_as_both_controls": true
+    }
+  ],
+  "cut_per_parity": 1050,
+  "directional_Loewner_bound_checked": true,
+  "full_N1050_schur_certified": false,
+  "histories_authenticated_and_reproduced": [
+    "S37",
+    "S38"
+  ],
+  "inconclusive_precision_steps": [
+    {
+      "precision": 256,
+      "reason": "prime 23 is boundary only; 25 inactive"
+    }
+  ],
+  "independent_physical_targets": [
+    10,
+    11,
+    12,
+    16
+  ],
+  "precision_bits": 512,
+  "regularized_sylvester": "bounded_corrected",
+  "schema": "NUMERIA.V186S41.ANGULAR_CORRECTED.1",
+  "uncaptured_log_tail_first_even_degree": 4148
+}
