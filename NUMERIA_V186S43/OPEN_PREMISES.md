@@ -1,0 +1,7 @@
+# Premissas pendentes
+
+- **Cabeça física completa.** O maior piloto cobre os primeiros 64 modos e a cauda a partir do corte de 1050, deixando 986 modos intermediários por paridade. É preciso certificar os blocos físicos e os acoplamentos nesse intervalo, com débitos direcionais que preservem cancelamentos.
+- **Correção angular.** A atualização de posto um possui coeficiente negativo na quarta potência inversa da expansão da digama. Seu efeito no Schur exige um recinto da resposta da cauda física ou uma alternativa residual dirigida. As correções de maior ordem têm posto finito e podem ter ambos os sinais.
+- **Translações.** O termo de fronteira tem posto dois por paridade. O deslocamento de Casimir contém um interior não anulado. Uma representação hierárquica com erro verificável para esse interior segue em aberto.
+- **Ponte S30.** A métrica, J3600 e J400 estão vinculados aos mesmos nós e Gram, e a diferença de condicionamento geométrico é quantificada. É necessária uma comparação pré-Schur no domínio comum, com a cabeça completa e os recintos históricos vinculados às fórmulas, quadraturas, bandas beta, polo, borda e fator autênticos. O inventário de arquivos e IDs está no [relatório histórico](HISTORICAL_PROOF.md).
+- **Comprimento global.** (L2), (L3) e RH permanecem com indicador falso. Mesmo uma certificação no corte completo (N=1050) aplicaria os seus operadores e orçamentos à largura física fixada.

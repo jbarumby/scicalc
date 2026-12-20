@@ -1,0 +1,54 @@
+{
+  "L2_certified": false,
+  "L3_certified": false,
+  "RH_certified": false,
+  "angular_selection_transferred_to_prime_shifts": false,
+  "arithmetic_violates_angular_selection_example": {
+    "degrees": [
+      0,
+      2
+    ],
+    "shift_exact": "1/2",
+    "unnormalized_entry_exact": "-3/16"
+  },
+  "cg_wigner_6j_recoupling_checks_exact": 54,
+  "gaunt_arb_gauss_checks": [
+    {
+      "contains": true,
+      "degrees": [
+        1,
+        2,
+        3
+      ],
+      "order": 4,
+      "precision_bits": 160,
+      "rational_value": "6/35"
+    },
+    {
+      "contains": true,
+      "degrees": [
+        4,
+        4,
+        4
+      ],
+      "order": 7,
+      "precision_bits": 160,
+      "rational_value": "36/1001"
+    },
+    {
+      "contains": true,
+      "degrees": [
+        2,
+        3,
+        4
+      ],
+      "order": 5,
+      "precision_bits": 160,
+      "rational_value": "0"
+    }
+  ],
+  "gaunt_products_exact": 36,
+  "legendre_ladders_exact": 15,
+  "operator": "Casimir on dimensionless Legendre coordinates",
+  "wigner_6j_all_ones_exact": "1/6"
+}

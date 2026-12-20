@@ -1,0 +1,22 @@
+test_boundary_signs (__main__.ArithmeticTests.test_boundary_signs) ... ok
+test_exact_displacements_and_grams (__main__.ArithmeticTests.test_exact_displacements_and_grams) ... ok
+test_gram_clips_empty_and_restriction (__main__.ArithmeticTests.test_gram_clips_empty_and_restriction) ... ok
+test_racah_conventions (__main__.ArithmeticTests.test_racah_conventions) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.312s
+
+OK
+test_boundary_signs (__main__.ArithmeticTests.test_boundary_signs) ... ok
+test_exact_displacements_and_grams (__main__.ArithmeticTests.test_exact_displacements_and_grams) ... ok
+test_gram_clips_empty_and_restriction (__main__.ArithmeticTests.test_gram_clips_empty_and_restriction) ... ok
+test_racah_conventions (__main__.ArithmeticTests.test_racah_conventions) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.298s
+
+OK
+ARITHMETIC_DISPLACEMENT.json verified
+ANGULAR_COUPLING.json verified
+ec45494f1dffacc395cf8776447bb6716070908c02103b4aedec75d21f246517  ARITHMETIC_DISPLACEMENT.json
+c5e0c7dfc5a344b4935cadd23cf2da8b9adf7fd7992f6c0c2a8c03ab06d59ce1  ANGULAR_COUPLING.json
