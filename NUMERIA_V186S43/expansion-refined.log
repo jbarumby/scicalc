@@ -1,0 +1,3 @@
+shared archimedean moments: 35.49s
+even [(40, 'certified', ['1', -170], None), (48, 'certified', ['1', -193], None), (64, 'certified', ['1', -228], None)]: 107.28s
+odd [(40, 'certified', ['1', -161], None), (48, 'certified', ['1', -182], None), (64, 'certified', ['1', -218], None)]: 184.42s
