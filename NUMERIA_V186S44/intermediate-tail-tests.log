@@ -1,0 +1,16 @@
+test_pole_budget_depends_on_J_and_parity (NUMERIA_V186S44.test_intermediate_tail.IntermediateTailTest.test_pole_budget_depends_on_J_and_parity) ... ok
+test_replay_smallest_J_in_both_parities (NUMERIA_V186S44.test_intermediate_tail.IntermediateTailTest.test_replay_smallest_J_in_both_parities) ... ok
+test_spatial_rows_use_the_stored_witness (NUMERIA_V186S44.test_intermediate_tail.IntermediateTailTest.test_spatial_rows_use_the_stored_witness) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.487s
+
+OK
+test_pole_budget_depends_on_J_and_parity (NUMERIA_V186S44.test_intermediate_tail.IntermediateTailTest.test_pole_budget_depends_on_J_and_parity) ... ok
+test_replay_smallest_J_in_both_parities (NUMERIA_V186S44.test_intermediate_tail.IntermediateTailTest.test_replay_smallest_J_in_both_parities) ... ok
+test_spatial_rows_use_the_stored_witness (NUMERIA_V186S44.test_intermediate_tail.IntermediateTailTest.test_spatial_rows_use_the_stored_witness) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.482s
+
+OK

@@ -1,0 +1,146 @@
+{
+  "L2_certified": false,
+  "L3_certified": false,
+  "RH_certified": false,
+  "band_widths": [
+    16,
+    24,
+    32,
+    40,
+    48,
+    64
+  ],
+  "compression_certified_in_both_parities": false,
+  "compression_cut_J": 543,
+  "full_N1050_schur_certified": false,
+  "head_tail_coupling_certified": false,
+  "historical_cut_N_per_parity": 1050,
+  "individual_anchors_per_parity": 16,
+  "parities": [
+    {
+      "arch_derivative_on_upper_band_upper": {
+        "decimal_up": "1.7598E-3",
+        "dyadic": [
+          "35501527259332187238264638850905698199684379245201765312812985952808706174968826558187993963506395649189091332783177",
+          -393
+        ]
+      },
+      "compression_certified": false,
+      "degree_of_first_grouped_anchor": 1118,
+      "degree_of_first_individual_anchor": 1086,
+      "frequency_cuts_skipped_without_positive_plateau": 4,
+      "negative_pole_debit_upper": {
+        "decimal_up": "0E+0",
+        "dyadic": [
+          "0",
+          0
+        ]
+      },
+      "nontrivial_rational_pairs_checked": 24,
+      "parity": "even",
+      "physical_compression_floor_lower": {
+        "decimal_down": "-3.5805E-4",
+        "dyadic": [
+          "-14446228340074432513228631029483861060523910073324939270880588962787290935181519114841095668999935643095822765145247",
+          -394
+        ]
+      },
+      "plateau_minus_spatial_cap_lower": {
+        "decimal_down": "1.8427E-4",
+        "dyadic": [
+          "453789063628049004082765999433964521623617897813126245910016279209058111260434980336326988710752330114812158833",
+          -380
+        ]
+      },
+      "r_exact": "11083/16",
+      "s_exact": "10059/16",
+      "total_arch_frequency_debit_upper": {
+        "decimal_up": "5.4232E-4",
+        "dyadic": [
+          "21881108358556387396120669164209935782805265711095199683870295681348499030072485832671477052036901819696905175465119",
+          -394
+        ]
+      }
+    },
+    {
+      "arch_derivative_on_upper_band_upper": {
+        "decimal_up": "1.7579E-3",
+        "dyadic": [
+          "35461904289137648637086170274290956287346590757632022172935600875132060965174553895102112410677338046666768439672355",
+          -393
+        ]
+      },
+      "compression_certified": true,
+      "degree_of_first_grouped_anchor": 1119,
+      "degree_of_first_individual_anchor": 1087,
+      "frequency_cuts_skipped_without_positive_plateau": 1,
+      "negative_pole_debit_upper": {
+        "decimal_up": "2.5805E-5883",
+        "dyadic": [
+          "27186974019624141723560609650464296229632444275247842371689340007818108862013119990991875529569348273568944456412425",
+          -19925
+        ]
+      },
+      "nontrivial_rational_pairs_checked": 42,
+      "parity": "odd",
+      "physical_compression_floor_lower": {
+        "decimal_down": "5.6484E-4",
+        "dyadic": [
+          "22790165060494544275586733787048195747089886958525745701246793224512897528991907532295676602123810900860494812818501",
+          -394
+        ]
+      },
+      "plateau_minus_spatial_cap_lower": {
+        "decimal_down": "1.1086E-3",
+        "dyadic": [
+          "1365135505693310244599807940159287360767234447136622912227641063226076059588115900972281085070436137590719006641",
+          -379
+        ]
+      },
+      "r_exact": "44373/64",
+      "s_exact": "40277/64",
+      "total_arch_frequency_debit_upper": {
+        "decimal_up": "5.4384E-4",
+        "dyadic": [
+          "21942595190063845819459772796091332490530851405247113886628549135279162791591474310764029993464240455712185596793785",
+          -394
+        ]
+      }
+    }
+  ],
+  "precision_bits": 384,
+  "rational_offsets": [
+    "1/64",
+    "1/32",
+    "1/16",
+    "1/8",
+    "1/4",
+    "1/2",
+    "3/4",
+    "1"
+  ],
+  "schema": "NUMERIA.V186S44.TIGHT_TAIL.1",
+  "spatial_replay": {
+    "boundary_23_charged_in_spatial_cap": true,
+    "cells_verified": 4096,
+    "prime_powers": [
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      11,
+      13,
+      16,
+      17,
+      19,
+      23
+    ],
+    "shift_thresholds_verified": 26,
+    "spatial_cap_exact": "315962482620869059306081265/67190070044877477031968768",
+    "stored_positive_weights_replayed": true
+  },
+  "width_exact": "1567747107964574845403376415905098059221190157420217870999317688741496622992424149099200547/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+}

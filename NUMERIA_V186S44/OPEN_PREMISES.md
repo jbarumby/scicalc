@@ -1,0 +1,7 @@
+# Premissas pendentes
+
+- O maior piloto de cabeça com o corte histórico inclui os primeiros modos indicados em RESULTS.json e a cauda a partir de 1050. A compressão conjunta a partir de \(J=544\) é coerciva nas duas paridades. Isso deixa a certificação dos modos entre o maior prefixo e \(J-1\), bem como o cruzado da cabeça com a cauda correspondente. O refinamento independente da compressão estende o setor ímpar a \(J=543\).
+- Para uma nova eliminação, as quatro bandas permitem cobrar os débitos intermediários separadamente dos pisos mais altos. Um testemunho aproximado \(X\) para a resposta de \(T_J\) pode ser convertido em uma cota dirigida por \(C-T_JX\) no domínio da mesma forma. Os recintos das colunas de \(T_JX\) e das translações precisam manter os sinais.
+- Os originais V97 preparados e finais foram autenticados e suas frações GL24, GL144 regular e GL144 direcional foram reproduzidas. A ponte S30 ainda exige ligar a cabeça V97 completa e o fator \(R\) aos blocos brutos \(B,D\), às integrais e à relação \(C=R^*B\) antes da eliminação. \(K400\) permanece um minorante de Schur histórico. [Auditoria V97](V97_ARCHIVE_BINDING.json) · [Cadeia histórica](https://github.com/jbarumby/scicalc/blob/0a10582770ff4a0cafc4364d871c51969cff4974/NUMERIA_V186S43/HISTORICAL_PROOF.md)
+- A correção esparsa das potências da digama cobre o acoplamento dos 20 últimos modos antes do corte de 1050. A montagem e o Schur de todos esses modos ainda precisam de certificação.
+- Os indicadores da cabeça integral, L2, L3 e RH permanecem falsos.

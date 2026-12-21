@@ -1,0 +1,23 @@
+
+real	0m0.646s
+user	0m0.414s
+sys	0m0.017s
+
+real	0m0.794s
+user	0m0.521s
+sys	0m0.004s
+0a5192cc94ad963b548223d7eef7c0514d48491f778acc1f97861fd84deee099  NUMERIA_V186S44/TIGHT_TAIL.json
+test_derivative_band_domain (NUMERIA_V186S44.test_tight_tail.TightTailTest.test_derivative_band_domain) ... ok
+test_generated_certificate_matches_in_both_parities (NUMERIA_V186S44.test_tight_tail.TightTailTest.test_generated_certificate_matches_in_both_parities) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.509s
+
+OK
+test_derivative_band_domain (NUMERIA_V186S44.test_tight_tail.TightTailTest.test_derivative_band_domain) ... ok
+test_generated_certificate_matches_in_both_parities (NUMERIA_V186S44.test_tight_tail.TightTailTest.test_generated_certificate_matches_in_both_parities) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.563s
+
+OK

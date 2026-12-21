@@ -1,0 +1,13 @@
+parity 0 moments 2.20s
+parity 0 head 50.62s
+parity 0 spatial Gram 156.76s
+parity 0 spatial rows 349.79s
+parity 0 checkpoint ac8d31e2c82393a7a5769e006852f8149f3de658a2782ca2bcdd3a937b2e3cc1 at 356.28s
+parity 0, 64 certified at ['1', -228]
+parity 0, 80 certified at ['1', -260]
+parity 0, 96 certified at ['1', -289]
+parity 0, 112 certified at ['1', -309]
+parity 0, 128 certified at ['1', -327]
+parity 0, 144 certified at ['1', -341]
+parity 0, 160 certified at ['1', -354]
+parity 0 complete at 364.49s
