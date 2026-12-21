@@ -1,0 +1,18 @@
+Python 3.12.14
+python-flint 0.9.0
+test_invalid_or_nonpositive_bounds_are_rejected (NUMERIA_V186S44.test_bands.BandTest.test_invalid_or_nonpositive_bounds_are_rejected) ... ok
+test_simultaneous_gain_and_projection_indices (NUMERIA_V186S44.test_bands.BandTest.test_simultaneous_gain_and_projection_indices) ... ok
+test_two_independent_concentrations (NUMERIA_V186S44.test_bands.BandTest.test_two_independent_concentrations) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.229s
+
+OK
+test_invalid_or_nonpositive_bounds_are_rejected (NUMERIA_V186S44.test_bands.BandTest.test_invalid_or_nonpositive_bounds_are_rejected) ... ok
+test_simultaneous_gain_and_projection_indices (NUMERIA_V186S44.test_bands.BandTest.test_simultaneous_gain_and_projection_indices) ... ok
+test_two_independent_concentrations (NUMERIA_V186S44.test_bands.BandTest.test_two_independent_concentrations) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.182s
+
+OK
