@@ -1,0 +1,25 @@
+name: NUMERIA M96 M128
+on:
+  push:
+    branches: [numeria-v186-m96-m128]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  certify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install python-flint==0.9.0
+      - run: |
+          mkdir -p "$GITHUB_WORKSPACE/m96-m128-results"
+          bash NUMERIA_V186_M53/reproduce_expansion.sh "$GITHUB_WORKSPACE/m96-m128-results"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: numeria-m96-m128-results
+          path: m96-m128-results/
