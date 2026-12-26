@@ -24,10 +24,14 @@ def check(data, h, p):
     for key in ("S30_bridge", "full_1050", "L2_certified", "L3_certified", "RH_certified"):
         require(data[key] is False, key)
     b = data["boxes"]
-    side = 8 if h > 104 else 4
-    den = 850 if p and h == 104 else 250 * side
-    require((b["q"], b["side"], b["count"], b["width"], b["absorption"]) ==
-            ([5, 7, 3, 11, 13, 2, 17, 19], side, 16*side, f"1/{den}", "matrix"), "geometry")
+    qs = [5, 7, 3, 11, 13, 2, 17, 19]
+    geometries = [(qs, 4, 64, "1/850" if p else "1/1000")]
+    if h > 104:
+        geometries = [(qs + [4, 8, 9, 16], 6, 144, "1/1000")]
+        if h == 112:
+            geometries.append((qs, 8, 128, "1/2000"))
+    require((b["q"], b["side"], b["count"], b["width"]) in geometries
+            and b["absorption"] == "matrix", "geometry")
     require(data["order"] == 6 and data["spatial_cap"]["cells"] == 131072, "parameters")
     d = down(data["tail_floor"])
     require(d < down(b["far_remaining"]) == down(data["far_floor"])/2, "allocation")

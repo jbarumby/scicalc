@@ -66,6 +66,19 @@ class MatrixTests(unittest.TestCase):
         self.assertTrue(val.real.rad() < arb((1, -90)) and val.imag.contains(0))
         self.assertTrue(val.real.overlaps((x.transpose() * M * x)[0, 0]))
 
+    def test_extended_cost(self):
+        import extended
+        from unittest.mock import patch
+        width, _ = inputs(SOURCE / "NUMERIA_V186S32/sources/v97-prepared.zip")
+        a = ball(width)
+        for p in (0, 1):
+            with patch("extended.FAR", 6):
+                Z = extended.columns(a, p, arb(5), QS+(4, 8, 9, 16), 6, 1000)
+                self.assertEqual(Z.ncols(), 144)
+            _, metric = extended.cost(a, p, arb(5), (2, 4), 1, 1000)
+            self.assertTrue(metric[0, 0].contains(5))
+            self.assertTrue(metric[0, 2].contains(-arb(2).log()/arb(2).sqrt()))
+
     def test_geometry(self):
         width, _ = inputs(SOURCE / "NUMERIA_V186S32/sources/v97-prepared.zip")
         from unittest.mock import patch

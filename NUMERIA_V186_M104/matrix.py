@@ -6,15 +6,15 @@ import assembly
 import m53
 from certify import blocks_positive, need, subset, J, FAR, arb
 from flint import ctx, arb_mat
-from resolvent import weighted_band
+import extended, certify
 from localize import columns, total_gram
 
 QS = (5, 7, 3, 11, 13, 2, 17, 19)
 
 
-def absorb(V, Z, c, f, U, total):
+def absorb(V, Z, c, f, U, total, metric=None):
     h, r = V.ncols(), Z.ncols()
-    need(r in (64, 128) and c > 0 and f > 0, "matrix parameters")
+    need(r in (64, 128, 144) and c > 0 and f > 0, "matrix parameters")
     band = subset(Z, J, FAR)
     W = arb_mat(V.nrows(), h + r)
     for i in range(V.nrows()):
@@ -22,14 +22,18 @@ def absorb(V, Z, c, f, U, total):
             W[i, j] = V[i, j]
         for j in range(r):
             W[i, h+j] = band[i, j]
-    gram, pivot = weighted_band(W, U)
+    del band
+    gram, pivot = extended.weighted_band(W, U)
+    del W
 
     def block(i, j, n, m):
         return arb_mat(n, m, [gram[i+s, j+t] for s in range(n) for t in range(m)])
 
     D = block(0, 0, h, h)
     X = block(h, 0, r, h)
-    T = absorption_matrix(total - Z.transpose() * Z, c, f)
+    remainder = total - Z.transpose() * Z
+    T = (absorption_matrix(remainder, c, f) if metric is None
+         else metric + remainder * 2/f)
     return woodbury(D, X, block(h, h, r, r), T), D, pivot, r, c
 
 
@@ -58,6 +62,8 @@ from certify import ball, band, lower, upper, diagnose_failure
 def solve(h, p):
     ctx.prec = 1536
     assembly.H = h
+    if h > 104:
+        certify.primitives = extended.contact
     assembly.improve = lambda width, weights: improve(width, weights, 131072)
     width, head, V, A, L, eps, pole, tailpole, cap, recipe, quad, info = assembly.assemble(p)
     a, c = ball(width), ball(cap)
@@ -65,11 +71,16 @@ def solve(h, p):
     f = band(a, p, c, tailpole, FAR, FAR+1, False)[0]
     need(f/2 > d > 0, "tail allocation")
     print("order six", p, flush=True)
-    side = 8 if h > 104 else 4
-    den = 850 if p and h == 104 else 250 * side
-    Z = columns(a, p, c, QS, side, den)
-    total = total_gram(a, p, c, QS, side, den)
-    gg, _, pivot, _, _ = absorb(V, Z, c, f, U, total)
+    side = 6 if h > 104 else 4
+    den = 850 if p and h == 104 else 1000
+    qs = QS if h == 104 else QS + (4, 8, 9, 16)
+    if h == 104:
+        Z = columns(a, p, c, qs, side, den)
+        total, metric = total_gram(a, p, c, qs, side, den), None
+    else:
+        Z = extended.columns(a, p, c, qs, side, den)
+        total, metric = extended.cost(a, p, c, qs, side, den)
+    gg, _, pivot, _, _ = absorb(V, Z, c, f, U, total, metric)
     G, parts, err = m53.debit(gg, A, L, d, f/2, eps, pole)
     print("absorbed", p, flush=True)
     trials = [refined(head, G, d, k) for k in range(52, h+1)]
@@ -88,7 +99,7 @@ def solve(h, p):
                 width=str(width), overlaps=h*h, quad=quad, moments=info, spatial_cap=recipe,
                 order=6, tail_floor=lower(d), far_floor=lower(f), digamma=upper(eps),
                 pole_cross=upper(pole), tail_pole=upper(tailpole), nu="2^-32", y="1/64",
-                boxes=dict(q=QS, side=side, width=f"1/{den}", count=Z.ncols(), absorption="matrix",
+                boxes=dict(q=qs, side=side, width=f"1/{den}", count=Z.ncols(), absorption="matrix",
                            min_pivot=lower(pivot), far_remaining=lower(f/2)),
                 trials=trials, last_pass=last, next_failure=failure, target_certified=complete,
                 S30_bridge=False, full_1050=False, L2_certified=False, L3_certified=False,
