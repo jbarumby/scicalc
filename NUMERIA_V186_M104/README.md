@@ -1,9 +1,9 @@
 # M104 · absorção matricial independente
 
 Base de cálculo: commit afc4a75108c606b0d8c4ce038075e07cb800d2f2.
-A árvore dessa revisão contém M31, M45 e M53. Não há pacote identificado
-como M104R4 nessa árvore. Esta experiência deriva da prova M53 e não
-autentica o pacote externo nem confirma equivalência com a proposta R5.
+A execução inicial deriva da prova M53. A [auditoria posterior da R4](AUDIT_R4.md)
+documenta a reprodução do pacote recebido, a falha no cruzamento
+das bandas e a extensão matricial sobre os parâmetros históricos.
 
 ## Reprodução
 
@@ -144,7 +144,3 @@ python replay.py 128 --output ../replay-results --compare
 
 A comparação confere os parâmetros, os pisos e o estado de cada prefixo
 após nova execução. A opção --parity permite separar os setores.
-A identificação externa do ZIP M104R4 fornecida foi
-42589782ee54b2969dacce87efe84e5af9864efa6d8a578f04b5f3fce523bbb3.
-O conteúdo desse ZIP permanece sem conferência. Nenhuma afirmação de
-reprodução da R4 ou de equivalência com a R5 depende desse identificador.

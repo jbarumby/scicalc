@@ -1,0 +1,53 @@
+NUMERIA_V186_M104R4 133 hashes OK
+NUMERIA_V186_M104R 28 hashes OK
+NUMERIA_V186_M104R2 30 hashes OK
+NUMERIA_V186_M104R3 37 hashes OK
+patch agrees outside deps 35
+sector-104-0.json: OK (53 prefixes certified, last_pass=104, construction=joint_restband, fracs=1/1+['1/1', '1/1', '3/4'], bands=[12000, 16000, 24000], bits=2048, target_certified=True)
+sector-104-1.json: OK (51 prefixes certified, last_pass=102, construction=joint_restband, fracs=1/1+['1/1', '1/1', '3/4'], bands=[12000, 16000, 24000], bits=2048, target_certified=False)
+VERIFY OK (2 certificates, python mode)
+sector-104-0.json: OK (52 prefixes certified, last_pass=103, K=1, fracs=3/4/3/4, bits=2048, target_certified=False)
+sector-104-1.json: OK (50 prefixes certified, last_pass=101, K=1, fracs=3/4/3/4, bits=2048, target_certified=False)
+VERIFY OK (2 certificates, python mode)
+sector-104-0.json: OK (53 prefixes certified, last_pass=104, construction=joint_restband, fracs=1/1+['1/1', '1/1', '3/4'], bands=[12000, 16000, 24000], bits=2048, target_certified=True)
+sector-104-1.json: OK (51 prefixes certified, last_pass=102, construction=joint_restband, fracs=1/1+['1/1', '1/1', '3/4'], bands=[12000, 16000, 24000], bits=2048, target_certified=False)
+VERIFY OK (2 certificates, python -O mode)
+sector-104-0.json: OK (52 prefixes certified, last_pass=103, K=1, fracs=3/4/3/4, bits=2048, target_certified=False)
+sector-104-1.json: OK (50 prefixes certified, last_pass=101, K=1, fracs=3/4/3/4, bits=2048, target_certified=False)
+VERIFY OK (2 certificates, python -O mode)
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.139s
+
+OK
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.102s
+
+OK
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 0.231s
+
+OK
+1. rest-band tau closed form + order independence: OK
+2. band log telescoping + PSD differences: OK
+3. rest-band debit == per-band quadratic kernel: OK
+4. joint Woodbury identity + single tau2 entry: OK
+5. certified floor growth: OK ([3.10996 +/- 2.81e-6] < [3.39763 +/- 7.45e-7] < [3.80308 +/- 1.26e-6])
+SMOKE OK (python normal)
+TAMPER TESTS: 49/49 rejections (python mode) [inherited 43/43, dependency-auth 6/6]
+TAMPER TESTS (R4 structural): 24/24 rejections (python mode)
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 0.230s
+
+OK
+1. rest-band tau closed form + order independence: OK
+2. band log telescoping + PSD differences: OK
+3. rest-band debit == per-band quadratic kernel: OK
+4. joint Woodbury identity + single tau2 entry: OK
+5. certified floor growth: OK ([3.10996 +/- 2.81e-6] < [3.39763 +/- 7.45e-7] < [3.80308 +/- 1.26e-6])
+SMOKE OK (python -O)
+TAMPER TESTS: 49/49 rejections (python -O mode) [inherited 43/43, dependency-auth 6/6]
+TAMPER TESTS (R4 structural): 24/24 rejections (python -O mode)

@@ -1,0 +1,16 @@
+NUMERIA_V186_M104R4 133 hashes OK
+NUMERIA_V186_M104R 28 hashes OK
+NUMERIA_V186_M104R2 30 hashes OK
+NUMERIA_V186_M104R3 37 hashes OK
+sector-104-0.json: OK (53 prefixes certified, last_pass=104, construction=joint_restband, fracs=1/1+['1/1', '1/1', '3/4'], bands=[12000, 16000, 24000], bits=2048, target_certified=True)
+sector-104-1.json: OK (51 prefixes certified, last_pass=102, construction=joint_restband, fracs=1/1+['1/1', '1/1', '3/4'], bands=[12000, 16000, 24000], bits=2048, target_certified=False)
+VERIFY OK (2 certificates, python mode)
+sector-104-0.json: OK (52 prefixes certified, last_pass=103, K=1, fracs=3/4/3/4, bits=2048, target_certified=False)
+sector-104-1.json: OK (50 prefixes certified, last_pass=101, K=1, fracs=3/4/3/4, bits=2048, target_certified=False)
+VERIFY OK (2 certificates, python mode)
+sector-104-0.json: OK (53 prefixes certified, last_pass=104, construction=joint_restband, fracs=1/1+['1/1', '1/1', '3/4'], bands=[12000, 16000, 24000], bits=2048, target_certified=True)
+sector-104-1.json: OK (51 prefixes certified, last_pass=102, construction=joint_restband, fracs=1/1+['1/1', '1/1', '3/4'], bands=[12000, 16000, 24000], bits=2048, target_certified=False)
+VERIFY OK (2 certificates, python -O mode)
+sector-104-0.json: OK (52 prefixes certified, last_pass=103, K=1, fracs=3/4/3/4, bits=2048, target_certified=False)
+sector-104-1.json: OK (50 prefixes certified, last_pass=101, K=1, fracs=3/4/3/4, bits=2048, target_certified=False)
+VERIFY OK (2 certificates, python -O mode)
