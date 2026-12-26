@@ -1,6 +1,8 @@
 """Portable replay from the authenticated sibling directories."""
 import argparse
 import hashlib
+import json
+from verify import check as verify_sector
 import os
 from pathlib import Path
 import subprocess
@@ -65,6 +67,7 @@ def main():
         if args.mode == "test":
             run(HERE / "test_matrix.py")
             return
+        complete = True
         for p in ("1", "0"):
             dest = out / f"sector-{args.mode}-{p}.json"
             if args.mode == "53":
@@ -72,7 +75,20 @@ def main():
                 if dest.read_bytes() != (src / f"sector-{p}.json").read_bytes():
                     raise ValueError("M53 replay differs")
             else:
-                run(HERE / "matrix.py", args.mode, p, dest)
+                temporary = Path(directory) / dest.name
+                result = subprocess.run(
+                    [sys.executable, "-O", HERE / "matrix.py", args.mode, p, temporary],
+                    cwd=directory, env=env)
+                if result.returncode not in (0, 2) or not temporary.is_file():
+                    raise RuntimeError(f"calculation failed for parity {p}")
+                data = json.loads(temporary.read_bytes())
+                passed = verify_sector(data, int(args.mode), int(p))
+                if passed != (result.returncode == 0):
+                    raise ValueError("inconsistent exit status")
+                complete &= passed
+                dest.write_bytes(temporary.read_bytes())
+        if not complete:
+            raise SystemExit(2)
 
 
 if __name__ == "__main__":

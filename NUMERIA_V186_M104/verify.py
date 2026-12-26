@@ -24,8 +24,10 @@ def check(data, h, p):
     for key in ("S30_bridge", "full_1050", "L2_certified", "L3_certified", "RH_certified"):
         require(data[key] is False, key)
     b = data["boxes"]
+    side = 8 if p or h > 104 else 4
     require((b["q"], b["side"], b["count"], b["width"], b["absorption"]) ==
-            ([5, 7, 3, 11, 13, 2, 17, 19], 4, 64, "1/1000", "matrix"), "geometry")
+            ([5, 7, 3, 11, 13, 2, 17, 19], side, 16*side, f"1/{250*side}", "matrix"), "geometry")
+    require(data["order"] == 6 and data["spatial_cap"]["cells"] == 131072, "parameters")
     d = down(data["tail_floor"])
     require(d < down(b["far_remaining"]) == down(data["far_floor"])/2, "allocation")
     down(b["min_pivot"])
@@ -47,6 +49,16 @@ def check(data, h, p):
     require(max(passed) == data["last_pass"], "last prefix")
     complete = len(passed) == len(rows)
     require(data["target_certified"] is complete, "coverage claim")
+    fail = data["next_failure"]
+    if complete:
+        require(fail is None, "unexpected failure")
+    elif fail and fail["cause"] == "negative_direction_of_minorant":
+        v = fail["dyadic_direction"]
+        require(len(v) == max(passed)+1 and int(v[-1][0])*Fraction(2)**v[-1][1] == 1,
+                "direction")
+        lo, hi = (fail["rayleigh"]["Schur_minorant"][k] for k in ("lo", "hi"))
+        require(int(lo[0])*Fraction(2)**lo[1] <= int(hi[0])*Fraction(2)**hi[1] < 0,
+                "negative witness")
     return complete
 
 

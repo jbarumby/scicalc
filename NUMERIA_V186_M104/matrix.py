@@ -14,7 +14,7 @@ QS = (5, 7, 3, 11, 13, 2, 17, 19)
 
 def absorb(V, Z, c, f, U, total):
     h, r = V.ncols(), Z.ncols()
-    need(r == 64 and c > 0 and f > 0, "matrix parameters")
+    need(r in (64, 128) and c > 0 and f > 0, "matrix parameters")
     band = subset(Z, J, FAR)
     W = arb_mat(V.nrows(), h + r)
     for i in range(V.nrows()):
@@ -65,8 +65,10 @@ def solve(h, p):
     f = band(a, p, c, tailpole, FAR, FAR+1, False)[0]
     need(f/2 > d > 0, "tail allocation")
     print("order six", p, flush=True)
-    Z = columns(a, p, c, QS, 4)
-    total = total_gram(a, p, c, QS, 4)
+    side = 8 if p or h > 104 else 4
+    den = 250 * side
+    Z = columns(a, p, c, QS, side, den)
+    total = total_gram(a, p, c, QS, side, den)
     gg, _, pivot, _, _ = absorb(V, Z, c, f, U, total)
     G, parts, err = m53.debit(gg, A, L, d, f/2, eps, pole)
     print("absorbed", p, flush=True)
@@ -86,7 +88,7 @@ def solve(h, p):
                 width=str(width), overlaps=h*h, quad=quad, moments=info, spatial_cap=recipe,
                 order=6, tail_floor=lower(d), far_floor=lower(f), digamma=upper(eps),
                 pole_cross=upper(pole), tail_pole=upper(tailpole), nu="2^-32", y="1/64",
-                boxes=dict(q=QS, side=4, width="1/1000", count=Z.ncols(), absorption="matrix",
+                boxes=dict(q=QS, side=side, width=f"1/{den}", count=Z.ncols(), absorption="matrix",
                            min_pivot=lower(pivot), far_remaining=lower(f/2)),
                 trials=trials, last_pass=last, next_failure=failure, target_certified=complete,
                 S30_bridge=False, full_1050=False, L2_certified=False, L3_certified=False,
