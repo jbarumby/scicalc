@@ -1,4 +1,5 @@
 """Remove interval dependency in Schur factorization via a row norm bound."""
+
 from flint import arb, ctx
 from certify import prefix, row_norm, lower, upper, certified_floor, need
 
@@ -23,7 +24,13 @@ def refined(head, debt, d, h):
         if test is None:
             return dict(h=h, status="inconclusive", radius=upper(error))
         delta, witness = test
-        physical = min(delta, d) / (1 + (row_norm(G) / d).sqrt())**2
+        physical = min(delta, d) / (1 + (row_norm(G) / d).sqrt()) ** 2
         need(physical > 0, "physical bound")
-        return dict(h=h, status="pass", Schur=lower(delta), physical=lower(physical),
-                    blocks=witness, radius=upper(error))
+        return dict(
+            h=h,
+            status="pass",
+            Schur=lower(delta),
+            physical=lower(physical),
+            blocks=witness,
+            radius=upper(error),
+        )

@@ -1,7 +1,9 @@
 """Extensions of M31, M45 and M53 for overlapping translated supports."""
+
 from flint import arb, arb_mat, ctx
 from certify import need, ball, FAR, ACTIVE_TERMS
 from localize import primitives, total_gram
+
 
 def contact(width, q, last):
     # Propagate point values and certify the residual by the generating function.
@@ -17,7 +19,10 @@ def contact(width, q, last):
         rad = ((last + 2) ** 2 * err).upper()
         need(rad < arb((1, -900)), "primitive error")
         v = [z + arb(0, rad) for z in v]
-        return [1 - x] + [(v[k - 1] - v[k + 1]) / (2 * k + 1) for k in range(1, last + 1)]
+        return [1 - x] + [
+            (v[k - 1] - v[k + 1]) / (2 * k + 1) for k in range(1, last + 1)
+        ]
+
 
 def columns(a, p, c, qs=(5, 7, 3), m=3, den=1000):
     need(0 < m and p in (0, 1) and den > 0, "box parameters")
@@ -61,19 +66,27 @@ def columns(a, p, c, qs=(5, 7, 3), m=3, den=1000):
                 Z[k, i * 2 * m + l] = scale[k] * (left[k] - right[k])
             left = right
     return Z
-def weighted_band(V, U):
+
+
+def weighted_band(V, U, Z, start):
     """Banded unpivoted LDL^T followed by the Gram of D^-1/2 L^-1 V."""
-    n, h = V.nrows(), V.ncols()
+    n, h = V.nrows(), V.ncols() + Z.ncols()
     w = len(U) - 1
-    need(0 < w < n and all(len(row) == n - r for r, row in enumerate(U)), "upper diagonals")
+    need(
+        0 < w < n and all(len(row) == n - r for r, row in enumerate(U)),
+        "upper diagonals",
+    )
     pivots = []
-    X = arb_mat(n, h)
+    size = 360
+    X = arb_mat(size, h)
+    gram = arb_mat(h, h)
     waves = []
     lower = []
     for i in range(n):
         base = max(0, i - w)
         row = {}
-        y = [V[i, j] for j in range(h)]
+        y = [V[i, j] for j in range(V.ncols())]
+        y.extend(Z[start + i, j] for j in range(Z.ncols()))
         d = U[0][i]
         for k in range(base, i):
             t = U[i - k][k] - sum(
@@ -86,19 +99,22 @@ def weighted_band(V, U):
         need(d > 0, "indeterminate tail pivot")
         waves.append(y)
         if i >= w:
-            waves[i-w] = None
+            waves[i - w] = None
         pivots.append(d)
         lower.append(row)
         scale = 1 / d.sqrt()
         for j, v in enumerate(y):
-            X[i, j] = scale * v
-    return X.transpose() * X, min(x.lower() for x in pivots)
+            X[i % size, j] = scale * v
+        if (i + 1) % size == 0 or i + 1 == n:
+            gram += X.transpose() * X
+            X = arb_mat(size, h)
+    return gram, min(x.lower() for x in pivots)
 
 
 def cost(a, p, c, qs, side, den):
     total = total_gram(a, p, c, qs, side, den)
-    shifted = total_gram(a, p, c+1, qs, side, den)
-    gram = (shifted-total)/2
+    shifted = total_gram(a, p, c + 1, qs, side, den)
+    gram = (shifted - total) / 2
     for j in range(gram.nrows()):
-        gram[j, j] -= arb(1)/2
+        gram[j, j] -= arb(1) / 2
     return total, gram

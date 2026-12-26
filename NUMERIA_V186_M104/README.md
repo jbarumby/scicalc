@@ -51,7 +51,7 @@ L2, L3 e RH permanecem false.
 
 ## Fatoração com desconto do erro
 
-A montagem usa 1536 bits, mantendo a recorrência auxiliar M31 e a
+A montagem M104 usa 1536 bits, mantendo a recorrência auxiliar M31 e a
 comparação histórica M45 a 1024 bits. Para cada minorante intervalar M
 formamos o ponto médio simetrizado A copiando o triângulo inferior.
 Se $e=\|M-A\|_\infty$ é majorado por somas de módulos por linha, a
@@ -88,5 +88,63 @@ verificada com essa largura. O lançador refaz a montagem desde o início.
 
 Execute `python verify.py sector-104-0.json sector-104-1.json` para testar
 a estrutura e os sinais. A verificação aritmética requer replay.py.
-Os arquivos JSON contêm todas as linhas de 52 a 104. As dimensões maiores
-usam oito intervalos de cada lado com largura 1/2000.
+
+## Expansão até 128
+
+Os arquivos sector-128-0.json e sector-128-1.json incluem todas as 77
+linhas de 52 a 128, em ordem. A cabeça de 128 modos fornece um único
+majorante que se restringe a cada prefixo. As estimativas angulares
+usam o maior grau da montagem inteira. A opção 128 reproduz esta tabela.
+
+| h | Piso físico par | Piso físico ímpar |
+|---:|---:|---:|
+| 112 | 3,8507e-95 | 1,0001e-92 |
+| 120 | 7,3070e-98 | 3,7720e-95 |
+| 128 | 6,6859e-101 | 2,8570e-97 |
+
+Na expansão, mantemos a precisão de montagem na primitiva M31.
+Acrescentamos os centros 4, 8, 9 e 16. Com 12 centros, 12 intervalos
+de cada lado e largura 1/640, temos 288 colunas. A rotina verifica
+que os intervalos originais e suas reflexões são disjuntos a menos de
+extremidades. As imagens transladadas podem se sobrepor.
+
+Escreva $B$ para as indicadoras normalizadas com paridade e $R=cI-A$,
+na notação de M53. Assim $B^*B=I$. Para evitar ambiguidade com o Gram
+exterior acima, denote-o agora por $E=Z_t^*Z_t$. A rotina total_gram
+integra as interseções de intervalos com pesos assinados, fornecendo
+$F(c)=B^*(cI-A)^2B$. Logo
+
+$$
+C=B^*RB=(F(c+1)-F(c)-I)/2,\qquad T=C+2E/f .
+$$
+
+Para $z=(u,v)$, a positividade de R aplicada a $z-Bw$ dá
+$\langle z,Rz\rangle\ge 2\Re\langle Bw,Rz\rangle-w^*Cw$.
+Completando o quadrado na reserva exterior $(f/2)\|v\|^2$ recuperamos
+a mesma desigualdade da primeira seção, com T acima. Só a positividade
+estrita de T e do denominador de Woodbury é necessária para as inversões.
+O Gram da fatoração em banda é somado em blocos de 360 linhas.
+
+Os JSON em diagnostics preservam o ensaio de 128 colunas que parou em
+105 e 107 no commit 3718337. Com 144 colunas no commit 954b0c0 chegamos
+a 114 e 117. Para uma montagem isolada, 112 usa 144 colunas e 120 usa
+288. Os pisos publicados na tabela provêm do cálculo conjunto de 128.
+
+## Conferência
+
+Em Python 3.12 com python-flint 0.9.0, a partir desta pasta:
+
+```sh
+sha256sum -c SHA256SUMS
+python replay.py test
+python verify.py sector-104-0.json sector-104-1.json sector-128-0.json sector-128-1.json
+python replay.py 104 --output ../replay-results --compare
+python replay.py 128 --output ../replay-results --compare
+```
+
+A comparação confere os parâmetros, os pisos e o estado de cada prefixo
+após nova execução. A opção --parity permite separar os setores.
+A identificação externa do ZIP M104R4 fornecida foi
+42589782ee54b2969dacce87efe84e5af9864efa6d8a578f04b5f3fce523bbb3.
+O conteúdo desse ZIP permanece sem conferência. Nenhuma afirmação de
+reprodução da R4 ou de equivalência com a R5 depende desse identificador.

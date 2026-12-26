@@ -1,4 +1,5 @@
 """Portable replay from the authenticated sibling directories."""
+
 import argparse
 import hashlib
 import json
@@ -44,22 +45,31 @@ def prepare(tmp):
         with zipfile.ZipFile(archive) as z:
             z.extractall(target)
         paths.append(target)
-    return dict(os.environ, PYTHONPATH=os.pathsep.join(map(str, paths)),
-                PYTHONDONTWRITEBYTECODE="1")
+    return dict(
+        os.environ,
+        PYTHONPATH=os.pathsep.join(map(str, paths)),
+        PYTHONDONTWRITEBYTECODE="1",
+    )
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("mode", choices=["test", "53", "104", "112", "120", "128"])
     parser.add_argument("--output", type=Path, default=Path.cwd())
+    parser.add_argument("--parity", choices=["1", "0"])
+    parser.add_argument("--compare", action="store_true")
     args = parser.parse_args()
     out = args.output.resolve()
+    if args.compare and out == HERE:
+        parser.error("use a separate output directory to compare")
     out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as directory:
         env = prepare(Path(directory))
 
         def run(*cmd):
-            subprocess.run([sys.executable, "-O", *cmd], cwd=directory, env=env, check=True)
+            subprocess.run(
+                [sys.executable, "-O", *cmd], cwd=directory, env=env, check=True
+            )
 
         run("-c", "import flint,sys; sys.exit(flint.__version__ != '0.9.0')")
         src = ROOT / "NUMERIA_V186_M53"
@@ -68,7 +78,7 @@ def main():
             run(HERE / "test_matrix.py")
             return
         complete = True
-        for p in ("1", "0"):
+        for p in ([args.parity] if args.parity else ("1", "0")):
             dest = out / f"sector-{args.mode}-{p}.json"
             if args.mode == "53":
                 run(src / "m53.py", p, dest)
@@ -78,7 +88,9 @@ def main():
                 temporary = Path(directory) / dest.name
                 result = subprocess.run(
                     [sys.executable, "-O", HERE / "matrix.py", args.mode, p, temporary],
-                    cwd=directory, env=env)
+                    cwd=directory,
+                    env=env,
+                )
                 if result.returncode not in (0, 2) or not temporary.is_file():
                     raise RuntimeError(f"calculation failed for parity {p}")
                 data = json.loads(temporary.read_bytes())
@@ -87,6 +99,23 @@ def main():
                     raise ValueError("inconsistent exit status")
                 complete &= passed
                 dest.write_bytes(temporary.read_bytes())
+                if args.compare:
+                    reference = json.loads((HERE / dest.name).read_bytes())
+                    if not verify_sector(reference, int(args.mode), int(p)):
+                        raise ValueError("incomplete reference")
+                    for key in (
+                        "width",
+                        "spatial_cap",
+                        "boxes",
+                        "tail_floor",
+                        "far_floor",
+                    ):
+                        if reference[key] != data[key]:
+                            raise ValueError(f"replay differs in {key}")
+                    for a, b in zip(reference["trials"], data["trials"], strict=True):
+                        for key in ("status", "Schur", "physical"):
+                            if a[key] != b[key]:
+                                raise ValueError(f"replay differs in {key} at {a['h']}")
         if not complete:
             raise SystemExit(2)
 
