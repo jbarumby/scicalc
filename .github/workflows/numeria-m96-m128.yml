@@ -24,6 +24,7 @@ jobs:
         run: |
           sha256sum -c SHA256SUMS
           python replay.py test
+          python -O verify_r5.py
           python replay.py ${{ matrix.dimension }} --parity ${{ matrix.parity }} --output ../m96-m128-results --compare
       - uses: actions/upload-artifact@v4
         if: always()

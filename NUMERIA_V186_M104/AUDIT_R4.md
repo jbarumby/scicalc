@@ -76,3 +76,50 @@ Em cada modo do Python passaram 20 testes herdados, cinco verificações
 numéricas e três novos testes. O pacote rejeitou as 49 mutações da suíte
 de dependências e as 24 mutações estruturais. O novo teste injeta
 deliberadamente P em lugar de V em ambas as bandas e paridades.
+
+## R5 · absorção anisotrópica com linhas corrigidas
+
+A implementação é uma extensão independente do teorema 4. O ZIP
+não contém uma especificação separada da R5. Mantemos a quarta ordem,
+os quatro blocos finitos com cortes 600, 8000, 12000, 16000, 24000
+e as receitas de cota da R4. Para cada bloco incorporamos V no Gram
+ponderado e subtraímos somente o Gram de P no resíduo de Parseval.
+Para o espaço das 64 indicadoras com reflexão, o código verifica
+separação inclusive após translações. Assim a compressão de $R=cI-A$
+nas indicadoras é $cI$. Se Z representa as imagens das indicadoras por R,
+então $E=Z_t^*Z_t$ é o Gram total menos o Gram de todas as linhas
+abaixo de 24000, incluindo as anteriores a 600.
+
+Com piso exterior f, reservamos $f/4$ para Young e pagamos
+$\lambda=3f/4$ no complemento. Para $x=Z_b^*u$ e todo w,
+
+$$
+c^{-1}\|x+Z_t^*v\|^2+\lambda\|v\|^2
+\ge 2\Re\langle w,x\rangle - w^*(cI+E/\lambda)w .
+$$
+
+A desigualdade segue completando quadrados nas duas parcelas. A escolha
+$w=T^{-1}x$ com $T=cI+E/\lambda$ fornece o termo $x^*T^{-1}x$.
+O pagamento permanece escalar no espaço de linhas. A anisotropia
+atua no espaço auxiliar das 64 colunas, onde E é computável. Não
+se utiliza a troca injustificada de um piso por uma matriz de linhas.
+
+Somamos D, X e B dos quatro blocos e usamos uma única correção
+$D-X^*(B+T)^{-1}X$. O código verifica a positividade de T e B+T,
+a dominação de T pelo controle escalar e os pivôs de cada bloco.
+Apenas a cauda a partir de 24000 entra no Young exterior. Para
+certificar os prefixos aplica-se o desconto de erro de refine.py,
+com Cholesky a 3072 bits. Os dois JSON registram o ensaio de largura
+original e o arquivo ímpar inclui também o refinamento.
+
+| Paridade | Largura | Piso físico 103 | Piso físico 104 |
+|---|---:|---:|---:|
+| par | 1/1000 | 2,3446e-92 | 1,1548e-92 |
+| ímpar | 1/1000 | 1,8969e-88 | inconclusivo |
+| ímpar | 1/850 | 1,9303e-88 | 9,4970e-89 |
+
+Execute `python -O verify_r5.py` para conferir a estrutura e os pisos.
+Para reproduzir a aritmética, use o modo matrix acima. A tabela de
+M112 a M128 no README pertence à execução independente de sexta ordem.
+Todos os pisos limitam-se a $E_h\oplus Q_{600}$ em S37. Não cobrem
+os modos de h até 599. L2, L3 e RH permanecem false.
