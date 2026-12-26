@@ -1,0 +1,50 @@
+# M104 · absorção matricial independente
+
+Base de cálculo: commit afc4a75108c606b0d8c4ce038075e07cb800d2f2.
+A árvore dessa revisão contém M31, M45 e M53. Não há pacote identificado
+como M104R4 nessa árvore. Esta experiência deriva da prova M53 e não
+autentica o pacote externo nem confirma equivalência com a proposta R5.
+
+## Reprodução
+
+Use Python 3.12 e instale `python -m pip install python-flint==0.9.0`.
+Nesta pasta, execute `python replay.py test` e
+`python replay.py 104 --output resultados`. A opção 53 recalcula a
+referência M53 e exige igualdade byte a byte. Os modos 112, 120 e 128
+são para execução sucessiva após o fechamento da dimensão anterior.
+
+O lançador resolve o destino antes de trocar de diretório, usa o mesmo
+interpretador em subprocessos isolados e verifica os hashes SHA-256 dos
+manifestos M31, M45 e M53, dos arquivos listados e dos cinco arquivos ZIP.
+As referências de integridade vêm do commit base. Para evitar conversão
+de finais de linha, faça o checkout com core.autocrlf=false.
+A verificação de hashes não demonstra autoria.
+
+## Estimativa
+
+Adotamos as hipóteses e a notação de [M53](../NUMERIA_V186_M53/PROOF.md).
+Usamos quatro intervalos de largura 1/1000 de cada lado dos centros
+associados a 5, 7, 3, 11, 13, 2, 17 e 19, com a reflexão de paridade.
+A rotina columns verifica suporte e separação inclusive pelas translações.
+Para as 64 colunas obtidas, a identidade de Parseval fornece
+$R=Z_t^*Z_t=G_{total}-Z^*Z$, onde Z inclui todos os índices abaixo de 6000.
+Defina $T=cI+2R/f$. Para $x=Z_b^*u$ e qualquer vetor real w, completar
+quadrados nas duas parcelas dá
+
+$$
+c^{-1}\\|x+Z_t^*v\\|^2+(f/2)\\|v\\|^2
+\\ge 2w^*x-w^*Tw .
+$$
+
+De fato, na primeira parcela usa-se o teste w e na segunda o teste
+$-Z_t w$. Tomando $w=T^{-1}x$ obtemos a correção $Z_b T^{-1} Z_b^*$.
+O outro meio piso exterior fica disponível para o débito M53.
+Na fórmula de Woodbury substituímos $\\tau I$ por T, preservando os
+termos fora da diagonal. Conferimos por Cholesky intervalar tanto T
+quanto $T+Z_b^*D^{-1}Z_b$ antes da resolução em bolas.
+
+Cada aprovação refere-se somente a $E_h\\oplus Q_{600}$ na forma S37.
+Os modos de h a 599 ficam excluídos. O maior grau mesmo ou ímpar
+até M128 satisfaz $255+40<1200$. Uma falha de positividade do
+minorante não refuta a positividade do operador físico.
+L2, L3 e RH permanecem false.
