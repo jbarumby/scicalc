@@ -20,6 +20,14 @@ class MatrixTests(unittest.TestCase):
         for x, y in zip(actual.entries(), expected.entries(), strict=True):
             self.assertTrue(x.overlaps(y) and x.rad() < arb((1, -950)))
 
+    def test_radius_debit(self):
+        from refine import refined
+        G = arb_mat(2, 2)
+        good = arb_mat([[arb(2, "0.01"), 1], [1, 2]])
+        bad = arb_mat([[arb(2, "1.9"), 1], [1, 2]])
+        self.assertEqual(refined(good, G, arb(1), 2)["status"], "pass")
+        self.assertEqual(refined(bad, G, arb(1), 2)["status"], "inconclusive")
+
     def test_invalid_penalty(self):
         I = arb_mat([[1]])
         with self.assertRaises(ArithmeticError):

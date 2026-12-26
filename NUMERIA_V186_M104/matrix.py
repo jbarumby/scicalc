@@ -60,6 +60,8 @@ if __name__ == "__main__":
     m53.columns = lambda a,p,c,qs: columns(a,p,c,QS,4)
     m53.total_gram = lambda a,p,c,qs: total_gram(a,p,c,QS,4)
     m53.update = absorb
+    from refine import refined
+    m53.schur = refined
     result = m53.solve(int(sys.argv[2]))
     boxes = result["boxes"]
     # M53's two scalar diagnostics do not describe this matrix update.

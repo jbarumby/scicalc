@@ -48,3 +48,14 @@ Os modos de h a 599 ficam excluídos. O maior grau mesmo ou ímpar
 até M128 satisfaz $255+40<1200$. Uma falha de positividade do
 minorante não refuta a positividade do operador físico.
 L2, L3 e RH permanecem false.
+
+## Fatoração com desconto do erro
+
+A montagem usa 1536 bits, mantendo a recorrência auxiliar M31 e a
+comparação histórica M45 a 1024 bits. Para cada minorante intervalar M
+formamos o ponto médio simetrizado A copiando o triângulo inferior.
+Se $e=\|M-A\|_\infty$ é majorado por somas de módulos por linha, a
+simetria do erro exato dá $M_{exato}\succeq A-eI$. Usamos a fatoração
+intervalar a 3072 bits em $A-eI$. A testemunha de cada prefixo inclui a
+cota de erro e os pivôs. Um vetor de diagnóstico é sempre testado
+na matriz intervalar original.
