@@ -31,3 +31,27 @@ jobs:
         with:
           name: numeria-${{ matrix.dimension }}-${{ matrix.parity }}
           path: m96-m128-results/
+
+  replay-r5:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        parity: [1, 0]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install python-flint==0.9.0
+      - name: Regenerate R5 at 2048 bits and compare every byte
+        working-directory: NUMERIA_V186_M104/r5_ci
+        run: |
+          sha256sum -c SHA256SUMS
+          python replay_r5.py --parity ${{ matrix.parity }} --output ../../r5-results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: numeria-r5-${{ matrix.parity }}
+          path: r5-results/
