@@ -49,25 +49,52 @@ def woodbury(D, X, gram, penalty):
     return D - X.transpose() * B.solve(X)
 
 
-if __name__ == "__main__":
+from cap import improve
+from higher import tail6
+from refine import refined
+from certify import ball, band, lower, upper, diagnose_failure
+
+
+def solve(h, p):
     ctx.prec = 1536
-    original_replay = m53.replay
-    def reference(*args):
-        with ctx.workprec(1024):
-            return original_replay(*args)
-    m53.replay = reference
-    assembly.H = m53.H = int(sys.argv[1])
-    m53.columns = lambda a,p,c,qs: columns(a,p,c,QS,4)
-    m53.total_gram = lambda a,p,c,qs: total_gram(a,p,c,QS,4)
-    m53.update = absorb
-    from refine import refined
-    m53.schur = refined
-    result = m53.solve(int(sys.argv[2]))
-    boxes = result["boxes"]
-    # M53's two scalar diagnostics do not describe this matrix update.
-    del boxes["exterior_64ths"], boxes["penalty"]
-    boxes.update(q=QS, side=4, absorption="matrix")
-    result["target_certified"] = all(t["status"] == "pass" for t in result["trials"])
+    assembly.H = h
+    assembly.improve = lambda width, weights: improve(width, weights, 131072)
+    width, head, V, A, L, eps, pole, tailpole, cap, recipe, quad, info = assembly.assemble(p)
+    a, c = ball(width), ball(cap)
+    d, U = tail6(a, p, c, tailpole, J, FAR)
+    f = band(a, p, c, tailpole, FAR, FAR+1, False)[0]
+    need(f/2 > d > 0, "tail allocation")
+    print("order six", p, flush=True)
+    Z = columns(a, p, c, QS, 4)
+    total = total_gram(a, p, c, QS, 4)
+    gg, _, pivot, _, _ = absorb(V, Z, c, f, U, total)
+    G, parts, err = m53.debit(gg, A, L, d, f/2, eps, pole)
+    print("absorbed", p, flush=True)
+    trials = [refined(head, G, d, k) for k in range(52, h+1)]
+    last = max(t["h"] for t in trials if t["status"] == "pass")
+    complete = all(t["status"] == "pass" for t in trials)
+    failure = None
+    if last < h:
+        failure = diagnose_failure(head, G, last)
+        if "dyadic_direction" in failure:
+            v = m53.vector(failure["dyadic_direction"])
+            failure["components"] = {k: assembly.box(assembly.quadratic(v, x))
+                                     for k, x in parts.items()}
+            failure["components"]["residue_and_pole"] = assembly.box(err)
+    print("last", p, last, flush=True)
+    return dict(parity=p, bits=ctx.prec, flint=m53.version, J=J, FAR=FAR, head_max=h,
+                width=str(width), overlaps=h*h, quad=quad, moments=info, spatial_cap=recipe,
+                order=6, tail_floor=lower(d), far_floor=lower(f), digamma=upper(eps),
+                pole_cross=upper(pole), tail_pole=upper(tailpole), nu="2^-32", y="1/64",
+                boxes=dict(q=QS, side=4, width="1/1000", count=Z.ncols(), absorption="matrix",
+                           min_pivot=lower(pivot), far_remaining=lower(f/2)),
+                trials=trials, last_pass=last, next_failure=failure, target_certified=complete,
+                S30_bridge=False, full_1050=False, L2_certified=False, L3_certified=False,
+                RH_certified=False)
+
+
+if __name__ == "__main__":
+    result = solve(int(sys.argv[1]), int(sys.argv[2]))
     Path(sys.argv[3]).write_text(json.dumps(result, indent=2, sort_keys=True)+'\n')
     if not result["target_certified"]:
         sys.exit(2)

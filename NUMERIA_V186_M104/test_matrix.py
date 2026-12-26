@@ -1,3 +1,7 @@
+from test_m45 import dense
+from higher import correction
+from certify import J, b
+from flint import acb
 import unittest
 from flint import arb, arb_mat, ctx
 from matrix import absorption_matrix, woodbury, QS
@@ -32,6 +36,35 @@ class MatrixTests(unittest.TestCase):
         I = arb_mat([[1]])
         with self.assertRaises(ArithmeticError):
             woodbury(I, I, I, -I)
+
+    def test_integrated_sextic(self):
+        # Independent rational integral after s=b0*(1-y)/y. No divided differences.
+        ctx.prec = 160
+        n = 8
+        a = arb(3)/2
+        q = [2 * (J + i) for i in range(n)]
+        bs = [b(a, t) for t in q]
+        P = arb_mat(n, n)
+        P[0, 0] = a / arb((2 * q[0] - 1) * (2 * q[0] + 1)).sqrt()
+        for i, t in enumerate(q[:-1]):
+            P[i + 1, i] = a / arb((2 * t + 1) * (2 * t + 3)).sqrt()
+            P[i + 1, i + 1] = a / arb((2 * t + 3) * (2 * t + 5)).sqrt()
+        R = (P.transpose() * P) / bs[0]
+        x = arb_mat(n, 1, [1, -3, 2, 1, -2, 4, -1, 2])
+        M = dense(correction(a, 0, J, J + n, 6))
+
+        def integrand(y, analytic):
+            inv = [1 / (1 - (1 - v / bs[0]) * y) for v in bs]
+            z = [inv[i] * x[i, 0] for i in range(n)]
+            total = acb(0)
+            for k in range(6):
+                z = [inv[i] * sum(R[i, j] * z[j] for j in range(n)) for i in range(n)]
+                total += y**k * sum(x[i, 0] * z[i] for i in range(n))
+            return total / 2
+
+        val = acb.integral(integrand, 0, 1)
+        self.assertTrue(val.real.rad() < arb((1, -90)) and val.imag.contains(0))
+        self.assertTrue(val.real.overlaps((x.transpose() * M * x)[0, 0]))
 
     def test_geometry(self):
         width, _ = inputs(SOURCE / "NUMERIA_V186S32/sources/v97-prepared.zip")

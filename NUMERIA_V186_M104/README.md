@@ -59,3 +59,13 @@ simetria do erro exato dá $M_{exato}\succeq A-eI$. Usamos a fatoração
 intervalar a 3072 bits em $A-eI$. A testemunha de cada prefixo inclui a
 cota de erro e os pivôs. Um vetor de diagnóstico é sempre testado
 na matriz intervalar original.
+
+## Sexta ordem
+
+A variante seguinte usa a mesma prova do [resolvente M45](../NUMERIA_V186_M45/PROOF.md)
+com m=6. O resto é positivo por cálculo funcional. O teste integral foi
+adaptado de test_m45 para oito coordenadas e seis termos. A cota espacial
+usa 131072 células com 32 iterações e verificação inteira das linhas.
+A comparação com o testemunho histórico M45 permanece no commit 785f44a,
+pois aquele cálculo requer a cota antiga. Em ordem seis a matriz de
+64 colunas fecha a paridade par e chega a 102 na ímpar.
