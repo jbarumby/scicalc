@@ -65,8 +65,8 @@ def solve(h, p):
     f = band(a, p, c, tailpole, FAR, FAR+1, False)[0]
     need(f/2 > d > 0, "tail allocation")
     print("order six", p, flush=True)
-    side = 8 if p or h > 104 else 4
-    den = 250 * side
+    side = 8 if h > 104 else 4
+    den = 850 if p and h == 104 else 250 * side
     Z = columns(a, p, c, QS, side, den)
     total = total_gram(a, p, c, QS, side, den)
     gg, _, pivot, _, _ = absorb(V, Z, c, f, U, total)

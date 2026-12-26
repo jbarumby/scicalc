@@ -69,3 +69,24 @@ usa 131072 células com 32 iterações e verificação inteira das linhas.
 A comparação com o testemunho histórico M45 permanece no commit 785f44a,
 pois aquele cálculo requer a cota antiga. Em ordem seis a matriz de
 64 colunas fecha a paridade par e chega a 102 na ímpar.
+
+## Fechamento M104
+
+| Paridade | h | Colunas | Largura | Piso físico arredondado para baixo |
+|---|---:|---:|---:|---:|
+| par | 104 | 64 | 1/1000 | 1,1281e-92 |
+| ímpar | 103 | 64 | 1/850 | 1,8820e-88 |
+| ímpar | 104 | 64 | 1/850 | 9,2509e-89 |
+
+O caso ímpar de largura 1/1000 no commit 239c331 chegou a 102.
+A subdivisão em 128 colunas de largura 1/2000 certificou 104.
+O ensaio com 64 colunas de largura 1/1800 chegou a 92.
+O ensaio de largura 1/850 reaproveitou a montagem e o resolvente da
+mesma paridade, independentes das caixas, e recalculou os dois Grams,
+a absorção e todos os testes de prefixo. A separação estrita continua
+verificada com essa largura. O lançador refaz a montagem desde o início.
+
+Execute `python verify.py sector-104-0.json sector-104-1.json` para testar
+a estrutura e os sinais. A verificação aritmética requer replay.py.
+Os arquivos JSON contêm todas as linhas de 52 a 104. As dimensões maiores
+usam oito intervalos de cada lado com largura 1/2000.

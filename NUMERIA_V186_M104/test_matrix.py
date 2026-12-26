@@ -71,7 +71,8 @@ class MatrixTests(unittest.TestCase):
         from unittest.mock import patch
         with patch("localize.FAR", 6):
             for p in (0, 1):
-                self.assertEqual(columns(ball(width), p, arb(5), QS, 4).ncols(), 64)
+                for side, den in [(4, 850), (4, 1000), (8, 2000)]:
+                    self.assertEqual(columns(ball(width), p, arb(5), QS, side, den).ncols(), 16*side)
 
 
 if __name__ == "__main__":
