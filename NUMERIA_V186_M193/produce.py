@@ -30,6 +30,30 @@ def head_input(tag, p):
     return params, [b.head.canonical(x) for x in raw]
 
 
+def refined_case(N, tag, p, stats, baseline, exponent, previous=None):
+    from powers import refine
+    from variational import quad, dot
+    from assembly import box
+    from flint import arb_mat
+
+    new, change = refine(N, w.WIDTHS[tag], p, w.H, stats, baseline, exponent=exponent)
+    if previous is not None:
+        v = arb_mat(m.S, 1, list(map(int, previous["vector"])))
+        change["previous_witness_rayleigh"] = box(quad(new, v) / dot(v, v))
+        print("rebalanced", change["previous_witness_rayleigh"]["display"], flush=True)
+    reserve = arb((1, -exponent))
+    delta = arb((1, -EXPONENTS[tag][p]))
+    result = gram_test(new, delta, reserve=reserve)
+    attempt = dict(certificate=result, refinement=change)
+    if result["status"] == "negative_minorant":
+        start = result["index"] + 1
+        projection = b.block(new, start, start, m.S - start, m.S - start)
+        sub = gram_test(projection, delta, reserve=reserve)
+        need(sub["status"] == "positive", "restriction")
+        attempt["restriction"] = dict(start=start, certificate=sub)
+    return attempt
+
+
 def run(tag, p, params, mats):
     width = w.WIDTHS[tag]
     need(params["p"] == p and Q(params["width"]) == width, "inconsistent physical head")
@@ -54,19 +78,20 @@ def run(tag, p, params, mats):
         print("initial", tag, p, result["status"], result.get("index"), flush=True)
         extension = {}
         if tag != "S37" and result["status"] == "negative_minorant":
-            from powers import refine
-
-            new, change = refine(N, width, p, w.H, stats, result)
-            extension = dict(baseline=result, refinement=change)
-            result = gram_test(new, arb((1, -EXPONENTS[tag][p])), reserve=arb((1, -54)))
-            if result["status"] == "negative_minorant":
-                start = result["index"] + 1
-                projection = b.block(new, start, start, m.S - start, m.S - start)
-                sub = gram_test(
-                    projection, arb((1, -EXPONENTS[tag][p])), reserve=arb((1, -54))
+            baseline = result
+            attempt = refined_case(N, tag, p, stats, baseline, 54)
+            if (
+                tag == "post25"
+                and p == 0
+                and attempt["certificate"]["status"] == "negative_minorant"
+            ):
+                extension["first_refinement"] = attempt
+                # Restart from N. The two reserve choices are alternatives.
+                attempt = refined_case(
+                    N, tag, p, stats, baseline, 45, attempt["certificate"]
                 )
-                need(sub["status"] == "positive", "restriction")
-                extension.update(restriction=dict(start=start, certificate=sub))
+            result = attempt.pop("certificate")
+            extension.update(baseline=baseline, **attempt)
         print("Gram", tag, p, result["status"], result.get("index"), flush=True)
     return dict(
         stage="M193-S37",

@@ -312,19 +312,30 @@ def verify_sector(record, tag, p):
         and re.fullmatch("[0-9a-f]{64}", trial["digest"]),
         "linear test",
     )
-    cert = record["certificate"]
-    if "baseline" in record:
-        check(tag != "S37", "original proof")
-        base = record["baseline"]
-        check_negative(base, n)
-        change = record["refinement"]
+    if tag == "S37":
+        check(
+            not any(
+                k in record
+                for k in ("baseline", "refinement", "first_refinement", "restriction")
+            ),
+            "original proof",
+        )
+        check_positive(record["certificate"], tag, p, n, reserve)
+        return
+    check("baseline" in record, "missing baseline")
+    base = record["baseline"]
+    check_negative(base, n)
+
+    def verify_attempt(attempt, exponent):
+        cert = attempt["certificate"]
+        change = attempt["refinement"]
         check(
             (change["first"], change["limit"], change["support_end"], change["order"])
             == (193, n - 20, n, 20),
             "power support",
         )
         sprime = down(change["reserve"])
-        check(sprime == Q(2) ** -54 and sprime < reserve, "new reserve")
+        check(sprime == Q(2) ** -exponent and sprime < reserve, "new reserve")
         delta = rhs * (1 / sprime - 1 / reserve)
         check(
             delta <= up(change["mixed_increment"]) <= delta * (1 + Q(2) ** -730),
@@ -343,19 +354,43 @@ def verify_sector(record, tag, p):
         gl, gh = interval(change["power_gain"])
         nl, nh = interval(change["new_rayleigh"])
         check(max(nl, l + gl + scale) <= min(nh, h + gh + scale), "gain balance")
-    else:
-        check(
-            "refinement" not in record and cert["status"] == "positive",
-            "missing refinement",
+        if cert["status"] == "negative_minorant":
+            check_negative(cert, n)
+            start = attempt["restriction"]["start"]
+            check(start == cert["index"] + 1 and start < n, "restricted subspace")
+            check_positive(
+                attempt["restriction"]["certificate"], tag, p, n - start, sprime
+            )
+        else:
+            check("restriction" not in attempt, "unnecessary restriction")
+            check_positive(cert, tag, p, n, sprime)
+
+    if tag == "post25" and p == 0:
+        check("first_refinement" in record, "missing intermediate test")
+        first = record["first_refinement"]
+        verify_attempt(first, 54)
+        verify_attempt(record, 45)
+        previous = first["certificate"]
+        check_negative(previous, n)
+        check(previous["index"] == 0, "last obstruction")
+        for key in ("power_gain", "uniform_power_bound"):
+            check(
+                first["refinement"][key] == record["refinement"][key],
+                "changed power recovery",
+            )
+        v = list(map(int, previous["vector"]))
+        ratio = Q(sum(x * x for x in v[:193]), sum(x * x for x in v))
+        gain = rhs * (2**54 - 2**45) * ratio - 2 * (Q(2) ** -45 - Q(2) ** -54) * (
+            1 - ratio
         )
-    if cert["status"] == "negative_minorant":
-        check_negative(cert, n)
-        start = record["restriction"]["start"]
-        check(start == cert["index"] + 1 and start < n, "restricted subspace")
-        check_positive(record["restriction"]["certificate"], tag, p, n - start, sprime)
+        lo, hi = interval(previous["rayleigh"])
+        nl, nh = interval(record["refinement"]["previous_witness_rayleigh"])
+        check(
+            0 < nl and max(nl, lo + gain) <= min(nh, hi + gain), "alternative reserve"
+        )
     else:
-        check("restriction" not in record, "unnecessary restriction")
-        check_positive(cert, tag, p, n, sprime if "baseline" in record else reserve)
+        check("first_refinement" not in record, "duplicate refinement")
+        verify_attempt(record, 54)
 
 
 def check_negative(cert, n):

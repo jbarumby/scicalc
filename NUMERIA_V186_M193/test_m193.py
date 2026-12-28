@@ -182,6 +182,20 @@ class Records(unittest.TestCase):
 
                 reject(["RH_certified"], True)
                 reject(["cut"], 194)
+                reject(["parity"], 1 - p)
+                for flag in ("S30_bridge", "full_1050", "L2_certified", "L3_certified"):
+                    reject([flag], True)
+                if tag != "S37":
+                    reject(["refinement", "reserve", "dyadic", 1], -30)
+                    reject(["refinement", "mixed_increment", "dyadic"], ["0", 0])
+                    reject(["refinement", "limit"], 768)
+                    reject(["baseline", "rayleigh", "hi"], ["1", 0])
+                if tag == "post25" and p == 0:
+                    reject(["first_refinement", "restriction", "start"], 2)
+                    reject(
+                        ["first_refinement", "refinement", "reserve", "dyadic", 1], -45
+                    )
+                    reject(["refinement", "previous_witness_rayleigh", "lo"], ["0", 0])
                 reject(["active"], source["active"] + [[25, 5]])
                 reject(["accounting", "ledger", 1, "lo"], 2999)
                 reject(["accounting", "frequencies", "panels", 2, "start"], 171)

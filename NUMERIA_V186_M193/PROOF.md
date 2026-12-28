@@ -221,7 +221,7 @@ projeções intermediárias, com a recorrência da primitiva em base
 ortonormal. Um teste separado compara os cruzados com a recorrência
 racional de S44. Nenhum termo envolve o cruzado com a cabeça exata.
 
-Finalmente reduzimos a reserva para $s'=2^{-54}$. No bloco de cabeça
+No primeiro refinamento reduzimos a reserva para $s'=2^{-54}$. No bloco de cabeça
 debitamos apenas o incremento
 $(\epsilon+\rho)^2(1/s'-1/s)$ e devolvemos $2(s-s')$ nas diagonais
 baixas. Nas bandas altas e no exterior, retemos os pisos mais fracos
@@ -234,3 +234,66 @@ de Gram em todas as coordenadas. Se ainda houver testemunha negativa
 no índice $j$, aplicamos a mesma verificação por resíduo à restrição
 $[j+1,768)$, mantendo o restante da cauda. Esse teste certifica somente
 o subespaço com as coordenadas $0,\ldots,j$ nulas.
+
+## 7. Escolha da reserva após o contato de 25
+
+Na paridade par, em $a=161/100$, o primeiro refinamento com
+$s_1=2^{-54}$ ainda dá uma direção negativa de índice zero.
+O teste de Gram na restrição $[1,768)$ certifica os outros índices
+com a cauda. Em particular esse minorante tem exatamente um
+autovalor negativo, por interlação. Os dois cálculos estão preservados
+em `first_refinement`.
+
+Para o vetor dessa obstrução normalizado em $(x,u)$, ponha
+$h=\|x\|^2$, $1-h=\|u\|^2$, $D=(\epsilon+\rho)^2$.
+Mantendo os pisos nas bandas altas e no exterior, a parte variável
+do custo na reserva $t$ fica
+
+$$
+C(t)=Dh/t+2t(1-h).
+$$
+
+Pois devolvemos $2(s-t)$ no bloco baixo e substituímos $D/s$ por
+$D/t$ na cabeça. Como $0<h<1$, o custo é estritamente convexo e o
+mínimo ocorre em $\sqrt{Dh/(2(1-h))}$. Essa fórmula apenas orienta
+a escolha diádica $s_2=2^{-45}$. Na segunda tentativa partimos da
+matriz original com $s=2^{-30}$ e **substituímos** a primeira
+correção pelo cálculo com $s_2$. O termo das potências inversas
+permanece idêntico. As reservas em bandas altas e no exterior continuam
+válidas porque ambos os valores são menores que $s$.
+
+O ganho sobre a testemunha da primeira tentativa é exatamente
+
+$$
+C(s_1)-C(s_2)
+=Dh(2^{54}-2^{45})-2(1-h)(2^{-45}-2^{-54}).
+$$
+
+O verificador recalcula o ganho como fração a partir do vetor inteiro
+e das cotas diádicas. O produtor mede novamente o quociente por Arb
+em todas as entradas. O teste de sinal da matriz inteira usa a
+fatoração com resíduo da seção 3, independente da melhoria observada
+nessa direção.
+
+## 8. Conclusão e margens do teste matricial
+
+As cotas de $\eta$ abaixo são superiores e arredondadas para fora.
+Em todas as linhas $\eta<\delta_p$ e a reserva explícita é maior
+que $\delta_p$. O primeiro índice físico é sempre zero.
+
+| $a$ | Paridade | Ordem de $N_B$ com a correção aplicável | Reserva explícita | $\eta$ no máximo | $\delta_p$ |
+|---|---|---:|---:|---:|---:|
+| $a_{37}$ | par | 600 | $2^{-30}$ | $4{,}690\cdot 10^{-198}$ | $2^{-376}$ |
+| $a_{37}$ | ímpar | 600 | $2^{-30}$ | $4{,}701\cdot 10^{-198}$ | $2^{-364}$ |
+| $8/5$ | par | 768 | $2^{-54}$ | $2{,}757\cdot 10^{-196}$ | $2^{-416}$ |
+| $8/5$ | ímpar | 768 | $2^{-54}$ | $2{,}764\cdot 10^{-196}$ | $2^{-404}$ |
+| $161/100$ | par | 768 | $2^{-45}$ | $3{,}484\cdot 10^{-196}$ | $2^{-432}$ |
+| $161/100$ | ímpar | 768 | $2^{-54}$ | $3{,}460\cdot 10^{-196}$ | $2^{-420}$ |
+
+Para $0<a\le161/100$, por inclusão e soma ortogonal das paridades,
+a forma física da seção 1 da [auditoria](AUDIT.md), com a lista
+de potências primas determinada pelo suporte de cada intervalo,
+satisfaz $W[f]\ge 2^{-432}\|f\|^2$. Em $a\le8/5$ e em $a\le a_{37}$
+podem-se usar respectivamente os pisos comuns mais fortes $2^{-416}$
+e $2^{-376}$. Essa dedução é local em largura e independe da ponte
+com a matriz histórica S30.
