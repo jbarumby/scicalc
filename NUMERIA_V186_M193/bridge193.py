@@ -195,11 +195,11 @@ def sources(cells, refined, nodes, gram):
 
 
 def kernels(a, points):
-    # Exact plane-wave kernel and direct interval Bessel recurrence, 0..2099.
+    # Exact plane-wave kernel and direct interval Bessel recurrence, 0..2101.
     n = len(points)
     pi = arb.pi()
-    norm = [(-1) ** (k // 2) * (2 * a * (2 * k + 1) / pi).sqrt() for k in range(2100)]
-    samples = [arb_mat(n, 1050), arb_mat(n, 1050)]
+    norm = [(-1) ** (k // 2) * (2 * a * (2 * k + 1) / pi).sqrt() for k in range(2102)]
+    samples = [arb_mat(n, 1051), arb_mat(n, 1051)]
     gram = [arb_mat(n, n), arb_mat(n, n)]
     for i, t in enumerate(points):
         x = arb(t) * a
@@ -208,7 +208,7 @@ def kernels(a, points):
         v = (prev - c) / x
         samples[0][i, 0] = prev * norm[0]
         samples[1][i, 0] = v * norm[1]
-        for k in range(2, 2100):
+        for k in range(2, 2102):
             prev, v = v, (2 * k - 1) * v / x - prev
             samples[k % 2][i, k // 2] = v * norm[k]
         for j in range(i + 1):
@@ -267,9 +267,8 @@ def positive_or_negative(M):
     return True
 
 
-def bracket(B, A):
+def bracket(B, A, bits=56):
     """Tight bounds for min <x,Bx>/<x,Ax> with A positive definite."""
-    bits = 56
     lo, hi = 0, 1 << bits
     need(
         positive_or_negative(A)
@@ -284,6 +283,46 @@ def bracket(B, A):
         else:
             hi = k
     return [[str(lo), -bits], [str(hi), -bits]]
+
+
+def leakage(A, eye):
+    """Squared operator norm of the old projector restricted to Q_N."""
+    lo, hi = map(point, bracket(eye - A, eye, bits=128))
+    need(0 < lo < hi < 1, "strict projection angle")
+    return [dyadic(1 - hi), dyadic(1 - lo)]
+
+
+def pole(p, a, cut, projections, errors, factor):
+    """Bounds for the physical pole outside E_cut plus all 12 moments."""
+    col = columns(projections, cut, cut + 1)
+    for i in range(12):
+        col[i, 0] += arb(0, errors[i].upper())
+    coeff = factor.solve(col)
+    norm2 = sum((x * x for x in coeff.entries()), arb(0))
+    need(0 < norm2 < arb(1) / 2, "moment projection of the first omitted mode")
+    n = 2 * cut + p
+    t = a / 2
+    # Rodrigues, with the even weight integrated exactly at t=0.
+    leading = (
+        (2 * a * (2 * n + 1)).sqrt()
+        * t**n
+        * (2**n * factorial(n))
+        / factorial(2 * n + 1)
+    )
+    ratio = ((2 * n + 5) / arb(2 * n + 1)).sqrt() * t**2 / ((2 * n + 3) * (2 * n + 5))
+    need(0 < ratio < arb((1, -20)), "pole ratio")
+    tail = leading * t.cosh() / (1 - ratio**2).sqrt()
+    low = leading * (1 - norm2).sqrt() - ratio * tail
+    debit = 4 * (2 * a.sinh()).sqrt() * tail
+    need(0 < low < tail and debit < arb((1, -12000)), "nonlocal pole")
+    return dict(
+        cut=cut,
+        first_degree=n,
+        projection2_upper=dyadic(norm2.upper()),
+        residual=[dyadic(low.lower()), dyadic(tail.upper())],
+        operator_error_upper=dyadic(debit.upper()),
+        sign=(-1) ** p,
+    )
 
 
 def physical(p, a, source):
@@ -301,6 +340,8 @@ def physical(p, a, source):
         d["status"] == "positive" and shift == ["1", -(376, 364)[p]],
         "positive physical floor",
     )
+    reserve = point(r["accounting"]["reserve"]["dyadic"])
+    need(reserve == arb((1, -30)) and reserve > point(shift), "tail reserve")
     common = (2 * arb.pi()).log() + arb(fmpq(r["head"]["cap"]["cap"]))
     common += sum(
         (point(r["accounting"][key]["dyadic"]) for key in ("tail_loss", "tail_pole")),
@@ -313,13 +354,24 @@ def physical(p, a, source):
         bound = -b.log() / 2 - common
         need(bound > arb(fmpq(625 if j == 1000 else 674, 1000)), "physical tail")
         tail.append(dict(first=j, floor=dyadic(bound.lower())))
+    b = 5 - arb(fmpq(r["head"]["cap"]["cap"]))
+    loss = 5 + arb.pi().log() - (arb(1) / 4).digamma() + 4 * p * a.sinh()
+    need(b > arb(fmpq(31, 100)) and 0 < loss < 21, "S32 channels")
+    gap = (point(shift) / (21 + point(shift))).lower()
+    need(gap > point(shift) / 22, "Birman-Schwinger gap")
     return dict(
+        physical_S32=dict(
+            B_floor=dyadic(b.lower()),
+            U_squared_upper=dyadic(loss.upper()),
+            birman_schwinger_gap=dyadic(gap),
+        ),
         physical_E1050_floor=shift,
         physical_schur_1050_floor=shift,
         tail=tail,
-        enriched_schur_400_floor=dyadic((point(shift) * arb(fmpq(41, 50))).lower()),
-        enriched_schur_450_floor=dyadic((point(shift) * arb(fmpq(79, 100))).lower()),
-        enriched_last_50_floor=dyadic((point(shift) * arb(fmpq(24, 25))).lower()),
+        physical_schur_193_to_1049_floor=dyadic(reserve),
+        enriched_schur_400_floor=dyadic((reserve * arb(fmpq(41, 50))).lower()),
+        enriched_schur_450_floor=dyadic((reserve * arb(fmpq(79, 100))).lower()),
+        enriched_last_50_floor=dyadic((reserve * arb(fmpq(24, 25))).lower()),
     )
 
 
@@ -363,7 +415,7 @@ def compare_j3600(transpose, p, j3600):
     return count
 
 
-def embedding(cut, approx, projections, norms, errors, L, J, metric, eye):
+def embedding(p, a, cut, approx, projections, norms, errors, L, J, metric, eye):
     """Recompute the raw Q_cut Gram before transporting U600 into E_cut + U_cut."""
     P = columns(projections, 0, cut)
     raw = approx - P * P.transpose()
@@ -392,6 +444,8 @@ def embedding(cut, approx, projections, norms, errors, L, J, metric, eye):
     )
     return dict(
         cut=cut,
+        projection_leakage_squared=leakage(metric, eye),
+        pole=pole(p, a, cut, projections, errors, factor),
         gram_floor=dyadic(floor),
         factor_overlaps=144,
         isometry_entries=144,
@@ -399,7 +453,7 @@ def embedding(cut, approx, projections, norms, errors, L, J, metric, eye):
     )
 
 
-def sector(p, sample, raw, coeff, errors, gram, prior, historic, j3600):
+def sector(p, a, sample, raw, coeff, errors, gram, prior, historic, j3600):
     projections = coeff * sample
     approx = coeff * raw * coeff.transpose()
     base = columns(projections, 0, 600)
@@ -419,7 +473,8 @@ def sector(p, sample, raw, coeff, errors, gram, prior, historic, j3600):
             err = errors[i] * norms[j] + errors[j] * norms[i] + errors[i] * errors[j]
             residual[i, j] += arb(0, err.upper())
             lo, hi = map(point, old["gram_intervals"][i][j])
-            need(residual[i, j].overlaps(lo.union(hi)), "V97 Gram")
+            x = residual[i, j]
+            need(lo <= hi and lo <= x.upper() and x.lower() <= hi, "V97 Gram")
         for j in range(450):
             enlarged[i, j] += arb(0, errors[i].upper())
     L = cholesky(residual)
@@ -436,10 +491,9 @@ def sector(p, sample, raw, coeff, errors, gram, prior, historic, j3600):
     )
     for j, row in enumerate(prior[p]["J_intervals_lattice"]):
         for i, (l, h) in enumerate(row):
-            need(
-                J[i, j].overlaps(arb((int(l), -768)).union(arb((int(h), -768)))),
-                "V127 geometry",
-            )
+            lo, hi = arb((int(l), -768)), arb((int(h), -768))
+            x = J[i, j]
+            need(lo <= hi and lo <= x.upper() and x.lower() <= hi, "V127 geometry")
     eye = arb_mat([[int(i == j) for j in range(12)] for i in range(12)])
     j0 = columns(J, 0, 400)
     plus = columns(J, 400, 450)
@@ -477,8 +531,9 @@ def sector(p, sample, raw, coeff, errors, gram, prior, historic, j3600):
         overlap_V127=600,
         overlap_J3600=compare_j3600(J, p, j3600),
         coordinates=5400,
+        pole_600=pole(p, a, 600, projections, errors, L),
         embeddings=[
-            embedding(cut, approx, projections, norms, errors, L, j, metric, eye)
+            embedding(p, a, cut, approx, projections, norms, errors, L, j, metric, eye)
             for cut, j, metric in ((1000, j0, old_metric), (1050, J, current))
         ],
         J1050_grid_bits=320,
@@ -499,7 +554,7 @@ def audit(j3600=None):
         a, points, coeff, errors = sources(cells, refined, nodes, gram)
         samples, k = kernels(a, points)
         result = [
-            sector(p, samples[p], k[p], coeff, errors, gram, prior, historic, j3600)
+            sector(p, a, samples[p], k[p], coeff, errors, gram, prior, historic, j3600)
             for p in range(2)
         ]
         for p in (0, 1):

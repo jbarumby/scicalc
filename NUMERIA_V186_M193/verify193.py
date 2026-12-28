@@ -142,15 +142,51 @@ def verify_evidence(obj):
             and all(val(x) > 0 for x in r["pivots"].values()),
             "Gram pivots",
         )
-        for name, floor in (
-            ("metric_1000", Q(41, 50)),
-            ("metric_1050", Q(79, 100)),
-            ("addition", Q(24, 25)),
+        reserve = val(r["physical_schur_193_to_1049_floor"])
+        check(reserve == Q(2) ** -30, "anisotropic tail floor")
+        for name, floor, field in (
+            ("metric_1000", Q(41, 50), "enriched_schur_400_floor"),
+            ("metric_1050", Q(79, 100), "enriched_schur_450_floor"),
+            ("addition", Q(24, 25), "enriched_last_50_floor"),
         ):
+            check(
+                reserve * floor * (1 - Q(2) ** -1350)
+                <= val(r[field])
+                <= reserve * floor,
+                "enriched floor",
+            )
             l, h = map(val, r["minimum_eigenvalue"][name])
             check(floor <= l < h <= 1 and h - l == Q(2) ** -56, "spectral enclosure")
         check([x["cut"] for x in r["embeddings"]] == [1000, 1050], "basis cut")
+        channels = r["physical_S32"]
+        check(
+            Q(31, 100) < val(channels["B_floor"]) <= 5 - Q(spatial["recipe"]["cap"])
+            and 0 < val(channels["U_squared_upper"]) < 21
+            and delta / 22
+            < val(channels["birman_schwinger_gap"])
+            <= delta / (21 + delta),
+            "S32 channels",
+        )
+        for cut, pole in zip(
+            (600, 1000, 1050),
+            [r["pole_600"]] + [e["pole"] for e in r["embeddings"]],
+            strict=True,
+        ):
+            lo, hi = map(val, pole["residual"])
+            check(
+                pole["cut"] == cut
+                and pole["first_degree"] == 2 * cut + p
+                and pole["sign"] == (-1) ** p
+                and 0 < val(pole["projection2_upper"]) < Q(1, 2)
+                and 0 < lo < hi < val(pole["operator_error_upper"]) < Q(2) ** -12000,
+                "pole localization",
+            )
         for e in r["embeddings"]:
+            lo, hi = map(val, e["projection_leakage_squared"])
+            check(
+                Q(9999999, 10000000) < lo < hi < 1 and hi - lo == Q(2) ** -128,
+                "projection leakage",
+            )
             check(
                 e["isometry_entries"] == e["factor_overlaps"] == 144
                 and val(e["gram_floor"]) > 0
@@ -366,11 +402,15 @@ def summarize(root):
     verify_evidence(audit)
     entries = []
     for tag, width in WIDTHS.items():
+        cap = None
         for p in (0, 1):
             name = f"{tag}-{p}.json"
             raw = (root / name).read_bytes()
             rec = load(raw)
             verify_sector(rec, tag, p)
+            if p == 0:
+                cap = rec["head"]["cap"]
+            check(rec["head"]["cap"] == cap, "common spatial cap")
             if tag == "S37":
                 check(
                     rec["head"]["cap"] == audit["spatial"]["recipe"], "spatial identity"

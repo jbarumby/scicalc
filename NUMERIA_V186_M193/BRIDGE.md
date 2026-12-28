@@ -72,6 +72,19 @@ $$
 
 Esta é uma desigualdade em **todas** as direções da cabeça. Em
 particular $C_N^*T_N^{-1}C_N\preceq H_N-\delta_p I$.
+Há uma consequência mais forte. Pela seção 7 da auditoria,
+com $s=2^{-30}$,
+
+$$
+W \succeq \delta_p E_{193}E_{193}^* + s Q_{193}.
+$$
+
+Assim o Schur físico de ordem 1050 domina
+$\operatorname{diag}(\delta_p I_{193},s I_{857})$. O mínimo nas
+primeiras 1000 coordenadas deixa piso $s$ nas 50 finais. Essa
+estimativa usa a ortogonalidade exata das projeções e vale mesmo
+se as coordenadas eliminadas forem escolhidas depois das restantes.
+
 A conclusão não requer que se materializem cinco centenas de milhares
 de entradas da matriz de cabeça. Minimizar em mais um subconjunto
 ortogonal das coordenadas mantém o piso nas outras. Assim se podem
@@ -150,7 +163,7 @@ com valor $a$ na primeira fração em $t=u$. Os coeficientes de
 Legendre, $n=2i+p$, são
 $(-1)^i\sqrt{2a(2n+1)/\pi}\, j_n(at)$, onde $j_n$ é a função
 de Bessel esférica. A avaliação independente usa diretamente as
-recorrências nas bolas de Arb a 1408 bits para os graus 0 a 2099.
+recorrências nas bolas de Arb a 1408 bits para os graus 0 a 2101.
 O cálculo recusa qualquer coluna de contato com raio acima de
 $2^{-400}$.
 
@@ -271,18 +284,21 @@ Para qualquer mudança de coordenadas invertível $R$ de ordem 612,
 ponha $S_N=[A_0R,V_N]$. Temos a desigualdade física
 
 $$
-S_N^* W S_N\succeq\delta_p
-\operatorname{diag}(R^*R,G_N).
+S_N^* W S_N\succeq
+\operatorname{diag}(\delta_p R^*R,sG_N).
 $$
 
-Ela vale inclusive após minimizar livremente no complemento
-ortogonal da imagem de $S_N$. Esse complemento está contido em
+Com efeito, $V_N$ tem imagem em $Q_{600}\subset Q_{193}$ e é
+ortogonal tanto a $A_0R$ quanto ao complemento da imagem de $S_N$.
+A contribuição em $s Q_{193}$ de $V_N$ é aditiva, ainda que os
+demais vetores tenham componentes na cauda. A desigualdade vale
+inclusive após minimizar livremente nesse complemento. Esse complemento está contido em
 $Q_N$ e seu operador tem piso pelo menos $d_N$ da seção 1.
 Minimizar também nas 612 coordenadas da esquerda deixa piso
-$\delta_p G_N$. Isto fornece pisos euclidianos de
-$(41/50)\delta_p$ para 400 coordenadas e $(79/100)\delta_p$
+$sG_N$. Isto fornece pisos euclidianos de
+$s(41/50)$ para 400 coordenadas e $s(79/100)$
 para 450 coordenadas. Minimizar nas primeiras 400 das 450
-deixa piso $(24/25)\delta_p$ nas 50 finais, pelo Schur métrico.
+deixa piso $s(24/25)$ nas 50 finais, pelo Schur métrico.
 Nenhuma estimativa da condição numérica de $R$ é necessária.
 A inclusão da cabeça puramente polinomial é explícita. Dadas
 coordenadas $(x,z)$ de $[E_{600},F_N]$, use
@@ -316,3 +332,112 @@ com o mesmo operador, os termos de polo e borda, as quadraturas e
 os débitos das bandas e omissões. Os recibos originais S30 são
 autenticados como documentação do cálculo condicional. Nenhum
 débito da S30 é adicionado à forma S37.
+
+## 5. Separação quantitativa entre as duas projeções
+
+Escreva $P_{\rm loc}=A_0A_0^*$. Para $N=1000,1050$,
+
+$$
+\|P_{\rm loc}Q_N\|^2
+=\|U^*Q_N U\|
+=\lambda_{\max}(A_N)
+=1-\lambda_{\min}(I-A_N).
+$$
+
+De fato $Q_NE_{600}=0$ e $U^*Q_NU=I-J_N^*J_N$.
+Aplicamos ao último mínimo a mesma bisseção por congruência,
+agora com largura $2^{-128}$. O campo
+`projection_leakage_squared` contém o intervalo resultante.
+Em ambas as paridades e nos dois cortes a norma ao quadrado é
+maior que $0{,}9999999$. Para 1050 ela pertence a
+$(0{,}9999999091,0{,}9999999092)$ no par e
+$(0{,}9999999127,0{,}9999999128)$ no ímpar.
+Logo $Q_{1050}$ não toma valores no complemento de $P_{\rm loc}$.
+Apenas restringir o teto localizado de $49/25$ ao complemento
+polinomial seria inválido. A [auditoria S37](../NUMERIA_V186S37/replay/AUDIT_REPLAY_FULL/AUDIT_CHAIN.md)
+registra também um contraexemplo com a reserva histórica $1/16$.
+Nenhum desses tetos foi usado na diagonal física acima.
+
+## 6. O polo físico não está exatamente localizado
+
+Seja $\Pi_N$ a projeção em $E_N+\operatorname{ran}U$ para
+$N=600,1000,1050$. Ponha $v=\operatorname{proj}_{H_p}e^{x/2}$,
+$n=2N+p$ e $t=a/2$. Para índices $m$ da paridade, a fórmula de
+Rodrigues e $m$ integrações por partes dão
+
+$$
+\beta_m=\langle e_m,v\rangle
+=\sqrt{a(2m+1)/2}\frac{t^m}{2^m m!}
+\int_{-1}^1(1-u^2)^m\cosh(tu)\,du .
+$$
+
+Os zeros de ordem $m$ em ambos os extremos anulam as bordas.
+Integrando a potência sem o cosseno hiperbólico obtemos
+
+$$
+L_m \le \beta_m\le L_m\cosh t,\qquad
+L_m=\sqrt{2a(2m+1)}\, t^m\,\frac{2^m m!}{(2m+1)!}.
+$$
+
+O quociente $L_{m+2}/L_m$ decresce com $m$ e a partir de $n$
+é no máximo $r=\sqrt{(2n+5)/(2n+1)}\,t^2/((2n+3)(2n+5))$.
+Ponha $T=L_n\cosh t/\sqrt{1-r^2}$. Temos $\|Q_N v\|\le T$
+e $\|Q_{N+1}v\|\le rT$. Recalculamos por mais uma coluna de Bessel
+a fração $h=\|U_N^*e_n\|^2=\|L_N^{-1}X^*e_n\|^2$,
+com $U_{600}=U$ e $L_{600}=L$. O mesmo erro de interpolação
+da seção 2 se aplica. Como $\|(I-\Pi_N)e_n\|^2=1-h$,
+a desigualdade triangular dá nas seis verificações
+
+$$
+0<L_n\sqrt{1-h}-rT\ \le\ \|(I-\Pi_N)v\|\ \le\ T.
+$$
+
+A compressão do polo $D=2(-1)^p vv^*$ ao complemento tem, portanto,
+um autovalor não nulo de sinal $(-1)^p$. Por outro lado,
+
+$$
+\|D-\Pi_N D\Pi_N\|\le 4\|v\|T
+\le 4\sqrt{2\sinh a}\,T<2^{-12000}.
+$$
+
+Basta escrever a diferença de produtos exteriores em dois termos,
+cada um contendo um fator $(I-\Pi_N)v$. Em particular a **forma
+física com o polo projetado** ainda tem piso $\delta_p-2^{-12000}$
+para cada uma dessas projeções. Esta é uma estimativa alternativa
+em norma física. Após congruência pela síntese $S$ o erro é limitado
+em forma por $2^{-12000}S^*S$. Não se subtrai essa estimativa da
+prova original, que já trata o polo. Para aplicá-la à S30 seria
+necessário identificar a representação e as cargas históricas usadas
+para esse termo.
+
+## 7. Critério de Birman–Schwinger para os canais físicos S32
+
+Há também uma consequência para o operador explicitamente definido
+na [cadeia S37, seção 2](../NUMERIA_V186S37/replay/AUDIT_REPLAY_FULL/AUDIT_CHAIN.md).
+Seja $B$ a forma com multiplicador $\max(\alpha,5)$, as mesmas
+translações e apenas o polo positivo no par. Seja $Y$ a aplicação
+nos canais $\sqrt{(5-\alpha)_+}K_p$ e, só no ímpar,
+$\sqrt{2}\langle v,\cdot\rangle$. Então $W=B-Y^*Y$.
+Pelo teto espacial $B\succeq(5-c_0)I\succ(31/100)I$.
+Na série da digama em $x=1/4$, cada termo de
+$\Re\psi(x+iy)-\psi(x)$ é
+$y^2/((k+x)((k+x)^2+y^2))\ge0$ para $k\ge0$.
+Por Plancherel e $\|v\|^2\le2\sinh a$ segue
+
+$$
+\|Y\|^2\le 5+\log\pi-\psi(1/4)+4p\sinh a<21.
+$$
+
+Para todo $f$ no domínio de forma,
+$B[f]\ge\delta_p\|f\|^2+\|Yf\|^2
+\ge (1+\delta_p/21)\|Yf\|^2$.
+Como $B^{-1/2}$ leva o espaço ao domínio de forma,
+
+$$
+\|YB^{-1}Y^*\|=\|YB^{-1/2}\|^2
+\le 1-\frac{\delta_p}{21+\delta_p}<1-\delta_p/22 .
+$$
+
+O campo `physical_S32` registra limites dirigidos, incluindo um
+piso para a diferença até 1. A dedução usa a prova física já feita.
+Não identifica os canais históricos S27B/S28 nem a matriz K400.

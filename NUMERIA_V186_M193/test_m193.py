@@ -202,9 +202,24 @@ class Records(unittest.TestCase):
             ("J_plus_rank", 11),
             ("overlap_J3600", 5399),
             ("physical_schur_1050_floor", ["1", 0]),
+            ("physical_schur_193_to_1049_floor", ["1", -29]),
+            ("enriched_last_50_floor", ["1", -30]),
         ]:
             r = deepcopy(rec)
             r["geometry"]["sectors"][0][key] = bad
+            with self.assertRaises(ValueError):
+                verify_evidence(r)
+        for path, bad in [
+            (["embeddings", 1, "projection_leakage_squared", 1], ["1", 0]),
+            (["pole_600", "sign"], -1),
+            (["embeddings", 0, "pole", "residual", 0], ["0", 0]),
+            (["physical_S32", "birman_schwinger_gap"], ["1", -376]),
+        ]:
+            r = deepcopy(rec)
+            x = r["geometry"]["sectors"][0]
+            for key in path[:-1]:
+                x = x[key]
+            x[path[-1]] = bad
             with self.assertRaises(ValueError):
                 verify_evidence(r)
         with self.assertRaises(ValueError):

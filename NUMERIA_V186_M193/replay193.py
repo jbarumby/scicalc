@@ -89,6 +89,7 @@ def main():
         )
         for options in ([], ["-O"]):
             run(*options, HERE / "test_m193.py")
+            run(*options, HERE / "test_contacts193.py")
         if args.tests_only:
             return
         for tag in WIDTHS:
