@@ -234,9 +234,40 @@ jobs:
       - run: python -m pip install python-flint==0.9.0
       - name: Recompute the full physical form and certify the Gram residual
         working-directory: NUMERIA_V186_M194
-        run: python replay194.py --sector ${{ matrix.sector }} --output ../m194-results
+        run: |
+          sha256sum -c SHA256SUMS
+          python replay194.py --sector ${{ matrix.sector }} --output ../m194-results --compare
       - uses: actions/upload-artifact@v6
         with:
           name: numeria-m194-sector-${{ matrix.sector }}
           path: m194-results/${{ matrix.sector }}.json
+          if-no-files-found: error
+
+  m194-audit:
+    name: M194 arithmetic and analytic audit
+    needs: [m194, m193-audit]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install python-flint==0.9.0
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: numeria-m194-sector-*
+          path: m194-results
+          merge-multiple: true
+      - name: Rebuild the strip and moment bounds and compare all M194 records
+        working-directory: NUMERIA_V186_M194
+        run: |
+          sha256sum -c SHA256SUMS
+          python -O verify194.py
+          python replay194.py --summarize --output ../m194-results --compare
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: numeria-m194-results
+          path: m194-results/
           if-no-files-found: error

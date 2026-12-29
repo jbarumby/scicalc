@@ -2185,6 +2185,39 @@
       ]
     }
   },
+  "semigroup": {
+    "b_low_upper": [
+      "64560954306781143820384409937",
+      -96
+    ],
+    "c2_upper": [
+      "44323540266548242104598507349",
+      -93
+    ],
+    "checked": 53,
+    "first_S": 432,
+    "floor_loss_bits": 1,
+    "full_width_extra_bits": 102,
+    "half_width_extra_bits": 103,
+    "kernel_upper": [
+      "31248639331287522135979290423",
+      -90
+    ],
+    "last_S": 484,
+    "mass_upper": [
+      "26410182756955539321688905559",
+      -89
+    ],
+    "projection_squared_upper": [
+      "37375739059669133196412998603",
+      -10
+    ],
+    "strip_floor_lower": [
+      "48146674959793349319317290063",
+      -87
+    ],
+    "uniform_hypothesis_proved": false
+  },
   "stage": "M194",
   "threshold": {
     "display": "[1.647918433002165 +/- 4.63e-16]",

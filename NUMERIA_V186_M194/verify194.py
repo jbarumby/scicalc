@@ -14,6 +14,8 @@ CASES = {
     "162": (Q(81, 50), 224, 864, 1024, 144, 2816, 275, (448, 436)),
     "165": (Q(33, 20), 256, 1088, 1088, 160, 3136, 309, (484, 472)),
 }
+TRIALS = {"lift": (1088, 320, 4096), "wide": (1536, 384, 5120)}
+PROFILES = (*CASES, *TRIALS)
 PRIMES = [
     [2, 2],
     [3, 3],
@@ -211,6 +213,21 @@ def verify_analysis(d):
             and down(x["new_strip_floor"]) > 1,
             "step exponents",
         )
+    heat = d["semigroup"]
+    check(
+        (heat["first_S"], heat["last_S"], heat["checked"]) == (432, 484, 53)
+        and heat["uniform_hypothesis_proved"] is False
+        and heat["full_width_extra_bits"] == 102
+        and heat["half_width_extra_bits"] == 103
+        and heat["floor_loss_bits"] == 1
+        and 0 < value(heat["mass_upper"]) < 45
+        and 0 < value(heat["projection_squared_upper"]) < 2**86
+        and 0 < value(heat["kernel_upper"]) < 27
+        and 0 < value(heat["c2_upper"]) < 5
+        and 0 < value(heat["b_low_upper"]) < 1
+        and value(heat["strip_floor_lower"]) > 298,
+        "semigroup step",
+    )
     z = d["finite_deficit"]
     check(z["finite_only"] is True and z["length"] == "161/100", "finite scope")
     counts = [
@@ -310,9 +327,11 @@ def positive(c, size, delta):
     check(j == size, "Gram coverage")
 
 
-def verify_sector(r, tag, p):
+def verify_sector(r, profile, p):
     common(r)
+    tag = "165" if profile in TRIALS else profile
     a, h, n, u, k, bits, end, exps = CASES[tag]
+    u, k, projection = TRIALS.get(profile, (u, k, 4096))
     check(r["tag"] == tag and r["parity"] == p and p in (0, 1), "case")
     head = r["head"]
     terms = PRIMES if tag == "165" else PRIMES[:-1]
@@ -351,7 +370,7 @@ def verify_sector(r, tag, p):
     )
     check(
         r["bands"] == [n, 3000, 6000]
-        and r["bits"] == [bits, 4096, 1536, 768, 2560, 1536]
+        and r["bits"] == [bits, projection, 1536, 768, 2560, 1536]
         and (r["translations"], r["log_columns"], r["reference_panel_end"])
         == (u, k, end)
         and (r["young"], r["order"], r["order_binet"], r["angular_rank"])
@@ -435,29 +454,111 @@ def verify_sector(r, tag, p):
         positive(r["restriction"]["certificate"], n - i - 1, delta)
 
 
+def verify_loss(d, root):
+    check(
+        d["isolated_log_only"] is True
+        and d["coupled_gain_certified"] is False
+        and (d["bits"], d["width"], d["cut"], d["stop"]) == (384, "33/20", 256, 1088)
+        and len(d["sectors"]) == 2,
+        "loss scope",
+    )
+    for p, row in enumerate(d["sectors"]):
+        raw = (root / f"165-{p}.json").read_bytes()
+        old = read(raw)["certificate"]
+        check(
+            sha256(raw).hexdigest() == row["source_sha256"]
+            and row["parity"] == p
+            and row["index"] == old["index"] == (16, 18)[p],
+            "witness provenance",
+        )
+        lo, hi = interval(row["original_minorant"])
+        a, b = interval(old["rayleigh"])
+        check(lo <= a <= b <= hi < 0, "witness sign")
+        m = row["metric"]
+        check(
+            m["size"] == 384
+            and 0 <= up(m["gram_error"]) < down(m["floor"]) == Q(2) ** -176
+            and re.fullmatch("[a-f0-9]{64}", m["factor_digest"]),
+            "log metric",
+        )
+        l, h = interval(row["log_energy"])
+        tests = row["tests"]
+        check([t["k"] for t in tests] == [160, 320, 384], "trial sizes")
+        first, last = interval(tests[0]["isolated_loss"])
+        prev = l
+        for t in tests:
+            k = t["k"]
+            r, s = interval(t["isolated_loss"])
+            g, j = interval(t["gain_over_160"])
+            x, y = interval(t["projected"])
+            check(
+                0 < r <= s < prev
+                and (s - r) * 2**95 < r
+                and 0 < x <= y
+                and max(x + r, l) <= min(y + s, h)
+                and 0 <= up(t["residual_debit"]) < r
+                and max(first - s, g) <= min(last - r, j)
+                and (g == j == 0 if k == 160 else g > 0),
+                "loss and gain",
+            )
+            prev = r
+            comp = t["compressed"]
+            v = list(map(int, old["vector"]))
+            shift = max(abs(i).bit_length() for i in v[256 + k :])
+            scale = sum(i * i for i in v) * Q(2) ** (-2 * shift)
+            u, w = interval(comp["schur"])
+            check(
+                (comp["first"], comp["stop"], comp["denominator_bits"])
+                == (256 + k, 1088, shift)
+                and 0 < u <= w < interval(comp["diagonal"])[0]
+                and max(u, r * scale) <= min(w, s * scale)
+                and 0 <= up(comp["residual_debit"]) < u
+                and interval(comp["isolated_loss"]) == (0, 0),
+                "one-column Schur",
+            )
+        check(
+            0 < down(row["physical_polynomial_lower"]) <= lo + first,
+            "witness polynomial",
+        )
+
+
 def summarize(root):
     raw = (root / "analysis.json").read_bytes()
     ev = read(raw)
     verify_analysis(ev)
+    loss = (root / "logloss.json").read_bytes()
+    verify_loss(read(loss), root)
     entries = []
-    largest = Q(161, 100)
-    for tag, (width, *_) in CASES.items():
-        cap = None
+    controls, validated, steps = {}, {}, []
+    for profile in PROFILES:
+        tag = "165" if profile in TRIALS else profile
+        width = CASES[tag][0]
         for p in (0, 1):
-            name = f"{tag}-{p}.json"
+            name = f"{profile}-{p}.json"
             data = (root / name).read_bytes()
             r = read(data)
-            verify_sector(r, tag, p)
-            if p == 0:
-                cap = r["head"]["cap"]
-            check(cap == r["head"]["cap"], "common spatial cap")
+            verify_sector(r, profile, p)
+            cap = r["head"]["cap"]
+            check(controls.setdefault(tag, cap) == cap, "common spatial cap")
+            fixed = [r[k] for k in ("head", "active", "boundary", "refinement")]
+            fixed.extend(
+                r["accounting"][k]
+                for k in ("eps", "rho", "tail_loss", "error", "ledger")
+            )
+            check(
+                controls.setdefault((tag, p), fixed) == fixed, "physical inputs moved"
+            )
             c = r["certificate"]
+            if c["status"] == "positive":
+                validated.setdefault(width, {}).setdefault(p, name)
             entries.append(
                 dict(
                     file=name,
                     parity=p,
                     width=str(width),
                     sha256=sha256(data).hexdigest(),
+                    log_columns=r["log_columns"],
+                    translations=r["translations"],
                     status=c["status"],
                     physical_floor=c.get("physical_floor"),
                     gram_error=c.get("gram_error"),
@@ -465,14 +566,49 @@ def summarize(root):
                     certified_tail_start=r.get("restriction", {}).get("start", 0),
                 )
             )
-        if all(e["status"] == "positive" for e in entries[-2:]):
-            largest = width
+    largest = Q(161, 100)
+    heat = ev["semigroup"]
+    for width, *_, exps in CASES.values():
+        proofs = validated.get(width, {})
+        if set(proofs) != {0, 1}:
+            continue
+        largest = max(largest, width)
+        S = max(exps)
+        check(
+            heat["first_S"] <= S <= heat["last_S"]
+            and Q(161, 100) <= width <= Q(33, 20),
+            "local step range",
+        )
+        steps.append(
+            dict(
+                from_half_width=str(width),
+                parity_files=[proofs[0], proofs[1]],
+                input_floor_bits=S,
+                half_width_increment_bits=S + heat["half_width_extra_bits"],
+                output_floor_bits=S + heat["floor_loss_bits"],
+            )
+        )
     return dict(
         stage="M194",
         base_commit=BASE,
-        largest_bilateral_half_width=str(largest),
+        largest_matrix_half_width=str(largest),
+        through_half_width=str(
+            max(
+                [
+                    largest,
+                    *(
+                        Q(x["from_half_width"])
+                        + Q(2) ** -x["half_width_increment_bits"]
+                        for x in steps
+                    ),
+                ]
+            )
+        ),
+        adjacent_extensions=steps,
         sectors=entries,
         analysis_sha256=sha256(raw).hexdigest(),
+        witness_analysis_sha256=sha256(loss).hexdigest(),
+        original_witness_polynomials_positive=True,
         rectangles_restricted_only=True,
         arbitrary_windows_certified=False,
         **dict.fromkeys(FLAGS, False),

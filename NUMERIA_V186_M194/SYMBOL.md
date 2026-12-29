@@ -336,9 +336,10 @@ Escolhendo $h=2^{-2S-182}$, obtemos $b_{\rm low}\le1$ e
 $d(h)\ge1046\log 2-7>700$. Por (1) o piso da nova janela é
 pelo menos $2^{-S-1}$. Para $S=432$, a base é a
 [M193](../NUMERIA_V186_M193/PROOF.md) em largura $3{,}22$ e o
-acréscimo na **semilargura** é $2^{-1047}$. Para um eventual
-piso comum $2^{-484}$ no intervalo de larguras acima, o acréscimo
-na semilargura seria $2^{-1151}$. A soma dos passos dessa receita
+acréscimo na **semilargura** é $2^{-1047}$. Para o
+piso comum $2^{-484}$ em $1{,}65$, o acréscimo na semilargura por
+este argumento é $2^{-1151}$. A [prova por semigrupo](SEMIGROUP.md)
+melhora o acréscimo para $2^{-587}$ sob a mesma premissa. A soma dos passos dessa receita
 com $S$ aumentado de uma unidade por etapa é finita. Por isso
 examinamos outra condição a seguir.
 

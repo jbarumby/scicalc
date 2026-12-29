@@ -45,7 +45,7 @@ class Records(unittest.TestCase):
                 verify.read(raw)
 
     def test_sectors(self):
-        for tag in geo.WIDTHS:
+        for tag in verify.PROFILES:
             for parity in (0, 1):
                 with self.subTest(tag=tag, parity=parity):
                     self.check_sector(tag, parity)
@@ -67,6 +67,9 @@ class Records(unittest.TestCase):
             reject((flag,), True)
         reject(("parity",), 1 - p)
         reject(("cut",), source["cut"] + 1)
+        reject(("log_columns",), source["log_columns"] - 1)
+        reject(("translations",), source["translations"] + 1)
+        reject(("bits", 1), source["bits"][1] + 1)
         terms = source["active"]
         reject(("active",), terms[:-1])
         reject(("active",), terms + [[27, 3]])
@@ -106,6 +109,45 @@ class Records(unittest.TestCase):
         reject((*path, "blocks", 1, "start"), 23)
         reject((*path, "blocks", 0, "count"), 0)
 
+    def test_witness_scope(self):
+        src = verify.read((verify.HERE / "logloss.json").read_bytes())
+
+        def check(data):
+            verify.verify_loss(data, verify.HERE)
+
+        check(src)
+        self.reject(src, check, ("coupled_gain_certified",), True)
+        self.reject(src, check, ("isolated_log_only",), False)
+        for parity in (0, 1):
+
+            def reject(path, value):
+                self.reject(src, check, ("sectors", parity, *path), value)
+
+            reject(("source_sha256",), "0" * 64)
+            reject(("physical_polynomial_lower", "dyadic"), ["0", 0])
+            reject(("tests", 1, "k"), 160)
+            reject(("tests", 0, "compressed", "denominator_bits"), 1)
+            reject(("tests", 2, "compressed", "schur", "lo"), ["-1", 0])
+            reject(("metric", "floor", "dyadic"), ["1", -175])
+
+    def test_full_window_dependencies(self):
+        from unittest.mock import patch
+
+        complete = verify.summarize(verify.HERE)
+        self.assertEqual(complete["largest_matrix_half_width"], "33/20")
+        self.assertEqual(Q(complete["through_half_width"]), Q(33, 20) + Q(2) ** -587)
+        self.assertEqual(
+            complete["adjacent_extensions"][-1]["parity_files"],
+            ["wide-0.json", "wide-1.json"],
+        )
+        self.assertTrue(all(complete[f] is False for f in verify.FLAGS))
+        # Negative witnesses and their certified restrictions alone cannot
+        # trigger an adjacent extension of the full window.
+        with patch.object(verify, "PROFILES", ("162", "165", "lift")):
+            partial = verify.summarize(verify.HERE)
+            self.assertEqual(partial["largest_matrix_half_width"], "81/50")
+            self.assertEqual(Q(partial["through_half_width"]), Q(81, 50) + Q(2) ** -551)
+
     def test_analysis(self):
         source = verify.read((verify.HERE / "analysis.json").read_bytes())
         verify.verify_analysis(source)
@@ -119,6 +161,10 @@ class Records(unittest.TestCase):
         reject(("rectangles", "global_growth_proved"), True)
         reject(("rectangles", "continuous", "panels"), 20597)
         reject(("finite_deficit", "finite_only"), False)
+        reject(("semigroup", "half_width_extra_bits"), 102)
+        reject(("semigroup", "uniform_hypothesis_proved"), True)
+        reject(("semigroup", "b_low_upper"), ["1", 0])
+        reject(("semigroup", "checked"), 52)
         reject(("adjacent_strip", "uniform_hypothesis_proved"), True)
         reject(("adjacent_strip", "implications", 1, "output_floor_bits"), 448)
         reject(("moments", "cases", 2, "s44_contour_valid"), True)
@@ -167,6 +213,7 @@ class Models(unittest.TestCase):
                 geo.m.LIFT,
                 geo.m.digamma,
                 geo.b.HEAD_BITS,
+                geo.b.PROJECTION_BITS,
                 geo.b.ENDS,
                 geo.certify.directional,
                 geo.head.ACTIVE_TERMS,
@@ -183,6 +230,15 @@ class Models(unittest.TestCase):
                     self.assertEqual(geo.b.ENDS[-1], verify.CASES[tag][6])
                     self.assertEqual((27, 3) in spatial.ACTIVE_TERMS, tag == "165")
                     raise RuntimeError("aborted")
+            self.assertEqual(state(), initial)
+
+        for variant, trial in verify.TRIALS.items():
+            with self.assertRaises(ArithmeticError):
+                with geo.setup("162", variant):
+                    pass
+            with geo.setup("165", variant):
+                self.assertEqual((geo.m.R, geo.m.LIFT, geo.b.PROJECTION_BITS), trial)
+                self.assertEqual(geo.b.STOP, geo.m.J + geo.m.R)
             self.assertEqual(state(), initial)
 
     def test_powers_and_spatial_sweep(self):

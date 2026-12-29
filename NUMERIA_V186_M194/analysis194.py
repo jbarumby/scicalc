@@ -9,7 +9,7 @@ from binetaudit import check_moment
 from geometry194 import WIDTHS, active
 from compute194 import BASE, FLAGS, write
 import strip194, taylor194
-import deficit194
+import deficit194, semigroup194
 
 
 def contact(width, q, r):
@@ -118,6 +118,7 @@ def audit():
         rectangles=strip194.audit(),
         finite_deficit=deficit194.audit(),
         adjacent_strip=strip_bounds(),
+        semigroup=semigroup194.check(),
         moments=taylor194.audit(),
         arbitrary_windows_certified=False,
         **dict.fromkeys(FLAGS, False)
