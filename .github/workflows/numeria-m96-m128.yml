@@ -217,3 +217,26 @@ jobs:
           name: numeria-m193-results
           path: m193-results/
           if-no-files-found: error
+
+  m194:
+    name: M194 contact at 27 (${{ matrix.sector }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        sector: [165-0, 165-1, 162-0, 162-1]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install python-flint==0.9.0
+      - name: Recompute the full physical form and certify the Gram residual
+        working-directory: NUMERIA_V186_M194
+        run: python replay194.py --sector ${{ matrix.sector }} --output ../m194-results
+      - uses: actions/upload-artifact@v6
+        with:
+          name: numeria-m194-sector-${{ matrix.sector }}
+          path: m194-results/${{ matrix.sector }}.json
+          if-no-files-found: error
