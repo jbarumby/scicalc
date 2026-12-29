@@ -271,3 +271,26 @@ jobs:
           name: numeria-m194-results
           path: m194-results/
           if-no-files-found: error
+
+  m195:
+    name: M195 contact at 29 (${{ matrix.sector }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        sector: [169-0, 169-1, 168-0, 168-1]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install python-flint==0.9.0
+      - name: Compute the coupled lower bound and the scalar Schur interval
+        working-directory: NUMERIA_V186_M195
+        run: python replay195.py --sector ${{ matrix.sector }} --output ../m195-results
+      - uses: actions/upload-artifact@v6
+        with:
+          name: numeria-m195-sector-${{ matrix.sector }}
+          path: m195-results/${{ matrix.sector }}.json
+          if-no-files-found: error
