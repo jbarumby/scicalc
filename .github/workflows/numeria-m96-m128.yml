@@ -279,7 +279,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        sector: [169-0, 169-1, 168-0, 168-1]
+        sector: [expanded-0, expanded-1, 169-0, 169-1, 168-0, 168-1]
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6

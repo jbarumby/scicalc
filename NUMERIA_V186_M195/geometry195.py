@@ -14,11 +14,12 @@ SPLIT = {"168": 1344, "169": 1472}
 H = 256
 # The old evanescence panel 309 is invalid. It is used only in a comparator.
 END = {"168": 304, "169": 302}
-PROFILES = {"base": (1536, 384, 5120)}
+PROFILES = {"base": (1536, 384, 5120), "expanded": (2048, 512, 6656)}
 
 
 @contextmanager
 def setup(tag, profile="base"):
+    need(profile == "base" or tag == "169", "expanded profile requires 29")
     width = WIDTHS[tag]
     terms = active(width)
     n = SPLIT[tag]

@@ -8,7 +8,7 @@ import os, subprocess, sys, tempfile
 HERE = Path(__file__).resolve().parent
 PRIOR = HERE.parent / "NUMERIA_V186_M194"
 PIN = "3abd5cb14d8631afea2b7411e0b61ded6f9288fbc1a8a24faeff2fbd0349482e"
-CASES = tuple(f"{tag}-{p}" for tag in ("168", "169") for p in (0, 1))
+from records195 import CASES, sector, read
 
 
 def inputs(folder):
@@ -47,8 +47,7 @@ def main():
                 "-P",
                 "-O",
                 HERE / "produce195.py",
-                *args.sector.split("-"),
-                "base",
+                *map(str, CASES[args.sector]),
                 dest,
             ],
             cwd=tmp,
@@ -56,6 +55,7 @@ def main():
             check=True,
         )
     raw = dest.read_bytes()
+    sector(read(raw), *CASES[args.sector])
     print(dest.name, sha256(raw).hexdigest())
     if args.compare and raw != (HERE / "certificates" / dest.name).read_bytes():
         raise ValueError("sector mismatch")
