@@ -1,4 +1,4 @@
-"""Full arithmetic producer for one of the four certified M194 cases."""
+"""Full arithmetic producer for one physical M194 sector."""
 
 import json
 from pathlib import Path
@@ -7,7 +7,7 @@ import flint
 from flint import arb, ctx
 from fractions import Fraction as Q
 import cap27, window, head, recovery as m, bridge as b, direct, powers
-from geometry194 import WIDTHS, setup, active, PARAMS
+from geometry194 import WIDTHS, setup, active, PARAMS, VARIANTS
 from binetaudit import check_boundary, expansion
 from certify import need
 
@@ -32,7 +32,8 @@ def calculate(tag, p, params, mats):
         and params["bits"] == b.HEAD_BITS,
         "head mismatch",
     )
-    h, n, r, k, _, end = PARAMS[tag]
+    h, n, _, _, _, end = PARAMS[tag]
+    r, k = m.R, m.LIFT
     data = m.collect(params, mats)
     stats = data.stats
     need(stats["spatial"]["signed_shifts"] == 2 * len(active(width)), "shifts")
@@ -93,5 +94,8 @@ if __name__ == "__main__":
     need(sys.version_info[:2] == (3, 12) and flint.__version__ == "0.9.0", "runtime")
     tag, parity, dest = sys.argv[1:]
     p = int(parity)
-    with setup(tag):
+    variant = tag if tag in VARIANTS else None
+    if variant:
+        tag = "165"
+    with setup(tag, variant):
         write(calculate(tag, p, *generate_head(tag, p)), dest)

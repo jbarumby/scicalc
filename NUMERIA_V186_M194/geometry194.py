@@ -15,6 +15,10 @@ PARAMS = {
 }
 
 
+# Alternatives at the same physical half-width. Only the trial space changes.
+VARIANTS = {"lift": (1088, 320, 4096), "wide": (1536, 384, 5120)}
+
+
 def active(width):
     with ctx.workprec(512):
         length = 2 * ball(width)
@@ -32,10 +36,14 @@ def active(width):
 
 
 @contextmanager
-def setup(tag):
+def setup(tag, variant=None):
     width = WIDTHS[tag]
     terms = active(width)
     h, n, r, k, bits, end = PARAMS[tag]
+    projection = 4096
+    if variant is not None:
+        need(tag == "165" and variant in VARIANTS, "invalid trial space")
+        r, k, projection = VARIANTS[variant]
     cuts = (n, 3000, 6000)
     changes = [
         (window, dict(WIDTHS=WIDTHS, H=h, terms=active)),
@@ -63,7 +71,7 @@ def setup(tag):
                 ENDS=(100, 170, 206, 230, *range(231, end + 1)),
                 HEAD_BITS=bits,
                 CONTACT=1536,
-                PROJECTION_BITS=4096,
+                PROJECTION_BITS=projection,
             ),
         ),
         *[

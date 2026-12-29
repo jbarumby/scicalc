@@ -7,7 +7,7 @@ import tempfile, subprocess, sys, os, argparse
 HERE = Path(__file__).resolve().parent
 PRIOR = HERE.parent / "NUMERIA_V186_M193"
 PIN = "ddf20f6c2f097d053fe5bde944dbba6060457f19953d4e1dc43ee82bb92ae00a"
-CASES = ("162-0", "162-1", "165-0", "165-1")
+CASES = tuple(f"{tag}-{p}" for tag in ("162", "165", "lift", "wide") for p in (0, 1))
 
 
 def inputs(tmp):

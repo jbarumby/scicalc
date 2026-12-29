@@ -225,7 +225,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        sector: [165-0, 165-1, 162-0, 162-1]
+        sector: [lift-0, lift-1, wide-0, wide-1, 165-0, 165-1, 162-0, 162-1]
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
