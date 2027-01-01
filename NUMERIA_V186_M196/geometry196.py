@@ -14,7 +14,7 @@ SPLIT = {"171": 1728, "172": 1856}
 H = 256
 # The old evanescence panel 302 is invalid. It is used only in a comparator.
 END = {"171": 299, "172": 297}
-PROFILES = {"base": (2048, 512, 6656)}
+PROFILES = dict.fromkeys(("base", "balanced"), (2048, 512, 6656))
 
 
 @contextmanager

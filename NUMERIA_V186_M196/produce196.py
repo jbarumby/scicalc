@@ -10,7 +10,8 @@ from geometry196 import H, WIDTHS, setup, band_check, END
 from binetaudit import check_boundary, expansion
 from certify import need, upper, lower, ball
 from assembly import box
-from produce195 import reduced, diagnostic, schur, Y, RESERVE
+import produce195 as old
+from produce195 import reduced, diagnostic, schur, Y
 from compute194 import write
 
 BASE = "59fe94461f573812e71e1f237cc3e20348d4f46b"
@@ -65,6 +66,11 @@ def produce(tag, p, profile, params, mats):
         and params["bits"] == b.HEAD_BITS,
         "head",
     )
+    need(
+        profile == "base" or (profile == "balanced" and tag == "172" and p == 0),
+        "reserve domain",
+    )
+    exponent = 54 if profile == "balanced" else 49
     bands = band_check(tag, p, params["cap"]["cap"])
     data = m.collect(params, mats)
     stats = data.stats
@@ -79,10 +85,10 @@ def produce(tag, p, profile, params, mats):
     N, trial, B = reduced(mats[0], data)
     with ctx.workprec(1536):
         M, change = powers.refine(
-            N, width, p, H, stats, {"status": "unevaluated"}, exponent=RESERVE
+            N, width, p, H, stats, {"status": "unevaluated"}, exponent=exponent
         )
         del N
-        s = arb((1, -RESERVE))
+        s = arb((1, -exponent))
         cert, attempts, delta = factor(M, p, s)
         i = cert.get("index", 0)
         print("Gram", tag, p, cert["status"], i, flush=True)
@@ -90,7 +96,12 @@ def produce(tag, p, profile, params, mats):
         status = "certified_positive"
         if cert["status"] == "negative_minorant":
             status = "negative_direction_of_minorant"
-            extra["diagnostic"] = diagnostic(mats[0], data, B, M, p, width, cert)
+            original = old.RESERVE
+            try:
+                old.RESERVE = exponent
+                extra["diagnostic"] = diagnostic(mats[0], data, B, M, p, width, cert)
+            finally:
+                old.RESERVE = original
         del B, data
         if status != "certified_positive":
             n = m.S - i - 1

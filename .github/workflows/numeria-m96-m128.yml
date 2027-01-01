@@ -330,7 +330,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        sector: [172-0, 172-1, 171-0, 171-1]
+        sector: [balanced-0, 172-0, 172-1, 171-0, 171-1, reserve-0, reserve-1]
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6

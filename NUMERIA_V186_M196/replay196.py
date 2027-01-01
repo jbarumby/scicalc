@@ -11,6 +11,10 @@ PIN = "b3968aad2eb2ae7244ee546c2b2ffd1d8971a2c07b2a6e7979cb0356294d23fd"
 CASES = {f"{t}-{p}": (t, p, "base") for t in ("171", "172") for p in range(2)}
 
 
+CASES["balanced-0"] = ("172", 0, "balanced")
+BRIDGE = {f"reserve-{p}": p for p in range(2)}
+
+
 def inputs(folder):
     manifest = PRIOR / "SHA256SUMS"
     if sha256(manifest.read_bytes()).hexdigest() != PIN:
@@ -29,7 +33,7 @@ def inputs(folder):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--sector", choices=CASES, required=True)
+    parser.add_argument("--sector", choices=[*CASES, *BRIDGE], required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     out = args.output.resolve() / "certificates"
@@ -41,6 +45,21 @@ def main():
         parser.error("fresh destination")
     with tempfile.TemporaryDirectory() as tmp:
         env = inputs(Path(tmp))
+        if args.sector in BRIDGE:
+            subprocess.run(
+                [
+                    sys.executable,
+                    "-P",
+                    "-O",
+                    HERE / "reserve196.py",
+                    str(BRIDGE[args.sector]),
+                    dest,
+                ],
+                check=True,
+                env=env,
+                cwd=tmp,
+            )
+            return
         subprocess.run(
             [
                 sys.executable,
