@@ -2,7 +2,7 @@
 
 from fractions import Fraction as Q
 from pathlib import Path
-import sys
+import sys, json
 import flint
 from flint import arb, arb_mat, ctx
 import contact196, head, window, recovery as m, bridge as b, direct, powers
@@ -32,6 +32,23 @@ def assemble(tag, p):
     return params, [head.canonical(A) for A in raw]
 
 
+class FactorizationInconclusive(ArithmeticError):
+    """The proof budget was exhausted without a certified sign."""
+
+
+def failure(exc):
+    if isinstance(exc, FactorizationInconclusive):
+        return dict(status="factorization_inconclusive", attempts=exc.args[0])
+    if isinstance(exc, ArithmeticError) and str(exc) in {
+        "Schur residual inconclusive",
+        "principal complement",
+        "no certified negative direction",
+        "Gram residual exceeds shift",
+    }:
+        return dict(status="factorization_inconclusive", reason=str(exc))
+    return dict(status="computational_error", cause=type(exc).__name__, reason=str(exc))
+
+
 def factor(M, p, s):
     """A failed shifted pivot is not a negative sign. Retry with less shift."""
     tries = []
@@ -55,7 +72,7 @@ def factor(M, p, s):
                         reason=str(exc),
                     )
                 )
-    raise ArithmeticError(tries)
+    raise FactorizationInconclusive(tries)
 
 
 def produce(tag, p, profile, params, mats):
@@ -149,9 +166,17 @@ def produce(tag, p, profile, params, mats):
     )
 
 
-if __name__ == "__main__":
+def main():
     need(sys.version_info[:2] == (3, 12) and flint.__version__ == "0.9.0", "runtime")
     tag, parity, profile, dest = sys.argv[1:]
     p = int(parity)
     with setup(tag, profile):
         write(produce(tag, p, profile, *assemble(tag, p)), Path(dest))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as exc:
+        print(json.dumps(failure(exc), sort_keys=True), file=sys.stderr)
+        raise
